@@ -1,5 +1,7 @@
+import hmac
 import json
 import logging
+import os
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
@@ -154,6 +156,28 @@ def health():
         "dense_error": rag_service.last_dense_error(),
         "dense_error_origen": origen,
     }
+
+
+@app.get("/api/cron/redis-keepalive")
+def redis_keepalive(request: Request):
+    """Ping diario a Upstash para que no archive la base free por inactividad."""
+    secret = os.getenv("CRON_SECRET", "")
+    auth = request.headers.get("Authorization") or ""
+    esperado = f"Bearer {secret}"
+    if (
+        not secret
+        or len(auth) != len(esperado)
+        or not hmac.compare_digest(auth, esperado)
+    ):
+        raise HTTPException(status_code=401, detail="unauthorized")
+    try:
+        resultado = ratelimit.ping_keepalive()
+    except Exception:  # noqa: BLE001 — no filtrar URL/token en body ni log
+        log.warning("redis keepalive falló")
+        raise HTTPException(status_code=503, detail="redis unavailable") from None
+    if resultado == "skipped":
+        return {"ok": True, "skipped": True}
+    return {"ok": True, "skipped": False}
 
 
 @app.get("/api/proyectos")

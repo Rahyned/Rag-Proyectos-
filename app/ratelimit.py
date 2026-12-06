@@ -690,6 +690,22 @@ def groq_limited() -> bool:
         return len(_groq_429) >= GROQ_TRIP
 
 
+# Ping diario del cron de Vercel: clave propia para no pisar rl:/llm:/jina:/cf.
+_KEEPALIVE_KEY = "keepalive"
+_KEEPALIVE_TTL_SECONDS = 2 * 24 * 60 * 60
+
+
+def ping_keepalive() -> str:
+    """SET keepalive=1 con TTL de 2 días. Sin Redis configurado: 'skipped'."""
+    if not _redis_configured():
+        return "skipped"
+    _redis_pipeline([[
+        "SET", _KEEPALIVE_KEY, "1",
+        "EX", _KEEPALIVE_TTL_SECONDS,
+    ]])
+    return "ok"
+
+
 def reset() -> None:
     """Solo para tests."""
     global _jina_pause_until, _jina_origen
