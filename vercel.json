@@ -48,6 +48,12 @@
       }
     }
   },
+  "crons": [
+    {
+      "path": "/api/cron/redis-keepalive",
+      "schedule": "0 12 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/asistente/corpus/manual-stella.pdf",

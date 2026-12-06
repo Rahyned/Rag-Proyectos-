@@ -1,5 +1,31 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-06 — chore/redis-keepalive
+
+### Added
+
+- Cron diario de Vercel (`0 12 * * *` UTC) que pega a
+  `/api/cron/redis-keepalive` y hace un `SET keepalive=1` con TTL de 2 días
+  en Upstash Redis, para evitar el archivado por inactividad de la base free.
+- Auth del endpoint con `CRON_SECRET` (`Authorization: Bearer …`,
+  `hmac.compare_digest`). Sin Redis configurado responde 200 skipped; si el
+  pipeline falla, 503 sin filtrar URL ni token.
+
+### Files
+
+- `vercel.json`
+- `app/ratelimit.py`
+- `app/main.py`
+- `tests/conftest.py`
+- `tests/test_cron_keepalive.py`
+- `.env.example`
+- `README.md`
+- `CHANGELOG.md`
+
+### Tests
+
+`242 passed, 1 skipped` (`uv run pytest`).
+
 ## 2026-10-28 — feat/fondo-ascii-un-proyecto
 
 ### Added

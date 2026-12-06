@@ -18,6 +18,7 @@ Los usuarios de SolutionsCars y STELLA hacían preguntas que ya estaban respondi
 - **Dos modos:** fragmentos citados o respuesta redactada por un LLM (Groq) en streaming (SSE).
 - **Nunca queda roto:** sin LLM responde con fragmentos; si falla la búsqueda semántica sigue con BM25.
 - **Protección:** rate limit por IP, cupos diarios, errores saneados y headers de seguridad (CSP).
+- **Keepalive Redis:** cron diario de Vercel (`/api/cron/redis-keepalive`, `CRON_SECRET`) que hace un SET con TTL en Upstash para que la base free no se archive por inactividad.
 
 ## Stack
 
