@@ -282,6 +282,8 @@ El precio de venta de un producto de Inventario sale de la columna PUBLICO de la
 La Recepción registra el ingreso de un vehículo al taller y genera el comprobante de entrada en PDF. Tiene dos pestañas: **Nuevo Comprobante** y **Comprobantes Generados**.
 
 ### Cómo registro el ingreso de un vehículo
+También se pregunta como: ¿Cómo recibo un auto? El auto entra por Recepción.
+
 1. En **Nuevo Comprobante**, elegí el **Cliente** (escribí el nombre o elegí una sugerencia). Si es nuevo, completá su **Teléfono**, **Email** y **Dirección**.
 2. Elegí el **Vehículo** del cliente, o tocá **+ Vehículo nuevo** y completá **Dominio**, **Marca**, **Modelo**, **Año**, **Cilindros**, **Nº motor** y **Nº regulador**.
 3. Cargá el **Kilometraje**.
@@ -291,7 +293,7 @@ La Recepción registra el ingreso de un vehículo al taller y genera el comproba
 7. Hacé la inspección visual y los niveles (ver las preguntas siguientes).
 8. Tocá **Generar comprobante PDF**.
 
-Después muestra la vista previa del comprobante y permite guardar el PDF (**Descargar**). Si falta el cliente o el vehículo, avisa "Indique cliente y vehículo (existente o nuevo)". Si el egreso es anterior al ingreso, dice "El egreso no puede ser anterior al ingreso".
+Muestra la vista previa y permite guardar el PDF (**Descargar**). Si falta el cliente o el vehículo, avisa "Indique cliente y vehículo (existente o nuevo)". Si el egreso es anterior al ingreso, dice "El egreso no puede ser anterior al ingreso".
 
 ### Qué avisa Recepción si el cliente o el dominio ya existen
 - Si ya hay un cliente con el mismo teléfono, pregunta "Ya existe «nombre» con ese teléfono. ¿Usarlo?" con **Usar existente** o **Crear igual**.
@@ -538,6 +540,13 @@ Por defecto el programa usa una base de datos SQLite local, en una sola computad
 ### ¿Qué hago si AFIP rechaza una factura?
 El programa muestra "Factura rechazada por AFIP" con los errores devueltos. Los más comunes: CUIT del cliente incorrecto (la Factura A pide 11 dígitos), condición frente al IVA que no coincide con el tipo de factura, o problemas de conexión. Corregí el dato y reintentá; si persiste, anotá el mensaje y consultá con tu contador.
 
+### ¿Qué es la homologación en SolutionsCars?
+La homologación es el modo de prueba de la facturación electrónica. En ese modo el programa habla con los servidores de prueba de AFIP, y el CAE que se obtiene es de prueba: la factura no tiene validez fiscal. En producción, en cambio, las facturas se emiten con CAE real.
+- Arriba de la pantalla de Facturación se ve el modo: "HOMOLOGACIÓN — Emisión de prueba" o "PRODUCCIÓN — Emisión con CAE real".
+- Al guardar una Factura A o B en homologación, el programa avisa "AFIP está configurado en MODO HOMOLOGACIÓN (pruebas)" y hay que tocar **Continuar en homologación** para seguir.
+- El programa viene en homologación por defecto.
+- Solo un administrador cambia el modo, en **Configuración** → **AFIP — FACTURACIÓN ELECTRÓNICA**, con el botón **Cambiar a Producción** (o **Cambiar a Homologación** para volver). Pasar a producción pide confirmar y, antes hay que importar el certificado (.crt) y la clave (.key) de producción en esa misma pantalla. El modo no cambia solo.
+
 ### ¿Qué es el CAE?
 Es el Código de Autorización Electrónico que AFIP asigna a cada factura electrónica. El programa lo obtiene al guardar una Factura A o B y lo imprime en el PDF.
 
@@ -552,6 +561,24 @@ La Factura A es para clientes Responsable Inscripto y AFIP exige el CUIT de 11 d
 
 ### ¿Qué hago si el programa dice "No se pudo verificar la base de datos" al abrir?
 Revisá la conexión y la configuración de la base y volvé a abrir la aplicación. Si dice "No se actualizó la base de datos" por un backup previo fallido, la base quedó intacta: corregí el problema del backup y reabrí.
+
+### ¿Qué pasa si se corta la luz en SolutionsCars?
+Queda lo que ya se guardó en la computadora. Un formulario sin guardar (sin **Guardar cliente**, sin **Guardar** o sin **Generar comprobante PDF**) no quedó: revisá la lista al abrir de nuevo. Si se cortó internet mientras se guardaba una Factura A o B, el comprobante puede haber quedado como PENDIENTE AFIP: verificalo antes de emitir otro. La planilla del día, si no llegaste a cerrarla, sigue abierta. Si la base no abre, un administrador puede restaurar una copia de seguridad desde Configuración.
+
+### ¿Se puede deshacer en SolutionsCars?
+No hay un botón general de Deshacer (la planilla de proveedor sí tiene Deshacer y Rehacer). Los clientes, vehículos, proveedores y productos eliminados van a la papelera y se pueden restaurar. Un producto eliminado de la Lista de Precios muestra **DESHACER** por unos segundos. Para volver atrás del todo, un administrador restaura una copia de seguridad, y eso reemplaza los datos actuales.
+
+### El kilometraje no me deja
+El kilometraje tiene que ser un número entero, de 0 a 9.999.999.
+- "El kilometraje debe ser un número entero válido": no uses letras ni decimales.
+- "El kilometraje no puede ser negativo" o "El kilometraje debe estar entre 0 y 9.999.999".
+- "El kilometraje no puede ser menor al último registrado (N km)": en Recepción y al editar un vehículo, el valor tiene que ser igual o mayor que el último registrado. Si el dato anterior estaba mal, corregilo en la ficha del vehículo.
+
+### ¿Dónde veo lo que me deben en SolutionsCars?
+SolutionsCars no tiene una pantalla de cuentas corrientes. Lo cobrado y lo pagado del día está en **Facturación** → **Caja**, con ingresos, egresos y balance. Los documentos guardados se buscan en **Historial**, por cliente, vehículo y período, y **Reportes** muestra el balance por día, mes o año.
+
+### ¿Para qué sirve el inventario si ya tengo lista de precios?
+El Inventario es la mercadería física y su stock (por ejemplo, un aceite). La Lista de Precios es lo que se cobra por cada trabajo o servicio (por ejemplo, "hacer frenos"), con columnas según el tipo de cliente.
 
 ### ¿Puedo abrir dos veces SolutionsCars?
 No. Si ya hay una ventana abierta, el programa avisa "Ya hay una instancia de SolutionsCars abierta".

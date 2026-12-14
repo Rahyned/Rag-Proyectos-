@@ -422,6 +422,24 @@ Revisá que asignaste al menos un campo y que indicaste bien la fila de encabeza
 ### Me dice que seleccione una fila en STELLA
 Hacé clic en la fila de la tabla antes de usar Eliminar, Editar, Generar Ticket o Generar Comanda. Los avisos son "Seleccione un cliente de la lista", "Selecciona una fila" o "Selecciona una fila primero".
 
+### La aplicación muestra un error, ¿qué hago?
+Si STELLA muestra un error o un aviso inesperado:
+1. Anotá o copiá el mensaje exacto que aparece en pantalla.
+2. Si el error ocurre al guardar, revisá los datos que pide el aviso. Por ejemplo: "Completa todos los campos", "Formato de fecha inválido. Usa dd/mm/yyyy", "El precio debe ser un número válido" o "El período AAAA-MM está cerrado". Corregí el dato y volvé a guardar.
+3. Si el aviso habla de conexión o del servidor ("Servidor no disponible", "Sin conexión", "No se pudo actualizar. Verificá la conexión."), cerrá STELLA y volvé a abrirla, porque el programa levanta su propio servicio al arrancar. Después reintentá.
+4. Si sigue, como Admin abrí **Configuración** → **Backups** → **📄 Abrir carpeta de logs**. Ahí están `stella.log` y, ante un error inesperado, `stella_error.log`. Solo un Admin ve Backups.
+5. No borres archivos a mano ni restaures una copia sin necesidad: restaurar reemplaza todos los datos actuales.
+6. Si no se resuelve, avisá a quien administra STELLA y pasale el mensaje exacto y los archivos de registro.
+
+### ¿Qué pasa si se corta la luz con STELLA abierto?
+Queda guardado lo último que STELLA llegó a guardar en la computadora. Lo que estabas escribiendo en un formulario sin tocar Guardar se pierde. Al volver a abrir STELLA, revisá el trabajo o el movimiento y, si no está, cargalo de nuevo. Al iniciar, STELLA hace su copia automática del día. Si la base de datos no abre o quedó dañada, restaurá una copia anterior desde **Configuración** → **Ver Backups**. STELLA no emite facturas electrónicas, así que un corte no deja un trámite fiscal a medias.
+
+### ¿Qué hago si STELLA dice "Demasiados intentos de login"?
+El ingreso se bloquea durante 5 minutos después de 5 intentos fallidos con el mismo usuario. Esperá ese tiempo y volvé a probar, revisando antes mayúsculas y la contraseña. Cambiar de pestaña Admin o Consultor en la pantalla de ingreso no reinicia el bloqueo.
+
+### ¿Qué miro si dos personas cargan a la vez en STELLA?
+STELLA guarda todo en la base de datos de la misma computadora. Si una lista no muestra lo que se acaba de cargar, tocá F5 o volvé a entrar a la sección. Otra computadora no ve estos datos salvo que se le restaure una copia.
+
 ### Borré algo y no hay deshacer en STELLA
 STELLA no tiene deshacer. Si borraste datos por error, restaurá la última copia de seguridad (Configuración → Ver Backups). Perdés lo cargado después de esa copia.
 
@@ -435,6 +453,22 @@ El precio de cliente es el precio de no cliente menos 15 %. Se ve en Productos c
 
 ### ¿Qué es el N° Ficha?
 Es el número correlativo de cada movimiento de la cuenta corriente. Se asigna solo.
+
+### ¿El precio con coma funciona?
+Sí. STELLA acepta la coma o el punto como separador decimal: "1500,50" y "1500.50" valen lo mismo (1500,50). Esto vale en el precio de un trabajo, en los precios de Productos, en los importes de Cuentas Corrientes y en las importaciones desde Excel, porque todos usan la misma lectura de montos.
+- Si el separador tiene exactamente tres dígitos detrás y no hay otro separador, se toma como separador de miles: "1.500" y "1,500" son 1500.
+- Si hay punto y coma juntos, el que está más a la derecha es el decimal: "1.500,50" y "1,500.50" son 1500,50. También se puede escribir el signo $ o espacios.
+- Si el valor no es un número, aparece "El precio debe ser un número válido" o "Los precios deben ser números válidos".
+- Al salir del campo, el precio se muestra con el formato 1.500$.
+
+### ¿Puedo usar STELLA en otra computadora del laboratorio?
+Cada instalación de STELLA guarda su base de datos en esa computadora (%APPDATA%\STELLA\). No hay en el menú una opción para elegir otra máquina, y el programa no tiene un modo de varias computadoras trabajando juntas sobre los mismos datos.
+Para pasar a otra computadora:
+1. Instalá STELLA en la otra computadora con el instalador. En el primer arranque crea su propia base, vacía, y muestra las claves iniciales una sola vez.
+2. En la computadora original, creá una copia de seguridad (**Configuración** → **Backups** → **Crear Backup Ahora**).
+3. Llevá el archivo de la copia a la otra computadora (por pendrive o carpeta compartida) o, si la nube está conectada, subilo con **☁️ Subir ahora**.
+4. En la otra computadora, restaurá la copia con **📂 Ver Backups** → **↩️ Restaurar seleccionado**, o con **📂 Restaurar desde la nube**. Restaurar reemplaza los datos de esa instalación.
+Después de pasar los datos, las dos computadoras no se sincronizan solas: lo que se cargue en una no aparece en la otra. Conviene usar una sola como principal.
 
 ### ¿STELLA funciona sin internet?
 Sí para el trabajo diario: el programa usa su base de datos local. Hace falta internet para buscar actualizaciones y para usar la nube de Google Drive.
