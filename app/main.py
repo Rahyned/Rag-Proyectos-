@@ -202,6 +202,20 @@ def search(body: SearchRequest, request: Request):
     return {"hits": _hits_or_503(body.query, body.top_k, proyecto)}
 
 
+@app.get("/api/guia")
+def guia(request: Request, chunk_id: str = ""):
+    ratelimit.check(request, ratelimit.SEARCH_LIMIT, "search")
+    chunk_id = (chunk_id or "").strip()
+    if not chunk_id:
+        raise HTTPException(status_code=404, detail="Sección no encontrada.")
+    try:
+        return rag_service.guia_seccion(chunk_id)
+    except rag_service.GuiaNoEncontrada:
+        raise HTTPException(
+            status_code=404, detail="Sección no encontrada.",
+        ) from None
+
+
 @app.post("/api/chat")
 def chat(body: ChatRequest, request: Request):
     ratelimit.check(request, ratelimit.CHAT_LIMIT, "chat")

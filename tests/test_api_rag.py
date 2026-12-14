@@ -16,22 +16,61 @@ client = TestClient(app)
 FAKE_HITS = [
     {"rank": 1, "score": 0.9, "chunk_id": "manual-stella:p15:1",
      "doc_id": "manual-stella", "title": "Manual STELLA", "page": 15,
-     "text": "5.3 Agregar un cliente: completá nombre, mail y lista…",
+     "text": (
+         "STELLA › Manual STELLA › 5. Clientes › 5.3 Agregar un cliente\n\n"
+         "5.3 Agregar un cliente: completá nombre, mail y lista…"
+     ),
      "proyecto": "stella", "proyecto_nombre": "STELLA",
      "seccion": "5. Clientes › 5.3 Agregar un cliente",
      "publico": True, "pdf": "stella/manual-stella.pdf", "tipo": "manual"},
     {"rank": 2, "score": 0.4, "chunk_id": "manual-stella:p16:0",
      "doc_id": "manual-stella", "title": "Manual STELLA", "page": 16,
-     "text": "5.6 Importar clientes desde Excel…",
+     "text": (
+         "STELLA › Manual STELLA › 5. Clientes › 5.6 Importar clientes desde Excel\n\n"
+         "5.6 Importar clientes desde Excel…"
+     ),
      "proyecto": "stella", "proyecto_nombre": "STELLA",
      "seccion": "5. Clientes › 5.6 Importar clientes desde Excel",
      "publico": True, "pdf": "stella/manual-stella.pdf", "tipo": "manual"},
+]
+
+FAKE_CHUNKS = [
+    {**FAKE_HITS[0], "rank": None, "score": None},
+    {
+        "chunk_id": "manual-stella:p15:2",
+        "doc_id": "manual-stella", "title": "Manual STELLA", "page": 15,
+        "text": (
+            "STELLA › Manual STELLA › 5. Clientes › 5.3 Agregar un cliente\n\n"
+            "También podés cargar el teléfono."
+        ),
+        "proyecto": "stella", "proyecto_nombre": "STELLA",
+        "seccion": "5. Clientes › 5.3 Agregar un cliente",
+        "publico": True, "pdf": "stella/manual-stella.pdf", "tipo": "manual",
+    },
+    {**FAKE_HITS[1], "rank": None, "score": None},
+    {
+        "chunk_id": "privado:s0",
+        "doc_id": "privado", "title": "Interno", "page": None,
+        "text": "secreto",
+        "proyecto": "stella", "proyecto_nombre": "STELLA",
+        "seccion": "Interno",
+        "publico": False, "pdf": None, "tipo": "manual",
+    },
+    {
+        "chunk_id": "otro:s0",
+        "doc_id": "otro", "title": "Otro", "page": 1,
+        "text": "de otro proyecto",
+        "proyecto": "solutionscars", "proyecto_nombre": "SolutionsCars",
+        "seccion": "Inicio",
+        "publico": True, "pdf": None, "tipo": "readme",
+    },
 ]
 
 
 class FakeRetriever:
     def __init__(self):
         self.proyecto = None
+        self.chunks = list(FAKE_CHUNKS)
 
     def search(self, query, top_k=5, proyecto=None):
         self.proyecto = proyecto
@@ -63,6 +102,51 @@ def test_search_ok():
         "STELLA · Manual STELLA · 5. Clientes › 5.3 Agregar un cliente (pág. 15)"
     )
     assert hits[0]["url"] == "corpus/stella/manual-stella.pdf#page=15"
+    assert hits[0]["pagina"] == 15
+    assert hits[0]["ruta"] == ["5. Clientes", "5.3 Agregar un cliente"]
+    assert hits[0]["ruta_corta"] == "5. Clientes › 5.3 Agregar un cliente"
+    assert hits[0]["cuerpo"].startswith("5.3 Agregar un cliente")
+    assert "STELLA ›" not in hits[0]["cuerpo"]
+    assert "STELLA ›" not in hits[0]["extracto"]
+    assert "extracto_completo" in hits[0]
+
+
+def test_guia_ok():
+    resp = client.get("/api/guia", params={"chunk_id": "manual-stella:p15:1"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["chunk_id"] == "manual-stella:p15:1"
+    assert data["doc_titulo"] == "Manual STELLA"
+    assert data["ruta_corta"] == "5. Clientes › 5.3 Agregar un cliente"
+    assert data["pagina"] == 15
+    assert data["url"] == "corpus/stella/manual-stella.pdf#page=15"
+    assert "completá nombre" in data["texto"]
+    assert "También podés cargar" in data["texto"]
+    assert "STELLA ›" not in data["texto"]
+    assert data["anterior"] is None
+    assert data["siguiente"]["chunk_id"] == "manual-stella:p16:0"
+    assert "Importar" in data["siguiente"]["ruta_corta"]
+
+
+def test_guia_404_desconocido():
+    resp = client.get("/api/guia", params={"chunk_id": "no-existe"})
+    assert resp.status_code == 404
+    assert resp.json()["detail"] == "Sección no encontrada."
+    assert "traceback" not in resp.text.lower()
+
+
+def test_guia_documento_no_publico():
+    resp = client.get("/api/guia", params={"chunk_id": "privado:s0"})
+    assert resp.status_code == 404
+    assert resp.json()["detail"] == "Sección no encontrada."
+    assert "secreto" not in resp.text
+
+
+def test_guia_chunk_de_otro_proyecto():
+    """El endpoint no filtra por proyecto: sirve cualquier chunk público."""
+    resp = client.get("/api/guia", params={"chunk_id": "otro:s0"})
+    assert resp.status_code == 200
+    assert resp.json()["texto"] == "de otro proyecto"
 
 
 def test_search_query_corta_rechazada():
