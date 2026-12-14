@@ -165,16 +165,11 @@ def test_nombres_en_solo_docs_del_recorte(monkeypatch):
     monkeypatch.setenv("RAG_DENSE", "0")
     retriever = _retriever()
     allowed = retriever._mascara("solutionscars")
-    # Sin filtro: gana laboratorio-riodent. Con filtro: no cuenta riodent.
-    assert retriever._doc_nombrado("¿qué es RioDent en el taller?") == (
-        "laboratorio-riodent"
-    )
-    assert retriever._doc_nombrado(
-        "¿qué es RioDent en el taller?", allowed,
-    ) != "laboratorio-riodent"
-    assert "riodent" not in retriever._nombres_en(
-        "¿qué es RioDent en el taller?", allowed,
-    )
+    # Sin filtro: gana laboratorio-riodent. Con filtro a SC: no cuenta riodent.
+    consulta = "¿qué es Laboratorio RioDent?"
+    assert retriever._doc_nombrado(consulta) == "laboratorio-riodent"
+    assert retriever._doc_nombrado(consulta, allowed) != "laboratorio-riodent"
+    assert "riodent" not in retriever._nombres_en(consulta, allowed)
 
 
 def test_aceite_en_riodent_no_se_abre_por_un_sinonimo():
