@@ -15,7 +15,7 @@ def test_manifiesto_real_lista_stella():
     data = cargar()
     ids = [p["id"] for p in data["proyectos"]]
     assert ids == [
-        "stella", "solutionscars", "laboratorio-riodent", "portafolio-web",
+        "stella", "solutionscars", "laboratorio-riodent",
     ]
     assert data["emails_publicos"] == ["riodentlab@gmail.com"]
     stella = next(p for p in data["proyectos"] if p["id"] == "stella")
@@ -34,11 +34,6 @@ def test_manifiesto_real_lista_stella():
     assert riodent["url"] == "https://www.riodent.com.ar"
     assert riodent["documentos"][0]["tipo"] == "ficha"
     assert len(riodent["preguntas"]) == 3
-    portafolio = next(p for p in data["proyectos"] if p["id"] == "portafolio-web")
-    assert portafolio["nombre"] == "portafolio-web"
-    assert portafolio["url"] == "https://portafolio-web-three-gamma.vercel.app"
-    assert portafolio["documentos"][0]["tipo"] == "ficha"
-    assert len(portafolio["preguntas"]) == 3
 
 
 def test_manifiesto_falta_campo(tmp_path):

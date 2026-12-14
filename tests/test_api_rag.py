@@ -428,6 +428,19 @@ def test_proyectos_lista_stella():
     assert resp.status_code == 200
     ids = [p["id"] for p in resp.json()["proyectos"]]
     assert ids == [
-        "stella", "solutionscars", "laboratorio-riodent", "portafolio-web",
+        "stella", "solutionscars", "laboratorio-riodent",
     ]
+    assert "portafolio-web" not in ids
     assert "emails_publicos" not in resp.text
+
+
+def test_search_portafolio_web_desconocido():
+    """El proyecto sacado del corpus responde 400 y no aparece en el selector."""
+    resp = client.post(
+        "/api/search",
+        json={"query": "agregar cliente", "proyecto": "portafolio-web"},
+    )
+    assert resp.status_code == 400
+    assert "Proyecto desconocido" in resp.json()["detail"]
+    ids = [p["id"] for p in client.get("/api/proyectos").json()["proyectos"]]
+    assert "portafolio-web" not in ids
