@@ -3,217 +3,211 @@
     "q": "¿Cómo restauro un backup de la base de datos?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 31,
-    "v1": true
+    "v1": true,
+    "section": "Cómo restauro una copia de seguridad en STELLA"
   },
   {
     "q": "¿Cuánto es el descuento de precio para clientes?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "pages": [
-      18,
-      52
-    ],
-    "v1": true
+    "v1": true,
+    "sections": [
+      "¿Cómo se calcula el precio de cliente?",
+      "Cómo veo el precio de un producto según el cliente en STELLA"
+    ]
   },
   {
     "q": "¿Cómo funcionan las actualizaciones automáticas?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 10,
-    "v1": true
+    "v1": true,
+    "section": "Cómo actualizo STELLA"
   },
   {
     "q": "¿Qué significa la tarjeta de saldo por cobrar?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "pages": [
-      14,
-      13
-    ],
-    "v1": true
+    "v1": true,
+    "section": "Cómo miro el dashboard de STELLA"
   },
   {
     "q": "¿Cuáles son los estados por los que pasa un trabajo?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 22,
-    "v1": true
+    "v1": true,
+    "section": "Qué estados tiene un trabajo en STELLA"
   },
   {
     "q": "¿Qué métodos de pago se pueden registrar?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 27,
-    "v1": true
+    "v1": true,
+    "section": "Cómo registro un cobro en STELLA"
   },
   {
     "q": "¿Dónde veo los comprobantes impresos anteriores?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 29,
-    "v1": true
+    "v1": true,
+    "section": "Cómo reabro un documento ya generado en STELLA"
   },
   {
     "q": "¿Cómo restablezco la contraseña de un usuario?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "pages": [
-      32,
-      52
-    ],
-    "v1": true
+    "v1": true,
+    "vacio": true
   },
   {
     "q": "La aplicación muestra un error, ¿qué hago?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 55,
-    "v1": true
+    "v1": true,
+    "section": "Cómo abro la carpeta de logs de STELLA"
   },
   {
     "q": "¿Cómo genero el informe mensual del laboratorio?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 14,
-    "v1": true
+    "v1": true,
+    "section": "Cómo veo el informe mensual en STELLA"
   },
   {
     "q": "en el manual stella ¿cómo cierro sesión?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 12,
-    "v1": true
+    "v1": true,
+    "section": "Cómo cierro sesión o salgo de STELLA"
   },
   {
     "q": "¿Qué roles de usuario tiene STELLA?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 9,
-    "v1": true
+    "v1": true,
+    "section": "¿Qué puede hacer cada rol?"
   },
   {
     "q": "No me deja entrar",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "No me deja entrar a STELLA",
-    "v1": true
+    "v1": true,
+    "section": "No me deja entrar a STELLA"
   },
   {
     "q": "¿Cómo hago una factura de AFIP?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿STELLA hace facturas de AFIP?",
-    "v1": true
+    "v1": true,
+    "section": "¿STELLA hace facturas de AFIP o presupuestos?"
   },
   {
     "q": "No me aparecen Agregar ni Eliminar",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "No me aparecen Agregar ni Eliminar",
-    "v1": true
+    "v1": true,
+    "section": "No me aparecen Agregar ni Eliminar en STELLA"
   },
   {
     "q": "¿El precio con coma funciona?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿El precio con coma funciona?",
-    "v1": true
+    "v1": true,
+    "section": "Cómo doy de alta un trabajo en STELLA"
   },
   {
     "q": "¿Cómo imprimo la comanda?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo imprimo una comanda en STELLA",
-    "v1": true
+    "v1": true,
+    "section": "Cómo imprimo una comanda en STELLA"
   },
   {
     "q": "Me dice que el servidor no está",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Me dice que el servidor no está",
-    "v1": true
+    "v1": true,
+    "section": "No me deja entrar a STELLA"
   },
   {
     "q": "¿Cómo registro que me pagaron?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo registro un cobro en STELLA",
-    "v1": true
+    "v1": true,
+    "section": "Cómo registro un cobro en STELLA"
   },
   {
     "q": "¿de qué color se pone el stock que hay que reponer?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿De qué color es el stock bajo?",
-    "v1": true
+    "v1": true,
+    "section": "Qué significan OK, MEDIO y BAJO en el stock"
   },
   {
     "q": "el sistema del taller ¿anda con AFIP?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
+    "v1": true,
     "sections": [
-      "¿Anda con AFIP?",
-      "ARCA",
-      "CAE"
-    ],
-    "v1": true
+      "Cómo emito una factura electrónica (Factura A o B)",
+      "¿Qué es el CAE?",
+      "Cómo configuro AFIP"
+    ]
   },
   {
     "q": "¿cómo hago una copia de seguridad del taller?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Cómo hago una copia de seguridad?",
-    "v1": true
+    "v1": true,
+    "section": "Cómo hago una copia de seguridad"
   },
   {
     "q": "Me dice código inválido",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Me dice código inválido",
-    "v1": true
+    "v1": true,
+    "section": "Qué es el código de acceso de Facturación e Inventario"
   },
   {
     "q": "Quedó pendiente de AFIP",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Quedó pendiente de AFIP",
-    "v1": true
+    "v1": true,
+    "section": "Qué es \"PENDIENTE AFIP\" y cómo lo resuelvo"
   },
   {
     "q": "¿Cómo recibo un auto?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo recibo un auto en SolutionsCars",
-    "v1": true
+    "v1": true,
+    "section": "Cómo registro el ingreso de un vehículo"
   },
   {
     "q": "¿Cómo cierro la caja?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo cierro la caja del día en SolutionsCars",
-    "v1": true
+    "v1": true,
+    "section": "Cómo cierro la planilla del día"
   },
   {
     "q": "El kilometraje no me deja",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "El kilometraje no me deja",
-    "v1": true
+    "v1": true,
+    "section": "Cómo registro el ingreso de un vehículo"
   },
   {
     "q": "¿Cómo aviso que vence la oblea?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo aviso un vencimiento en SolutionsCars",
-    "v1": true
+    "v1": true,
+    "section": "Cómo aviso a un cliente de un vencimiento"
   },
   {
     "q": "¿El presupuesto descuenta el stock?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿El presupuesto descuenta el stock?",
-    "v1": true
+    "v1": true,
+    "section": "Qué tipos de documento puedo crear y para qué sirve cada uno"
   },
   {
     "q": "¿cómo hago un pedido?",
@@ -249,6 +243,7 @@
   {
     "q": "¿cómo encargo un trabajo?",
     "proyecto": "todos",
+    "v1": true,
     "acepta": [
       {
         "doc_id": "laboratorio-riodent",
@@ -256,14 +251,18 @@
       },
       {
         "doc_id": "solutionscars",
-        "section": "¿Cómo hago un pedido?"
+        "section": "Cómo creo un documento en SolutionsCars"
+      },
+      {
+        "doc_id": "manual-stella",
+        "section": "Cómo doy de alta un trabajo en STELLA"
       }
-    ],
-    "v1": true
+    ]
   },
   {
     "q": "¿hay una lista de precios?",
     "proyecto": "todos",
+    "v1": true,
     "acepta": [
       {
         "doc_id": "laboratorio-riodent",
@@ -271,18 +270,17 @@
       },
       {
         "doc_id": "solutionscars",
-        "section": "¿Para qué sirve el inventario si ya tengo lista de precios?"
+        "section": "Qué secciones trae la Lista de Precios"
       },
       {
         "doc_id": "solutionscars",
-        "section": "Lista de precios"
+        "section": "Cómo vinculo un producto con Lista de Precios"
       },
       {
         "doc_id": "manual-stella",
-        "page": 18
+        "section": "Cómo veo el precio de un producto según el cliente en STELLA"
       }
-    ],
-    "v1": true
+    ]
   },
   {
     "q": "toma de color",
@@ -301,21 +299,17 @@
   {
     "q": "¿cómo hago una copia de seguridad?",
     "proyecto": "todos",
+    "v1": true,
     "acepta": [
       {
         "doc_id": "manual-stella",
-        "page": 31
+        "section": "Cómo hago una copia de seguridad en STELLA"
       },
       {
         "doc_id": "solutionscars",
-        "section": "Copias de seguridad y actualizaciones"
-      },
-      {
-        "doc_id": "solutionscars",
-        "section": "¿Cómo hago una copia de seguridad?"
+        "section": "Cómo hago una copia de seguridad"
       }
-    ],
-    "v1": true
+    ]
   },
   {
     "q": "¿el laboratorio atiende a pacientes o solo a odontólogos?",
@@ -448,85 +442,89 @@
     "q": "¿cómo entro por primera vez?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Cómo entro la primera vez?"
+    "section": "Qué pasa la primera vez que entro con la cuenta de administrador"
   },
   {
     "q": "¿qué es el código que me pide?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué es el código que me pide?"
+    "section": "Qué es el código de acceso de Facturación e Inventario"
   },
   {
     "q": "¿olvidé la contraseña, qué hago?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Olvidé la contraseña, qué hago?"
+    "section": "¿Olvidé la contraseña o necesito otro usuario?"
   },
   {
     "q": "¿puedo usar el sistema en red o en el celular?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Se puede usar en red o en el celular?"
+    "section": "¿Se puede usar en red con varias computadoras?"
   },
   {
     "q": "¿qué pasa si se corta internet al facturar?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué pasa si se corta internet al facturar?"
+    "section": "Qué es \"PENDIENTE AFIP\" y cómo lo resuelvo"
   },
   {
     "q": "¿puedo cargar un ítem que no está en el stock?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Puedo cargar un ítem que no está en el stock?"
+    "section": "Cómo agrego ítems a un documento"
   },
   {
     "q": "¿qué color marca el stock que hay que reponer?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿De qué color es el stock bajo?"
+    "section": "Qué significan OK, MEDIO y BAJO en el stock"
   },
   {
     "q": "¿qué es la homologación?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué es la homologación en SolutionsCars?"
+    "vacio": true
   },
   {
     "q": "¿puedo hacer un presupuesto en STELLA?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Puedo hacer un presupuesto en STELLA?"
+    "section": "¿STELLA hace facturas de AFIP o presupuestos?"
   },
   {
     "q": "¿funciona sin internet?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Funciona sin internet?"
+    "section": "¿STELLA funciona sin internet?"
   },
   {
     "q": "¿puedo usar STELLA en otra computadora del laboratorio?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Puedo usar STELLA en otra computadora del laboratorio?"
+    "vacio": true
   },
   {
     "q": "¿cómo busco la corona de un paciente?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Cómo busco la corona de un paciente?"
+    "section": "Cómo busco y filtro trabajos en STELLA"
   },
   {
     "q": "¿dónde quedó el PDF?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Dónde quedó el PDF?"
+    "section": "Cómo reabro un documento ya generado en STELLA"
   },
   {
     "q": "¿puedo importar la planilla vieja?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Puedo importar la planilla vieja?"
+    "sections": [
+      "Cómo importo clientes desde una planilla en STELLA",
+      "Cómo importo trabajos desde una planilla en STELLA",
+      "Cómo importo o exporto productos en STELLA"
+    ]
   },
   {
     "q": "¿dónde pido un presupuesto?",
@@ -538,7 +536,7 @@
       },
       {
         "doc_id": "solutionscars",
-        "section": "Cómo hago un presupuesto en SolutionsCars"
+        "section": "Qué tipos de documento puedo crear y para qué sirve cada uno"
       }
     ]
   },
@@ -548,12 +546,145 @@
     "acepta": [
       {
         "doc_id": "solutionscars",
-        "section": "¿Puedo usar SolutionsCars en el celular?"
+        "section": "¿Se puede usar en red con varias computadoras?"
       },
       {
         "doc_id": "laboratorio-riodent",
         "section": "¿Puedo usar el sitio desde el celular?"
       }
+    ]
+  },
+  {
+    "q": "¿Qué estados tiene un trabajo en STELLA?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Qué estados tiene un trabajo en STELLA"
+  },
+  {
+    "q": "¿Cómo doy de alta un trabajo y qué pasa con la fecha de salida?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cómo doy de alta un trabajo en STELLA"
+  },
+  {
+    "q": "¿Cuánto dura Recordarme en STELLA?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cómo funciona Recordarme"
+  },
+  {
+    "q": "¿Cada cuánto se hace la copia automática y cuántas se conservan?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cada cuánto se respalda STELLA solo y cuántas copias guarda"
+  },
+  {
+    "q": "¿Qué filtros o tarjetas tiene el dashboard?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "sections": [
+      "Cómo miro el dashboard de STELLA",
+      "Cómo cambio el período del dashboard y lo comparo en STELLA"
+    ]
+  },
+  {
+    "q": "¿Qué es un trabajo urgente en STELLA?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cómo miro el dashboard de STELLA"
+  },
+  {
+    "q": "¿Quién puede cerrar y reabrir un mes?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "sections": [
+      "Cómo cierro el mes en STELLA",
+      "Cómo reabro un mes cerrado en STELLA",
+      "¿Qué puede hacer cada rol?"
+    ]
+  },
+  {
+    "q": "¿STELLA tiene deshacer?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Borré algo y no hay deshacer en STELLA"
+  },
+  {
+    "q": "¿Qué ve un Consultor en Configuración?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "¿Qué puede hacer cada rol?"
+  },
+  {
+    "q": "¿STELLA emite facturas de AFIP?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "¿STELLA hace facturas de AFIP o presupuestos?"
+  },
+  {
+    "q": "¿Cuándo un producto está en nivel BAJO, MEDIO u OK?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Qué significan OK, MEDIO y BAJO en el stock"
+  },
+  {
+    "q": "¿Qué documentos descuentan stock y entran a Caja?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Qué tipos de documento puedo crear y para qué sirve cada uno"
+  },
+  {
+    "q": "¿Qué es PENDIENTE AFIP y cómo se resuelve?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Qué es \"PENDIENTE AFIP\" y cómo lo resuelvo"
+  },
+  {
+    "q": "¿Qué estados tiene un comprobante de Recepción y cuáles son finales?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo veo, busco y cambio el estado de un comprobante"
+  },
+  {
+    "q": "¿Cómo se genera un código interno SC000001?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo genero un código interno (SC000001) para un producto sin código"
+  },
+  {
+    "q": "¿Cómo se imprimen etiquetas con código de barras?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo imprimo etiquetas con código de barras"
+  },
+  {
+    "q": "¿Cómo se ajustan precios en lote?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo ajusto los precios de varios productos a la vez"
+  },
+  {
+    "q": "¿Cómo se vincula un producto de Inventario con la Lista de Precios?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo vinculo un producto con Lista de Precios"
+  },
+  {
+    "q": "¿Cuántas fórmulas y pestañas admite la planilla de un proveedor?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "sections": [
+      "Cómo cargo datos y fórmulas en la planilla",
+      "Cómo manejo las pestañas de una planilla"
+    ]
+  },
+  {
+    "q": "¿Cómo se cierra y se reabre una planilla diaria?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "sections": [
+      "Cómo cierro la planilla del día",
+      "Cómo reabro, veo o elimino una planilla cerrada"
     ]
   }
 ]

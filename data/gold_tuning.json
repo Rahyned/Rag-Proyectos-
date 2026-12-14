@@ -3,76 +3,73 @@
     "q": "¿Cómo agrego un cliente nuevo al sistema?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 15
+    "section": "Cómo agrego un cliente en STELLA"
   },
   {
     "q": "¿Qué atajos de teclado puedo reasignar?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "pages": [
-      12,
-      11
-    ]
+    "section": "Cuáles son los atajos de teclado y cómo los cambio"
   },
   {
     "q": "¿Qué es STELLA?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 4
+    "section": "¿Qué es STELLA y qué puedo hacer con el programa?"
   },
   {
     "q": "¿Cómo hago una copia de seguridad?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 31
+    "section": "Cómo hago una copia de seguridad en STELLA"
   },
   {
     "q": "quiero cobrarle a un dentista",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 26
+    "section": "Cómo registro un cobro en STELLA"
   },
   {
     "q": "¿Cómo importo clientes desde Excel?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "page": 16
+    "section": "Cómo importo clientes desde una planilla en STELLA"
   },
   {
     "q": "¿Dónde veo lo que me deben?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo veo lo que me deben en STELLA"
+    "section": "Cómo veo lo que me debe un cliente en STELLA"
   },
   {
     "q": "¿Se puede deshacer?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿Se puede deshacer en STELLA?"
+    "section": "Borré algo y no hay deshacer en STELLA"
   },
   {
     "q": "¿Qué pasa si se corta la luz?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Se cortó la luz"
+    "section": "Cómo restauro una copia de seguridad en STELLA"
   },
   {
     "q": "No se actualiza el programa",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "No se actualiza el programa"
+    "section": "No se actualiza el programa STELLA"
   },
   {
     "q": "No aparece el cliente",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "No aparece el cliente"
+    "section": "Cómo busco un cliente en STELLA"
   },
   {
     "q": "¿Cómo cargo un paciente?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo cargo un paciente en STELLA"
+    "section": "Cómo doy de alta un trabajo en STELLA"
   },
   {
     "q": "¿Cómo cierro el mes?",
@@ -103,15 +100,19 @@
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
     "sections": [
-      "¿Qué onda con la caja?",
-      "Caja y planilla diaria"
+      "Cómo abro la planilla del día",
+      "Cómo agrego un movimiento a la planilla",
+      "Cómo cierro la planilla del día"
     ]
   },
   {
     "q": "¿sirve para facturar?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Sirve para facturar?"
+    "sections": [
+      "Cómo entro a Facturación",
+      "Cómo emito una factura electrónica (Factura A o B)"
+    ]
   },
   {
     "q": "en soluciones cars ¿qué es el CAE?",
@@ -123,61 +124,64 @@
     "q": "¿Qué es SolutionsCars?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué es SolutionsCars?"
+    "section": "¿Qué es SolutionsCars y qué puedo hacer con el programa?"
   },
   {
     "q": "¿cómo aviso por WhatsApp que vence la oblea?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Cómo aviso que vence la oblea?"
+    "section": "Cómo aviso a un cliente de un vencimiento"
   },
   {
     "q": "¿Dónde veo lo que me deben?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Dónde veo lo que me deben en SolutionsCars?"
+    "section": "Cómo calculo el balance de un período"
   },
   {
     "q": "¿Se puede deshacer?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Se puede deshacer en SolutionsCars?"
+    "section": "Cómo uso la papelera de clientes, vehículos y proveedores"
   },
   {
     "q": "¿Qué pasa si se corta la luz?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué pasa si se corta la luz en SolutionsCars?"
+    "section": "Cómo restauro una copia de seguridad"
   },
   {
     "q": "No se actualiza el programa",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "No se actualiza el programa"
+    "section": "Cómo actualizo SolutionsCars"
   },
   {
     "q": "No aparece el cliente",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "No aparece el cliente"
+    "section": "Cómo busco un cliente en SolutionsCars"
   },
   {
     "q": "¿Cómo hago una factura B?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo hago una factura B en SolutionsCars"
+    "section": "Cómo emito una factura electrónica (Factura A o B)"
   },
   {
     "q": "No me deja facturar",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "No me deja facturar"
+    "sections": [
+      "Cómo entro a Facturación",
+      "Qué es el código de acceso de Facturación e Inventario"
+    ]
   },
   {
     "q": "La factura salió con error de AFIP",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "La factura salió con error de AFIP"
+    "section": "¿Qué hago si AFIP rechaza una factura?"
   },
   {
     "q": "¿cómo pido una corona de porcelana?",
@@ -239,11 +243,11 @@
     "acepta": [
       {
         "doc_id": "solutionscars",
-        "section": "¿Sirve para facturar?"
+        "section": "Cómo emito una factura electrónica (Factura A o B)"
       },
       {
         "doc_id": "solutionscars",
-        "section": "CAE"
+        "section": "¿Qué es el CAE?"
       },
       {
         "doc_id": "laboratorio-riodent",
@@ -281,15 +285,11 @@
     "acepta": [
       {
         "doc_id": "manual-stella",
-        "page": 31
+        "section": "Cómo hago una copia de seguridad en STELLA"
       },
       {
         "doc_id": "solutionscars",
-        "section": "Copias de seguridad y actualizaciones"
-      },
-      {
-        "doc_id": "solutionscars",
-        "section": "¿Cómo hago una copia de seguridad?"
+        "section": "Cómo hago una copia de seguridad"
       }
     ]
   },
@@ -299,12 +299,72 @@
     "acepta": [
       {
         "doc_id": "manual-stella",
-        "page": 31
+        "section": "Cómo hago una copia de seguridad en STELLA"
       },
       {
         "doc_id": "solutionscars",
-        "section": "¿Cómo hago una copia de seguridad?"
+        "section": "Cómo hago una copia de seguridad"
       }
     ]
+  },
+  {
+    "q": "¿Hay una pantalla para cambiar la contraseña en STELLA?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Qué hago en el primer arranque de STELLA"
+  },
+  {
+    "q": "¿Con qué impresora se imprime el ticket?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cómo imprimo un ticket en STELLA"
+  },
+  {
+    "q": "¿Cómo se actualiza el programa STELLA?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "Cómo actualizo STELLA"
+  },
+  {
+    "q": "¿Qué es el N° Ficha?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "¿Qué es el N° Ficha?"
+  },
+  {
+    "q": "¿Qué pasa al eliminar una factura con CAE?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "¿Qué pasa si elimino una factura que ya tiene CAE?"
+  },
+  {
+    "q": "¿Cómo se avisa un vencimiento por WhatsApp y email?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo aviso a un cliente de un vencimiento"
+  },
+  {
+    "q": "¿Cuántos backups se conservan y si el automático viene activado?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Cómo hago una copia de seguridad"
+  },
+  {
+    "q": "¿Para qué sirve el PIN de Facturación e Inventario?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "Qué es el código de acceso de Facturación e Inventario"
+  },
+  {
+    "q": "¿Puedo crear usuarios o recuperar la contraseña desde el programa?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "¿Olvidé la contraseña o necesito otro usuario?"
+  },
+  {
+    "q": "¿Puedo emitir una Nota de Crédito en SolutionsCars?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "¿Qué pasa si elimino una factura que ya tiene CAE?"
   }
 ]

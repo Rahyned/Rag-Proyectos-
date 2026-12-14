@@ -26,7 +26,7 @@ FastAPI + SSE · FAISS · BM25 · Cloudflare Workers AI · Groq · Upstash Redis
 
 ## Calidad
 
-- Suite pytest + gold de test (74 preguntas en español; 38 marcadas `v1`).
+- Suite pytest + gold de test (94 preguntas en español; 38 marcadas `v1`).
 - Cupos Cloudflare separados: embeddings (`CF_DAILY_BUDGET`), reranker (`CF_RERANK_DAILY_BUDGET`) y eval (`CF_EVAL_DAILY_BUDGET`).
 - El CI corre tests, lint y build. La ingesta bloquea documentos con claves, tokens, CUIT/CUIL o emails no autorizados.
 

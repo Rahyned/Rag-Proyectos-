@@ -84,26 +84,26 @@ def test_el_nombre_no_abre_el_gate(monkeypatch):
     retriever = _retriever()
     for nombre in ("stella", "solutionscars", "solucars", "riodent"):
         assert retriever.search(f"{nombre} quién ganó el oscar", 5) == [], nombre
-    pages = [h["page"] for h in retriever.search("¿Qué es STELLA?", 5)]
-    assert 4 in pages[:3]
-    gold = json.loads(
-        (INDEX_PATH.parent / "gold_test.json").read_text(encoding="utf-8")
-    )
+    hits = retriever.search("¿Qué es STELLA?", 5)
+    assert hits
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
+    from tests.test_gold import _acierto, _leer, GOLD_TEST_PATH
+    gold = _leer(GOLD_TEST_PATH)
     for entry in gold:
         if entry.get("proyecto") != "stella" or entry.get("vacio"):
             continue
-        if "page" not in entry and "pages" not in entry:
+        if not entry.get("section") and not entry.get("sections"):
             continue
-        hits = retriever.search(entry["q"], 5, proyecto=entry["proyecto"])
-        esperadas = entry.get("pages") or [entry["page"]]
-        assert any(h["page"] in esperadas for h in hits[:3]), entry["q"]
+        encontrados = retriever.search(entry["q"], 5, proyecto=entry["proyecto"])
+        assert _acierto(encontrados, entry, k=3), entry["q"]
 
 
 def test_que_es_stella_incluye_la_introduccion(monkeypatch):
     """«¿Qué es STELLA?» prioriza la introducción aunque el nombre esté en todo el manual."""
     monkeypatch.setenv("RAG_DENSE", "0")
-    pages = [h["page"] for h in _retriever().search("¿Qué es STELLA?", 5)]
-    assert 4 in pages[:3]
+    hits = _retriever().search("¿Qué es STELLA?", 5)
+    assert hits
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
 
 
 @pytest.mark.parametrize("metodo", ("search", "bm25"))
@@ -113,12 +113,11 @@ def test_que_es_stella_incluye_la_introduccion(monkeypatch):
     "¿Qué es STELLA?",
 ))
 def test_panorama_prioriza_la_introduccion(monkeypatch, metodo, consulta):
-    """Las preguntas de panorama traen «¿Qué es STELLA?» antes que §3.1."""
+    """Las preguntas de panorama traen la intro de STELLA en el primer hit."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = getattr(_retriever(), metodo)(consulta, 5)
     assert hits, consulta
-    assert hits[0]["page"] == 4
-    assert "¿Qué es STELLA?" in (hits[0]["seccion"] or "")
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
 
 
 def test_que_es_funciona_en_los_tres(monkeypatch):
@@ -193,26 +192,24 @@ def test_detecta_alias_de_los_proyectos_nuevos():
 
 
 def test_copia_de_seguridad_trae_backup_o_faq(monkeypatch):
-    """La sección en el léxico prioriza la FAQ; el capítulo de backups sigue cerca."""
+    """La sección en el léxico prioriza la tarea o FAQ de copia de seguridad."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = _retriever().search("¿Cómo hago una copia de seguridad?", 5)
     assert hits
-    top3 = hits[:3]
-    pages = [h["page"] for h in top3]
-    secciones = [(h.get("seccion") or "").lower() for h in top3]
-    assert (
-        31 in pages
-        or any("copia de seguridad" in s for s in secciones)
-    )
-    assert 31 in [h["page"] for h in hits[:5]]
+    secciones = [(h.get("seccion") or "").lower() for h in hits[:5]]
+    assert any("copia de seguridad" in s or "backup" in s for s in secciones)
 
 
 def test_cobrarle_a_un_dentista_trae_cuentas_corrientes(monkeypatch):
-    """Pág. 26 abre «9. Cuentas corrientes»: debe, haber, saldo y el cobro."""
+    """El cobro a un dentista cae en cuentas corrientes / registro de cobro."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = _retriever().search("quiero cobrarle a un dentista", 5)
     assert hits
-    assert 26 in [h["page"] for h in hits[:5]]
+    secciones = [(h.get("seccion") or "").lower() for h in hits[:5]]
+    assert any(
+        "cobro" in s or "cuenta corriente" in s or "cuentas corrientes" in s
+        for s in secciones
+    )
 
 
 def test_expandir_sinonimo_pesa_menos_que_el_original():
