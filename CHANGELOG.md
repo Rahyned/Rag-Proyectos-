@@ -1,5 +1,43 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-14 — feat/guias-2026-12 (B2)
+
+### Added
+
+- Secciones nuevas en las guías para recuperar temas que el gold pedía y
+  habían quedado sin encabezado (errores, precio con coma, otra PC,
+  homologación, recepción de vehículo, luz, kilometraje, etc.).
+- Restauración en `gold_test` de los 5 casos que se habían sacado, más el
+  caso original `¿Cómo recibo un auto?` junto al reescrito de ingreso.
+
+### Changed
+
+- PDF de STELLA regenerado (~392 KB, 18 páginas).
+- Índice reindexado otra vez con Cloudflare: 237 → 249 chunks.
+- Specs del gold alineadas a los encabezados recuperados.
+
+### Files
+
+- `corpus/stella/manual-stella.md`
+- `corpus/stella/manual-stella.pdf`
+- `corpus/solutionscars/solutionscars.md`
+- `data/gold_test.json`
+- `data/gold_tuning.json`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `tests/test_gold.py`
+- `README.md`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped` (`uv run pytest`). Cliente: lint/test/build ok;
+PDF en `client/dist`. Eval test BM25 hit@3 94/95; híbrida hit@3 94/95.
+Preguntas viejas: STELLA hit@1 sube; SolutionsCars hit@1 baja 28→26/31
+(hit@3 31/31). Sin push.
+
 ## 2026-12-14 — feat/guias-2026-12
 
 ### Added
@@ -20,7 +58,7 @@
 - Índice reindexado una sola vez con Cloudflare (`@cf/baai/bge-m3`, 1024d):
   455 → 237 chunks.
 - Pisos de calidad del gold escalados a la misma proporción sobre el set
-  nuevo (90 casos de test; 36 `v1`).
+  nuevo (95 casos de test tras B2; 39 `v1`).
 
 ### Removed
 
