@@ -14,6 +14,8 @@
 - Plan de diseño en `docs/chat-ux.md` y script e2e
   `scripts/e2e/capturas-chat.mjs` (Playwright fuera del repo).
 - Columna hit@1 en `scripts/eval_gold.py`.
+- Aviso accesible bajo el selector de modo (`#ayuda-modo` + `MODOS_AYUDA`)
+  que explica Respuesta sintética y Fragmentos.
 
 ### Changed
 
@@ -33,6 +35,8 @@
 - `client/src/components/PanelGuia.jsx`
 - `client/src/lib/fragmentos.js`
 - `client/src/lib/fragmentos.test.js`
+- `client/src/lib/modos.js`
+- `client/src/lib/modos.test.js`
 - `client/src/lib/api.js`
 - `client/src/lib/consulta.js`
 - `client/src/lib/consulta.test.js`
@@ -47,7 +51,7 @@
 
 ### Tests
 
-`256 passed, 1 skipped` (`uv run pytest`). Cliente: `npm test` 20 pass;
+`256 passed, 1 skipped` (`uv run pytest`). Cliente: `npm test` 22 pass;
 `npm run lint` ok; `npm run build` ok (`client/dist` incluye
 `corpus/stella/manual-stella.pdf`). Eval BM25 antes/después: diff vacío
 (hit@1/3/5). Sin credenciales Cloudflare en la sesión: no se midió híbrida.

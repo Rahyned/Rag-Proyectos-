@@ -33,6 +33,79 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg)
 }
 
+const AYUDA_SINTETICA =
+  'Redacta una respuesta corta con IA a partir de la guía y te muestra las fuentes que usó.'
+const AYUDA_FRAGMENTOS =
+  'Te muestra el pasaje exacto de la guía que mejor responde tu pregunta, tal como está escrito.'
+
+function parseRgba(css) {
+  const m = String(css).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/i)
+  if (!m) return null
+  return {
+    rgb: [Number(m[1]), Number(m[2]), Number(m[3])],
+    a: m[4] === undefined ? 1 : Number(m[4]),
+  }
+}
+
+function contrasteRatio(fgCss, bgCss, underCss = 'rgb(159, 212, 230)') {
+  const fg = parseRgba(fgCss)
+  const bg = parseRgba(bgCss)
+  const under = parseRgba(underCss)
+  if (!fg || !bg || !under) return 0
+  const solid = bg.rgb.map((c, i) => Math.round(c * bg.a + under.rgb[i] * (1 - bg.a)))
+  const toLin = (c) => {
+    const s = c / 255
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  }
+  const L = (rgb) => {
+    const [r, g, b] = rgb.map(toLin)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const L1 = L(fg.rgb)
+  const L2 = L(solid)
+  const claro = Math.max(L1, L2)
+  const oscuro = Math.min(L1, L2)
+  return (claro + 0.05) / (oscuro + 0.05)
+}
+
+async function assertAyudaModo(page, vp, esperado) {
+  const data = await page.evaluate(() => {
+    const ayuda = document.getElementById('ayuda-modo')
+    const group = document.querySelector('.modes[role="radiogroup"]')
+    const ids = document.querySelectorAll('#ayuda-modo')
+    const hoja = document.querySelector('.hoja')
+    const cs = ayuda ? getComputedStyle(ayuda) : null
+    const hs = hoja ? getComputedStyle(hoja) : null
+    const sint = document.querySelector('.modes [role="radio"][aria-checked="true"]')
+    return {
+      text: ayuda?.textContent?.trim() || '',
+      visible: !!(ayuda && cs && cs.display !== 'none' && cs.visibility !== 'hidden'
+        && ayuda.getBoundingClientRect().height > 0),
+      describedBy: group?.getAttribute('aria-describedby') || '',
+      idCount: ids.length,
+      color: cs?.color || '',
+      bg: hs?.backgroundColor || '',
+      modoActivo: sint?.textContent?.trim() || '',
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      pageScroll: document.documentElement.scrollHeight > window.innerHeight + 2,
+      ayudaRect: ayuda ? ayuda.getBoundingClientRect().toJSON() : null,
+      proyectoRect: document.querySelector('.proyecto')?.getBoundingClientRect().toJSON() || null,
+      chipsRect: document.querySelector('.chips')?.getBoundingClientRect().toJSON() || null,
+    }
+  })
+  assert(data.visible, `${vp.name}: #ayuda-modo no visible`)
+  assert(data.text === esperado, `${vp.name}: texto ayuda "${data.text}"`)
+  assert(data.describedBy === 'ayuda-modo', `${vp.name}: aria-describedby`)
+  assert(data.idCount === 1, `${vp.name}: id ayuda-modo duplicado`)
+  assert(!data.overflowX, `${vp.name}: scroll horizontal`)
+  if (vp.width >= 1280 && vp.width < 1900) {
+    assert(!data.pageScroll, `${vp.name}: scroll de página`)
+  }
+  const ratio = contrasteRatio(data.color, data.bg)
+  assert(ratio >= 4.5, `${vp.name}: contraste ${ratio.toFixed(2)} < 4.5 (${data.color} / ${data.bg})`)
+  return data
+}
+
 async function elegirProyecto(page, nombreVisible) {
   await page.locator('#proyecto').selectOption({ label: nombreVisible })
 }
@@ -123,10 +196,36 @@ async function runViewport(browser, vp, results) {
 
   await page.goto(BASE, { waitUntil: 'networkidle' })
   await page.waitForSelector('#proyecto')
+  await page.waitForSelector('#ayuda-modo')
+
+  // Default: Respuesta sintética (sin cambiar el default del chat).
+  const modoDefault = await page.locator('.modes [role="radio"][aria-checked="true"]').innerText()
+  assert(modoDefault.includes('sintética'), `${vp.name}: default no es sintética (${modoDefault})`)
+  await assertAyudaModo(page, vp, AYUDA_SINTETICA)
+  await page.locator('.modo-bloque').screenshot({
+    path: join(OUT, `modo-sintetica-${vp.name}.png`),
+  })
+
+  // Teclado: flecha cambia modo y actualiza la ayuda.
+  await page.locator('.modes [role="radio"][aria-checked="true"]').focus()
+  await page.keyboard.press('ArrowRight')
+  await assertAyudaModo(page, vp, AYUDA_FRAGMENTOS)
+  await page.locator('.modo-bloque').screenshot({
+    path: join(OUT, `modo-fragmentos-${vp.name}.png`),
+  })
+  await page.keyboard.press('ArrowLeft')
+  await assertAyudaModo(page, vp, AYUDA_SINTETICA)
+
+  // Click a Fragmentos + captura; cambio de proyecto no altera la ayuda.
+  await page.getByRole('radio', { name: 'Fragmentos' }).click()
+  await assertAyudaModo(page, vp, AYUDA_FRAGMENTOS)
+  await elegirProyecto(page, 'STELLA')
+  const ayudaTrasProyecto = await page.locator('#ayuda-modo').innerText()
+  assert(ayudaTrasProyecto.trim() === AYUDA_FRAGMENTOS, `${vp.name}: ayuda cambió al elegir proyecto`)
+
   await page.screenshot({ path: join(OUT, `vacio-${vp.name}.png`), fullPage: true })
   await assertLayout(page, vp)
 
-  await page.getByRole('radio', { name: 'Fragmentos' }).click()
   await elegirProyecto(page, 'STELLA')
   await preguntar(page, '¿Cómo agrego un cliente nuevo?')
   await assertFragmentos(page, vp)

@@ -4,6 +4,7 @@ import Fragmentos from './components/Fragmentos'
 import { fetchProyectos, streamChat } from './lib/api'
 import { cambioDeProyecto, elegirProyecto, puedeConsultar } from './lib/consulta'
 import { renderMarkdown } from './lib/markdown'
+import { ayudaDeModo } from './lib/modos'
 
 const EJEMPLOS = [
   '¿Cómo agrego un cliente nuevo?',
@@ -168,32 +169,38 @@ export default function App() {
         </header>
 
         <div className="controles">
-          <div
-            className="modes"
-            role="radiogroup"
-            aria-label="Modo de respuesta"
-            onKeyDown={(e) => {
-              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-              e.preventDefault()
-              setMode((m) => (m === 'sintetica' ? 'fragmentos' : 'sintetica'))
-            }}
-          >
-            {[
-              ['sintetica', 'Respuesta sintética'],
-              ['fragmentos', 'Fragmentos'],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={mode === value}
-                tabIndex={mode === value ? 0 : -1}
-                className={mode === value ? 'mode on' : 'mode'}
-                onClick={() => setMode(value)}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="modo-bloque">
+            <div
+              className="modes"
+              role="radiogroup"
+              aria-label="Modo de respuesta"
+              aria-describedby="ayuda-modo"
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+                e.preventDefault()
+                setMode((m) => (m === 'sintetica' ? 'fragmentos' : 'sintetica'))
+              }}
+            >
+              {[
+                ['sintetica', 'Respuesta sintética'],
+                ['fragmentos', 'Fragmentos'],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === value}
+                  tabIndex={mode === value ? 0 : -1}
+                  className={mode === value ? 'mode on' : 'mode'}
+                  onClick={() => setMode(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p id="ayuda-modo" className="ayuda-modo">
+              {ayudaDeModo(mode)}
+            </p>
           </div>
 
           <div className="proyecto">

@@ -145,19 +145,38 @@ body {
 .controles {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px 14px;
+}
+
+.modo-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+  max-width: 100%;
 }
 
 .modes {
   display: inline-flex;
   flex-shrink: 0;
+  align-self: flex-start;
   background: var(--neu);
   border: none;
   border-radius: 14px;
   padding: 5px;
   gap: 6px;
   box-shadow: var(--neu-inset-sm);
+}
+
+.ayuda-modo {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  max-width: 42ch;
 }
 
 .mode {
@@ -606,4 +625,8 @@ body {
   .shell-chat .hoja-head h1 { font-size: 22px; }
   .msg { max-width: 95%; }
   .proyecto select { min-width: 140px; }
+  .ayuda-modo {
+    font-size: 14px;
+    max-width: none;
+  }
 }
