@@ -1,5 +1,59 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-14 — feat/chat-ux-fragmentos
+
+### Added
+
+- Campos nuevos por hit (`ruta`, `ruta_corta`, `pagina`, `cuerpo`, `extracto`,
+  `extracto_completo`) sin romper `snippet`/`citation`/`url`.
+- Módulo `app/services/extracto.py`: pasaje legible sin breadcrumb indexado.
+- `GET /api/guia?chunk_id=…`: sección completa armada desde chunks cargados,
+  con secciones vecinas (solo documentos públicos).
+- UI: fragmento principal destacado, resto en `<details>`, panel
+  «Ver en la guía», reinicio del chat al cambiar de proyecto.
+- Plan de diseño en `docs/chat-ux.md` y script e2e
+  `scripts/e2e/capturas-chat.mjs` (Playwright fuera del repo).
+- Columna hit@1 en `scripts/eval_gold.py`.
+
+### Changed
+
+- `.hoja` más ancha (`min(1120px, 100%)`), sin forzar altura de pantalla
+  completa en modo chat; encabezado compacto y compositor sticky.
+- Fuentes en modo sintética plegadas como «Fuentes (N)».
+
+### Files
+
+- `docs/chat-ux.md`
+- `app/services/extracto.py`
+- `app/services/rag_service.py`
+- `app/main.py`
+- `client/src/App.jsx`
+- `client/src/components/Fragmento.jsx`
+- `client/src/components/Fragmentos.jsx`
+- `client/src/components/PanelGuia.jsx`
+- `client/src/lib/fragmentos.js`
+- `client/src/lib/fragmentos.test.js`
+- `client/src/lib/api.js`
+- `client/src/lib/consulta.js`
+- `client/src/lib/consulta.test.js`
+- `client/src/styles.css`
+- `scripts/eval_gold.py`
+- `scripts/e2e/capturas-chat.mjs`
+- `tests/test_extracto.py`
+- `tests/test_api_rag.py`
+- `tests/test_eval_gold.py`
+- `.gitignore`
+- `CHANGELOG.md`
+
+### Tests
+
+`256 passed, 1 skipped` (`uv run pytest`). Cliente: `npm test` 20 pass;
+`npm run lint` ok; `npm run build` ok (`client/dist` incluye
+`corpus/stella/manual-stella.pdf`). Eval BM25 antes/después: diff vacío
+(hit@1/3/5). Sin credenciales Cloudflare en la sesión: no se midió híbrida.
+Sintética en e2e: fallback `no_key` (sin `.env` / `LLM_API_KEY` en el
+worktree).
+
 ## 2026-12-06 — chore/redis-keepalive
 
 ### Added
