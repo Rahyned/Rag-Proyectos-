@@ -1,5 +1,30 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-14 — feat/guias-2026-12 (B3)
+
+### Changed
+
+- Guía de SolutionsCars: sinónimos de facturación/AFIP/CAE («También se
+  pregunta como:…»), FAQ «¿Por qué no me deja facturar…?» y retoque DNI/CUIT.
+- Gold: el caso «No me deja facturar» acepta esa FAQ nueva.
+- Reindex Cloudflare: 249 → 251 chunks. Preguntas viejas SC hit@1 26→31/31;
+  STELLA 31/34; sin bajar tablas completas vs B2.
+
+### Files
+
+- `corpus/solutionscars/solutionscars.md`
+- `data/gold_tuning.json`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped`. Cliente lint/test/build ok. Los 5 casos de
+facturación en pos=1 (BM25 e híbrida).
+
 ## 2026-12-14 — feat/guias-2026-12 (B2)
 
 ### Added
