@@ -6,6 +6,22 @@ function apiBase() {
   }
 }
 
+export async function fetchGuia(chunkId, signal) {
+  const params = new URLSearchParams({ chunk_id: chunkId })
+  const resp = await fetch(`${apiBase()}api/guia?${params}`, { signal })
+  if (!resp.ok) {
+    let detail = `API ${resp.status}`
+    try {
+      const body = await resp.json()
+      if (typeof body.detail === 'string') detail = body.detail
+    } catch {
+      /* sin JSON */
+    }
+    throw new Error(detail)
+  }
+  return resp.json()
+}
+
 export async function fetchProyectos() {
   const resp = await fetch(`${apiBase()}api/proyectos`)
   if (!resp.ok) {

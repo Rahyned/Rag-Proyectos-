@@ -14,3 +14,24 @@ export function elegirProyecto(proyectoId, texto = '', busy = false) {
     listo: puedeConsultar(proyecto, texto, busy),
   }
 }
+
+/**
+ * ¿Hay que reiniciar el chat al cambiar de proyecto?
+ * El placeholder vacío no reinicia nada.
+ * @returns {{ reiniciar: boolean, aviso: string | null }}
+ */
+export function cambioDeProyecto(anterior, nuevo, hayMensajes, nombreNuevo = '') {
+  const prev = anterior && anterior !== 'todos' ? String(anterior) : ''
+  const next = nuevo && nuevo !== 'todos' ? String(nuevo) : ''
+  if (!next || next === prev) {
+    return { reiniciar: false, aviso: null }
+  }
+  if (!hayMensajes) {
+    return { reiniciar: false, aviso: null }
+  }
+  const nombre = nombreNuevo || next
+  return {
+    reiniciar: true,
+    aviso: `Cambiaste a ${nombre}. Empezamos una conversación nueva.`,
+  }
+}

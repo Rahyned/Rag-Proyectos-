@@ -1,4 +1,4 @@
-"""Imprime hit@3 y hit@5 del gold, por proyecto, para BM25 y la híbrida.
+"""Imprime hit@1, hit@3 y hit@5 del gold, por proyecto, para BM25 y la híbrida.
 
 Si `EMBEDDINGS_PROVIDER` está definida, se respeta (por ejemplo `off` para
 medir solo BM25). Si no, con `CF_ACCOUNT_ID` y `CF_API_TOKEN` usa
@@ -153,20 +153,22 @@ def _por_proyecto(entries: list[dict]) -> dict[str, list[dict]]:
 def _tabla(retriever, entries: list[dict], metodo: str) -> None:
     positivos = _positivos(entries)
     print(f"  {metodo}")
-    print(f"  {'proyecto':<22} {'n':>4} {'hit@3':>8} {'hit@5':>8}")
-    total3 = total5 = n = 0
+    print(f"  {'proyecto':<22} {'n':>4} {'hit@1':>8} {'hit@3':>8} {'hit@5':>8}")
+    total1 = total3 = total5 = n = 0
     buscar = retriever.bm25 if metodo == "bm25" else retriever.search
     for proyecto, items in _por_proyecto(positivos).items():
-        h3 = h5 = 0
+        h1 = h3 = h5 = 0
         for entry in items:
             hits = buscar(entry["q"], TOP_K, proyecto=entry["proyecto"])
+            h1 += int(_acierto(hits, entry, k=1))
             h3 += int(_acierto(hits, entry, k=3))
             h5 += int(_acierto(hits, entry, k=5))
-        print(f"  {proyecto:<22} {len(items):>4} {h3:>8} {h5:>8}")
+        print(f"  {proyecto:<22} {len(items):>4} {h1:>8} {h3:>8} {h5:>8}")
+        total1 += h1
         total3 += h3
         total5 += h5
         n += len(items)
-    print(f"  {'TOTAL':<22} {n:>4} {total3:>8} {total5:>8}")
+    print(f"  {'TOTAL':<22} {n:>4} {total1:>8} {total3:>8} {total5:>8}")
 
 
 def _negativas(retriever, entries: list[dict], etiqueta: str) -> None:
@@ -230,12 +232,13 @@ def _resumen_gold(retriever, entries: list[dict], metodo: str) -> None:
     )
     for etiqueta, subset in cortes:
         positivos = _positivos(subset)
-        h3 = h5 = 0
+        h1 = h3 = h5 = 0
         for entry in positivos:
             hits = buscar(entry["q"], TOP_K, proyecto=entry["proyecto"])
+            h1 += int(_acierto(hits, entry, k=1))
             h3 += int(_acierto(hits, entry, k=3))
             h5 += int(_acierto(hits, entry, k=5))
-        print(f"  {etiqueta:<18} {len(positivos):>4} {h3:>8} {h5:>8}")
+        print(f"  {etiqueta:<18} {len(positivos):>4} {h1:>8} {h3:>8} {h5:>8}")
 
 
 def _comparar_reranker(retriever, entries: list[dict],
@@ -479,8 +482,8 @@ def main() -> None:
         if hibrida:
             _tabla(retriever, entries, "hibrida")
         _negativas(retriever, entries, etiqueta)
-    print("\ntest — corte v1 vs completo (top 3 / top 5)")
-    print(f"  {'corte':<18} {'n':>4} {'hit@3':>8} {'hit@5':>8}")
+    print("\ntest — corte v1 vs completo (top 1 / top 3 / top 5)")
+    print(f"  {'corte':<18} {'n':>4} {'hit@1':>8} {'hit@3':>8} {'hit@5':>8}")
     print("  bm25")
     _resumen_gold(retriever, test_entries, "bm25")
     if hibrida:

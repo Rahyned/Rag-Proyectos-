@@ -14,6 +14,8 @@ from scripts.eval_gold import (
     _configurar_rerank,
     _formato_esperado,
     _hit_counts,
+    _resumen_gold,
+    _tabla,
     default_embeddings_provider,
     estimar_llamadas_cloudflare,
     flags_cli,
@@ -175,6 +177,26 @@ def test_formato_esperado_pagina_y_seccion():
             {"doc_id": "b", "page": 2},
         ],
     })
+
+
+def test_tabla_y_resumen_incluyen_hit_at_1(capsys):
+    """La tabla por proyecto y el resumen del gold reportan hit@1."""
+    retriever = MagicMock()
+    retriever.bm25.return_value = [
+        {"doc_id": "d", "seccion": "S", "page": 1},
+    ]
+    entries = [{
+        "q": "hola", "proyecto": "stella", "doc_id": "d", "section": "S",
+    }]
+    with patch("scripts.eval_gold._acierto", return_value=True) as acierto:
+        _tabla(retriever, entries, "bm25")
+        _resumen_gold(retriever, entries, "bm25")
+    ks = sorted({c.kwargs.get("k", c.args[2] if len(c.args) > 2 else 3)
+                 for c in acierto.call_args_list})
+    assert 1 in ks
+    out = capsys.readouterr().out
+    assert "hit@1" in out
+    assert "TOTAL" in out
 
 
 def test_acierto_todos_acepta_cualquiera_de_las_specs():

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import FaunaBackground from './FaunaBackground'
+import Fragmentos from './components/Fragmentos'
 import { fetchProyectos, streamChat } from './lib/api'
-import { elegirProyecto, puedeConsultar } from './lib/consulta'
+import { cambioDeProyecto, elegirProyecto, puedeConsultar } from './lib/consulta'
 import { renderMarkdown } from './lib/markdown'
+import { ayudaDeModo } from './lib/modos'
 
 const EJEMPLOS = [
   '¿Cómo agrego un cliente nuevo?',
@@ -32,8 +34,10 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [messages, setMessages] = useState([])
   const [announce, setAnnounce] = useState('')
+  const [avisoProyecto, setAvisoProyecto] = useState('')
   const chatRef = useRef(null)
   const ctrlRef = useRef(null)
+  const genRef = useRef(0)
 
   function cargarProyectos() {
     setProyectosError('')
@@ -65,10 +69,36 @@ export default function App() {
     if (dist < 80) el.scrollTop = el.scrollHeight
   }, [messages])
 
+  function onCambioProyecto(nuevoId) {
+    const next = elegirProyecto(nuevoId, input, false)
+    const elegido = proyectos.find((p) => p.id === next.proyecto)
+    const hayActividad = messages.length > 0 || busy
+    const cambio = cambioDeProyecto(
+      proyecto,
+      next.proyecto,
+      hayActividad,
+      elegido?.nombre || '',
+    )
+    if (cambio.reiniciar) {
+      genRef.current += 1
+      if (ctrlRef.current) {
+        ctrlRef.current.abort()
+        ctrlRef.current = null
+      }
+      setBusy(false)
+      setMessages([])
+      setAnnounce('')
+      setAvisoProyecto(cambio.aviso)
+    }
+    setProyecto(next.proyecto)
+  }
+
   async function send(query) {
     const text = query.trim()
     if (!puedeConsultar(proyecto, text, busy)) return
     const botId = nextId++
+    const gen = genRef.current
+    setAvisoProyecto('')
     setMessages((ms) => [
       ...ms,
       { id: nextId++, role: 'user', text },
@@ -77,8 +107,11 @@ export default function App() {
     setInput('')
     setBusy(true)
     setAnnounce('')
-    const patch = (fn) =>
+    const viva = () => genRef.current === gen
+    const patch = (fn) => {
+      if (!viva()) return
       setMessages((ms) => ms.map((m) => (m.id === botId ? fn(m) : m)))
+    }
 
     const ctrl = new AbortController()
     ctrlRef.current = ctrl
@@ -103,8 +136,9 @@ export default function App() {
         onDone: () => patch((m) => ({ ...m, pending: false })),
       })
       patch((m) => ({ ...m, pending: false }))
-      if (finalText) setAnnounce(finalText)
+      if (finalText && viva()) setAnnounce(finalText)
     } catch (err) {
+      if (!viva()) return
       const msg = timedOut
         ? 'El modelo tardó demasiado en responder: se cortó la consulta.'
         : err.name === 'AbortError'
@@ -113,8 +147,10 @@ export default function App() {
       patch((m) => ({ ...m, pending: false, error: msg }))
     } finally {
       clearTimeout(timer)
-      ctrlRef.current = null
-      setBusy(false)
+      if (viva()) {
+        ctrlRef.current = null
+        setBusy(false)
+      }
     }
   }
 
@@ -125,87 +161,106 @@ export default function App() {
       <div className="hoja">
         <header className="hoja-head halo-title">
           <h1>¿Qué querés saber?</h1>
-          <p className="sub">
+          <p className="sub" data-proyecto-desc={actual?.id || ''}>
             {actual
               ? actual.descripcion
               : 'Elegí un proyecto y hacé tu pregunta. Cada cita indica el documento y la sección.'}
           </p>
         </header>
 
-        <div
-          className="modes"
-          role="radiogroup"
-          aria-label="Modo de respuesta"
-          onKeyDown={(e) => {
-            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-            e.preventDefault()
-            setMode((m) => (m === 'sintetica' ? 'fragmentos' : 'sintetica'))
-          }}
-        >
-          {[
-            ['sintetica', 'Respuesta sintética'],
-            ['fragmentos', 'Fragmentos'],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={mode === value}
-              tabIndex={mode === value ? 0 : -1}
-              className={mode === value ? 'mode on' : 'mode'}
-              onClick={() => setMode(value)}
+        <div className="controles">
+          <div className="modo-bloque">
+            <div
+              className="modes"
+              role="radiogroup"
+              aria-label="Modo de respuesta"
+              aria-describedby="ayuda-modo"
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+                e.preventDefault()
+                setMode((m) => (m === 'sintetica' ? 'fragmentos' : 'sintetica'))
+              }}
             >
-              {label}
-            </button>
-          ))}
-        </div>
+              {[
+                ['sintetica', 'Respuesta sintética'],
+                ['fragmentos', 'Fragmentos'],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === value}
+                  tabIndex={mode === value ? 0 : -1}
+                  className={mode === value ? 'mode on' : 'mode'}
+                  onClick={() => setMode(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p id="ayuda-modo" className="ayuda-modo">
+              {ayudaDeModo(mode)}
+            </p>
+          </div>
 
-        <div className="proyecto">
-          <label htmlFor="proyecto">Proyecto</label>
-          <select
-            id="proyecto"
-            value={proyecto}
-            disabled={proyectos.length === 0}
-            onChange={(e) => {
-              const next = elegirProyecto(e.target.value, input, busy)
-              setProyecto(next.proyecto)
-            }}
-            required
-          >
-            <option value="">
-              {proyectos.length === 0 ? 'Cargando proyectos…' : 'Elegí un proyecto…'}
-            </option>
-            {proyectos.map((p) => (
-              <option key={p.id} value={p.id}>{p.nombre}</option>
-            ))}
-          </select>
-          {proyectosError ? (
-            <p className="aviso-proyecto" role="alert">
-              {proyectosError}{' '}
-              <button type="button" className="linkish" onClick={cargarProyectos}>
-                Reintentar
+          <div className="proyecto">
+            <label htmlFor="proyecto">Proyecto</label>
+            <select
+              id="proyecto"
+              value={proyecto}
+              disabled={proyectos.length === 0}
+              onChange={(e) => onCambioProyecto(e.target.value)}
+              required
+            >
+              <option value="">
+                {proyectos.length === 0 ? 'Cargando proyectos…' : 'Elegí un proyecto…'}
+              </option>
+              {proyectos.map((p) => (
+                <option key={p.id} value={p.id}>{p.nombre}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="chips" data-proyecto-chips={actual?.id || ''}>
+            {ejemplos.map((q) => (
+              <button
+                key={q}
+                type="button"
+                className="chip"
+                disabled={!proyecto || busy}
+                onClick={() => send(q)}
+              >
+                {q}
               </button>
-            </p>
-          ) : !proyecto ? (
-            <p className="aviso-proyecto" role="status">
-              Elegí un proyecto para preguntar
-            </p>
-          ) : null}
+            ))}
+          </div>
         </div>
 
-        <div className="chips">
-          {ejemplos.map((q) => (
-            <button
-              key={q}
-              type="button"
-              className="chip"
-              disabled={!proyecto || busy}
-              onClick={() => send(q)}
-            >
-              {q}
+        {proyectosError ? (
+          <p className="aviso-proyecto" role="alert">
+            {proyectosError}{' '}
+            <button type="button" className="linkish" onClick={cargarProyectos}>
+              Reintentar
             </button>
-          ))}
-        </div>
+          </p>
+        ) : !proyecto ? (
+          <p className="aviso-proyecto" role="status">
+            Elegí un proyecto para preguntar
+          </p>
+        ) : null}
+
+        {avisoProyecto ? (
+          <p className="aviso-cambio" role="status">
+            {avisoProyecto}{' '}
+            <button
+              type="button"
+              className="linkish"
+              onClick={() => setAvisoProyecto('')}
+            >
+              Cerrar
+            </button>
+          </p>
+        ) : null}
 
         {conversando && (
           <main className="chat" ref={chatRef}>
@@ -246,27 +301,7 @@ export default function App() {
                     </p>
                   )}
                   {m.hits.length > 0 && (
-                    <ul className="sources">
-                      {m.hits.map((h) => (
-                        <li key={h.chunk_id}>
-                          {h.url ? (
-                            <a
-                              className="cite"
-                              href={h.url.startsWith('http') ? h.url : `${import.meta.env.BASE_URL}${h.url}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {h.citation}
-                            </a>
-                          ) : (
-                            <span className="cite estatica">{h.citation}</span>
-                          )}
-                          <span className="snippet">
-                            {h.snippet ?? h.text.slice(0, 220)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <Fragmentos hits={m.hits} respuestaSintetica={m.text} />
                   )}
                 </div>
               ),
