@@ -670,5 +670,38 @@
       "Cómo cierro la planilla del día",
       "Cómo reabro, veo o elimino una planilla cerrada"
     ]
+  },
+  {
+    "q": "La aplicación muestra un error, ¿qué hago?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "v1": true,
+    "section": "La aplicación muestra un error, ¿qué hago?"
+  },
+  {
+    "q": "¿El precio con coma funciona?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "v1": true,
+    "section": "¿El precio con coma funciona?"
+  },
+  {
+    "q": "¿puedo usar STELLA en otra computadora del laboratorio?",
+    "proyecto": "stella",
+    "doc_id": "manual-stella",
+    "section": "¿Puedo usar STELLA en otra computadora del laboratorio?"
+  },
+  {
+    "q": "¿qué es la homologación?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "section": "¿Qué es la homologación en SolutionsCars?"
+  },
+  {
+    "q": "¿Cómo recibo un auto?",
+    "proyecto": "solutionscars",
+    "doc_id": "solutionscars",
+    "v1": true,
+    "section": "Cómo registro el ingreso de un vehículo"
   }
 ]
