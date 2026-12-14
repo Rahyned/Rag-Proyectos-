@@ -88,6 +88,26 @@ def _puntuar(bloque: str, terminos: set[str]) -> int:
     return sum(1 for t in terminos if t in norm)
 
 
+def _cortar_bloque(bloque: str, max_len: int) -> str:
+    """Corta sin partir palabras; en listas/tablas, en la última línea completa."""
+    if len(bloque) <= max_len:
+        return bloque
+    if "\n" in bloque or _es_lista_linea(bloque) or _es_tabla_linea(bloque):
+        lineas = bloque.split("\n")
+        out: list[str] = []
+        largo = 0
+        for ln in lineas:
+            extra = len(ln) + (1 if out else 0)
+            if out and largo + extra > max_len:
+                break
+            if not out and len(ln) > max_len:
+                return ln[:max_len].rsplit(" ", 1)[0].rstrip() or ln[:max_len]
+            out.append(ln)
+            largo += extra
+        return "\n".join(out) if out else bloque[:max_len]
+    return bloque[:max_len].rsplit(" ", 1)[0].rstrip() or bloque[:max_len]
+
+
 def _ventana(bloques: list[str], inicio: int, max_len: int) -> str | None:
     partes: list[str] = []
     largo = 0
@@ -98,9 +118,7 @@ def _ventana(bloques: list[str], inicio: int, max_len: int) -> str | None:
         if partes and largo + extra > max_len:
             break
         if not partes and len(b) > max_len:
-            # Un solo bloque enorme (p. ej. sin puntuación): corta en palabra.
-            corte = b[:max_len].rsplit(" ", 1)[0].rstrip()
-            return corte or b[:max_len]
+            return _cortar_bloque(b, max_len)
         partes.append(b)
         largo += extra
     if not partes:
@@ -129,29 +147,20 @@ def extracto(cuerpo: str, query: str) -> tuple[str, bool]:
         return cuerpo[:_MAX_EXTRACTO], False
 
     terminos = _terminos(query)
-    mejor = ""
-    mejor_score = -1
+    # Elegir el bloque de arranque por coincidencia local (no por la ventana
+    # entera: si no, el relleno inicial “engancha” términos de más adelante).
+    mejor_i = 0
+    mejor_clave = (-1, -1, 0)  # score local, bonus lista, -indice
     for i, bloque in enumerate(bloques):
-        cand = _ventana(bloques, i, _MAX_EXTRACTO)
-        if not cand:
-            continue
-        score = _puntuar(cand, terminos)
-        # Preferir el que empieza en el bloque con más hits locales.
-        score_local = _puntuar(bloque, terminos)
-        clave = (score, score_local, -i)
-        if clave > (mejor_score, -1, 0) and score >= mejor_score:
-            # Comparación estable: mejor score, luego preferir inicio temprano
-            # solo en empate de score total usando score_local.
-            if score > mejor_score or (
-                score == mejor_score and score_local >= _puntuar(
-                    mejor.split("\n", 1)[0] if mejor else "", terminos
-                )
-            ):
-                mejor = cand
-                mejor_score = score
+        local = _puntuar(bloque, terminos)
+        bonus = 1 if _es_lista_linea(bloque) or (bloque[:1].isdigit()) else 0
+        clave = (local, bonus, -i)
+        if clave > mejor_clave:
+            mejor_clave = clave
+            mejor_i = i
 
-    if not mejor or mejor_score <= 0:
-        # Sin coincidencias: arranca por el principio.
-        mejor = _ventana(bloques, 0, _MAX_EXTRACTO) or cuerpo[:_MAX_EXTRACTO]
+    if mejor_clave[0] <= 0:
+        mejor_i = 0
 
+    mejor = _ventana(bloques, mejor_i, _MAX_EXTRACTO) or cuerpo[:_MAX_EXTRACTO]
     return mejor.strip(), False
