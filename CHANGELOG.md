@@ -1,5 +1,62 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-14 — feat/guias-2026-12
+
+### Added
+
+- Casos nuevos de gold (test + tuning) alineados a las guías reescritas por
+  tarea, con regresiones de hechos que el código desmentía en las versiones
+  anteriores.
+- Test de API: `POST /api/search` con `proyecto: "portafolio-web"` responde
+  400 «Proyecto desconocido» y el selector no lo lista.
+
+### Changed
+
+- Guías de uso de STELLA (1.6.6) y SolutionsCars (2.4.0) reemplazadas por
+  versiones organizadas por tarea; PDF de STELLA regenerado (portada
+  «Versión 1.6.6 · Edición de diciembre de 2026»).
+- Gold de STELLA y SolutionsCars pasa de páginas/secciones viejas a
+  encabezados exactos de las guías nuevas.
+- Índice reindexado una sola vez con Cloudflare (`@cf/baai/bge-m3`, 1024d):
+  455 → 237 chunks.
+- Pisos de calidad del gold escalados a la misma proporción sobre el set
+  nuevo (90 casos de test; 36 `v1`).
+
+### Removed
+
+- Proyecto `portafolio-web` del manifiesto, corpus, gold y tests asociados.
+
+### Files
+
+- `corpus/manifiesto.json`
+- `corpus/stella/manual-stella.md`
+- `corpus/stella/manual-stella.pdf`
+- `corpus/solutionscars/solutionscars.md`
+- `corpus/portafolio-web/` (eliminado)
+- `scripts/md2pdf.py`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `data/gold_test.json`
+- `data/gold_tuning.json`
+- `tests/test_gold.py`
+- `tests/test_ingest.py`
+- `tests/test_api_rag.py`
+- `tests/test_retriever.py`
+- `tests/test_eval_gold.py`
+- `scripts/eval_gold.py`
+- `README.md`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped` (`uv run pytest`). Cliente: `npm test` 22 pass;
+`npm run lint` ok; `npm run build` ok (`client/dist` incluye
+`corpus/stella/manual-stella.pdf`). Eval BM25 test hit@3: 90/90. Híbrida
+test hit@3: 89/90. `laboratorio-riodent` sin cambio de chunks (65) ni de
+hits. Selector: tres proyectos.
+
 ## 2026-12-14 — feat/chat-ux-fragmentos
 
 ### Added
