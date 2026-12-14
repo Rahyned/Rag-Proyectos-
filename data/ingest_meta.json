@@ -1,5 +1,5 @@
 {
-  "corpus_sha256": "16059367169b43bec37466b026d3dc8a0b3c72c98bcdbc969614158828fabf4a",
+  "corpus_sha256": "24d7398a8c5295e252499ab104eb6a863221e2af64d7e59b3f0c07e14a142fe5",
   "n_chunks": 251,
   "embed_model": "@cf/baai/bge-m3",
   "dims": 1024,
