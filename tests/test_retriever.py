@@ -323,7 +323,9 @@ def test_search_real_agrega_snippet(monkeypatch):
         pytest.skip("índice no generado")
     rag_service.set_retriever(HybridRetriever())
     try:
-        hits = rag_service.search("¿cómo cargo un cliente nuevo?", 3)
+        hits = rag_service.search(
+            "¿cómo cargo un cliente nuevo?", 3, proyecto="stella",
+        )
     finally:
         rag_service.set_retriever(None)
     assert hits
