@@ -27,7 +27,10 @@
     "q": "quiero cobrarle a un dentista",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo registro un cobro en STELLA"
+    "sections": [
+      "Cómo registro un cobro en STELLA",
+      "Cómo veo lo que me debe un cliente en STELLA"
+    ]
   },
   {
     "q": "¿Cómo importo clientes desde Excel?",
@@ -51,7 +54,7 @@
     "q": "¿Qué pasa si se corta la luz?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo restauro una copia de seguridad en STELLA"
+    "section": "¿Qué pasa si se corta la luz con STELLA abierto?"
   },
   {
     "q": "No se actualiza el programa",
@@ -69,7 +72,10 @@
     "q": "¿Cómo cargo un paciente?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "Cómo doy de alta un trabajo en STELLA"
+    "sections": [
+      "Cómo doy de alta un trabajo en STELLA",
+      "No me deja cargar un trabajo en STELLA"
+    ]
   },
   {
     "q": "¿Cómo cierro el mes?",
@@ -102,7 +108,8 @@
     "sections": [
       "Cómo abro la planilla del día",
       "Cómo agrego un movimiento a la planilla",
-      "Cómo cierro la planilla del día"
+      "Cómo cierro la planilla del día",
+      "Cómo veo y filtro los movimientos de Caja"
     ]
   },
   {
@@ -110,15 +117,20 @@
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
     "sections": [
-      "Cómo entro a Facturación",
-      "Cómo emito una factura electrónica (Factura A o B)"
+      "Cómo emito una factura electrónica (Factura A o B)",
+      "¿Qué es el CAE?",
+      "Qué tipos de documento puedo crear y para qué sirve cada uno",
+      "Cómo entro a Facturación"
     ]
   },
   {
     "q": "en soluciones cars ¿qué es el CAE?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué es el CAE?"
+    "sections": [
+      "¿Qué es el CAE?",
+      "¿Qué pasa si elimino una factura que ya tiene CAE?"
+    ]
   },
   {
     "q": "¿Qué es SolutionsCars?",
@@ -130,25 +142,28 @@
     "q": "¿cómo aviso por WhatsApp que vence la oblea?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo aviso a un cliente de un vencimiento"
+    "sections": [
+      "Cómo aviso a un cliente de un vencimiento",
+      "Cómo funciona Vencimientos"
+    ]
   },
   {
     "q": "¿Dónde veo lo que me deben?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo calculo el balance de un período"
+    "section": "¿Dónde veo lo que me deben en SolutionsCars?"
   },
   {
     "q": "¿Se puede deshacer?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo uso la papelera de clientes, vehículos y proveedores"
+    "section": "¿Se puede deshacer en SolutionsCars?"
   },
   {
     "q": "¿Qué pasa si se corta la luz?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo restauro una copia de seguridad"
+    "section": "¿Qué pasa si se corta la luz en SolutionsCars?"
   },
   {
     "q": "No se actualiza el programa",
@@ -160,13 +175,19 @@
     "q": "No aparece el cliente",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo busco un cliente en SolutionsCars"
+    "sections": [
+      "Cómo busco un cliente en SolutionsCars",
+      "Cómo veo los vehículos de un cliente"
+    ]
   },
   {
     "q": "¿Cómo hago una factura B?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "Cómo emito una factura electrónica (Factura A o B)"
+    "sections": [
+      "Cómo emito una factura electrónica (Factura A o B)",
+      "¿Qué es el CAE?"
+    ]
   },
   {
     "q": "No me deja facturar",
@@ -174,14 +195,18 @@
     "doc_id": "solutionscars",
     "sections": [
       "Cómo entro a Facturación",
-      "Qué es el código de acceso de Facturación e Inventario"
+      "Qué es el código de acceso de Facturación e Inventario",
+      "Cómo emito una factura electrónica (Factura A o B)"
     ]
   },
   {
     "q": "La factura salió con error de AFIP",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "section": "¿Qué hago si AFIP rechaza una factura?"
+    "sections": [
+      "¿Qué hago si AFIP rechaza una factura?",
+      "Cómo emito una factura electrónica (Factura A o B)"
+    ]
   },
   {
     "q": "¿cómo pido una corona de porcelana?",
@@ -248,6 +273,10 @@
       {
         "doc_id": "solutionscars",
         "section": "¿Qué es el CAE?"
+      },
+      {
+        "doc_id": "solutionscars",
+        "section": "Qué tipos de documento puedo crear y para qué sirve cada uno"
       },
       {
         "doc_id": "laboratorio-riodent",

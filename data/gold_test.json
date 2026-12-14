@@ -4,7 +4,10 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "Cómo restauro una copia de seguridad en STELLA"
+    "sections": [
+      "Cómo restauro una copia de seguridad en STELLA",
+      "Cómo hago una copia de seguridad en STELLA"
+    ]
   },
   {
     "q": "¿Cuánto es el descuento de precio para clientes?",
@@ -28,7 +31,11 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "Cómo miro el dashboard de STELLA"
+    "sections": [
+      "Cómo miro el dashboard de STELLA",
+      "Cómo veo lo que me debe un cliente en STELLA",
+      "Cómo registro un cobro en STELLA"
+    ]
   },
   {
     "q": "¿Cuáles son los estados por los que pasa un trabajo?",
@@ -60,7 +67,10 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "Qué hago en el primer arranque de STELLA"
+    "sections": [
+      "Qué hago en el primer arranque de STELLA",
+      "Cómo entro a STELLA"
+    ]
   },
   {
     "q": "¿Cómo genero el informe mensual del laboratorio?",
@@ -84,7 +94,10 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "¿Qué puede hacer cada rol?"
+    "sections": [
+      "¿Qué puede hacer cada rol?",
+      "¿Qué hay en el menú lateral?"
+    ]
   },
   {
     "q": "No me deja entrar",
@@ -119,7 +132,10 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "No me deja entrar a STELLA"
+    "sections": [
+      "No me deja entrar a STELLA",
+      "Cómo entro a STELLA"
+    ]
   },
   {
     "q": "¿Cómo registro que me pagaron?",
@@ -186,7 +202,7 @@
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
     "v1": true,
-    "section": "Cómo registro el ingreso de un vehículo"
+    "section": "El kilometraje no me deja"
   },
   {
     "q": "¿Cómo aviso que vence la oblea?",
@@ -203,7 +219,10 @@
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
     "v1": true,
-    "section": "Qué tipos de documento puedo crear y para qué sirve cada uno"
+    "sections": [
+      "Qué tipos de documento puedo crear y para qué sirve cada uno",
+      "¿Puedo mostrar un presupuesto sin guardarlo?"
+    ]
   },
   {
     "q": "¿cómo hago un pedido?",
@@ -480,7 +499,10 @@
     "q": "¿puedo hacer un presupuesto en STELLA?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
-    "section": "¿STELLA hace facturas de AFIP o presupuestos?"
+    "sections": [
+      "¿STELLA hace facturas de AFIP o presupuestos?",
+      "¿Qué es STELLA y qué puedo hacer con el programa?"
+    ]
   },
   {
     "q": "¿funciona sin internet?",
@@ -507,7 +529,8 @@
     "sections": [
       "Cómo importo clientes desde una planilla en STELLA",
       "Cómo importo trabajos desde una planilla en STELLA",
-      "Cómo importo o exporto productos en STELLA"
+      "Cómo importo o exporto productos en STELLA",
+      "Cómo importo proveedores desde una planilla en STELLA"
     ]
   },
   {
