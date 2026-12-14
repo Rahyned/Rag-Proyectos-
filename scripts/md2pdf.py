@@ -87,8 +87,8 @@ COVER = """
   <div class="sub">Manual de Usuario<br>Guía completa del laboratorio digital</div>
   <div class="rule"></div>
   <div class="meta">
-    Versión 1.6.4<br>
-    Edición de septiembre de 2026<br>
+    Versión 1.6.6<br>
+    Edición de diciembre de 2026<br>
     Documentación en español
   </div>
   <div class="legal">Documento generado para el asistente documental &mdash; STELLA</div>

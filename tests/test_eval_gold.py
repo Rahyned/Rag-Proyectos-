@@ -168,7 +168,7 @@ def test_formato_esperado_pagina_y_seccion():
         "doc_id": "manual", "page": 3, "proyecto": "stella",
     })
     assert "Intro" in _formato_esperado({
-        "doc_id": "web", "section": "Intro", "proyecto": "portafolio-web",
+        "doc_id": "web", "section": "Intro", "proyecto": "solutionscars",
     })
     assert "A" in _formato_esperado({
         "proyecto": "todos",
@@ -207,19 +207,18 @@ def test_acierto_todos_acepta_cualquiera_de_las_specs():
         "q": "¿cómo encargo un trabajo?",
         "proyecto": "todos",
         "acepta": [
-            {"doc_id": "portafolio-web", "section": "¿Qué es esta página?"},
-            {"doc_id": "portafolio-web", "section": "¿Cómo hago un pedido?"},
             {"doc_id": "laboratorio-riodent", "section": "Orden de trabajo"},
             {"doc_id": "solutionscars", "section": "¿Cómo hago un pedido?"},
+            {"doc_id": "stella", "section": "1.7 El flujo completo"},
         ],
     }
     # Ningún acepta en el top 3 → fallo (caso RRF puro del gold).
     misses = [
         {"doc_id": "laboratorio-riodent",
          "seccion": "Lab › ¿Cómo hago un pedido?"},
-        {"doc_id": "portafolio-web",
-         "seccion": "web › Pedir un trabajo"},
-        {"doc_id": "stella", "seccion": "1.7 El flujo completo"},
+        {"doc_id": "solutionscars",
+         "seccion": "SC › Pedir un trabajo"},
+        {"doc_id": "stella", "seccion": "otro capítulo"},
     ]
     assert not _acierto(misses, entry, k=3)
     # Prefijo de sección: «Orden de trabajo digital…» cubre «Orden de trabajo».
@@ -230,9 +229,9 @@ def test_acierto_todos_acepta_cualquiera_de_las_specs():
         {"doc_id": "stella", "seccion": "otro2"},
     ]
     assert _acierto(hits, entry, k=3)
-    # Cualquiera de las specs de portafolio alcanza.
+    # Cualquiera de las specs de SolutionsCars alcanza.
     assert _acierto(
-        [{"doc_id": "portafolio-web",
+        [{"doc_id": "solutionscars",
           "seccion": "x › ¿Cómo hago un pedido?"}],
         entry, k=3,
     )

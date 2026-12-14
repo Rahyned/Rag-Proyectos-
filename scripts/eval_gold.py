@@ -129,10 +129,10 @@ from tests.test_gold import (  # noqa: E402
 
 CASOS = (
     "toma de color",
-    "cuánto sale una página web",
     "cómo hago un pedido al laboratorio",
-    "qué tiene el portafolio",
     "¿cómo hago una copia de seguridad?",
+    "¿Cuáles son los estados por los que pasa un trabajo?",
+    "¿Cuándo un producto está en nivel BAJO, MEDIO u OK?",
 )
 
 _PESOS_FUSE = (0.3, 0.5, 0.7)

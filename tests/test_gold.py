@@ -21,17 +21,15 @@ PROYECTOS = {
     "stella",
     "solutionscars",
     "laboratorio-riodent",
-    "portafolio-web",
     "todos",
 }
 
 # El set de medición (gold_test) no se usa para mover el umbral.
-# BM25 con sección en el léxico + peso de glosario + fragmentos: 100/100
-# (simulado 2026-10; confirmar tras ingest --provider cloudflare).
-# Híbrida: histórico 41/44 con Jina; falta medir el gold de 100 con Cloudflare.
-MIN_BM25_TOP3 = 90
-MIN_HYBRID_TOP3 = 85
-GOLD_V1_N = 44
+# Pisos = ceil(0.90 × positivos) y ceil(0.85 × positivos); se recalculan
+# si cambia el tamaño del gold (misma proporción que el set de 100).
+MIN_BM25_TOP3 = 86
+MIN_HYBRID_TOP3 = 81
+GOLD_V1_N = 39
 
 
 def _gold() -> list[dict]:
@@ -111,14 +109,14 @@ def test_gold_tiene_proyecto_y_los_cortes_no_se_pisan():
     test = _leer(GOLD_TEST_PATH)
     tuning = _leer(GOLD_TUNING_PATH)
     assert test and tuning
-    assert len(test) == 100
+    assert len(test) == 95
     assert sum(1 for item in test if item.get("v1")) == GOLD_V1_N
     assert all(item["proyecto"] in PROYECTOS for item in test + tuning)
     assert any(item["proyecto"] == "stella" for item in test)
     assert any(item["proyecto"] == "stella" for item in tuning)
     assert not ({item["q"] for item in test} & {item["q"] for item in tuning})
     assert sum(1 for item in test + tuning if item["proyecto"] == "todos") >= 4
-    for pid in ("solutionscars", "laboratorio-riodent", "portafolio-web"):
+    for pid in ("solutionscars", "laboratorio-riodent"):
         items = [item for item in test + tuning if item["proyecto"] == pid]
         assert len(items) >= 10, pid
         assert sum(1 for item in items if item.get("vacio")) >= 2, pid

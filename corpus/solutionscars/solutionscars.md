@@ -1,733 +1,614 @@
-# SolutionsCars
+# Manual de uso de SolutionsCars
 
-Documento público para responder preguntas sobre el proyecto. Versión de la aplicación descrita: 2.3.16.
+Versión de la aplicación descrita: 2.4.0. Diciembre de 2026. SolutionsCars es un programa de escritorio para Windows que sirve para administrar un taller mecánico, de GNC y lubricentro: clientes y vehículos, proveedores, stock de repuestos, lista de precios de trabajos, recepción de vehículos, facturación, caja diaria, vencimientos de obleas y pruebas hidráulicas, reportes y configuración. Este manual está organizado por tareas: cada pregunta tiene sus pasos, y los nombres de botones y mensajes son los que muestra el programa.
 
-## Qué es
+## Cómo está organizado SolutionsCars
 
-SolutionsCars es un programa de escritorio para el día a día de un taller mecánico, un centro de GNC o un lubricentro en Argentina. Reemplaza planillas sueltas y anotaciones en papel: el mismo sistema guarda clientes y vehículos, el stock de repuestos, los precios de los trabajos, el ingreso del auto al taller, la caja del día y los comprobantes.
+### ¿Qué es SolutionsCars y qué puedo hacer con el programa?
+SolutionsCars guarda en la misma computadora los clientes y sus vehículos, los proveedores, el stock de repuestos, la lista de precios de los trabajos, las recepciones de vehículos, los documentos (Factura A, Factura B, Remito y Presupuesto) y los movimientos de caja. Con esos datos arma comprobantes en PDF, controla los vencimientos de oblea y prueba hidráulica, calcula balances y exporta planillas de Excel. La factura electrónica se pide a AFIP desde el mismo programa.
 
-El problema que resuelve SolutionsCars es que esas tareas suelen vivir en lugares distintos y se pierden vencimientos, stock o cobros. Está pensado para quien atiende el mostrador y para quien administra el taller. Puede usarse en una sola computadora o, si hace falta que varias personas trabajen a la vez, con una base compartida.
+### ¿Qué hay en el menú lateral?
+A la izquierda está el menú con nueve accesos:
+- Inicio.
+- Clientes y Vehículos (incluye Proveedores).
+- Inventario.
+- Lista de Precios.
+- Recepción.
+- Facturación.
+- Vencimientos.
+- Reportes.
+- Configuración.
 
-## Funcionalidades
+Al pasar el mouse sobre cada ícono se ve su nombre. **Configuración** es solo para cuentas con rol administrador: si otra cuenta intenta entrar, el programa avisa "Acceso restringido: se requiere rol administrador" y vuelve al Inicio.
 
-### Ingreso y roles
+### Cómo ingreso a SolutionsCars
+1. Abrí SolutionsCars. Aparece la pantalla de ingreso con el logo a un lado y el formulario al otro.
+2. Escribí **Usuario** y **Contraseña**.
+3. Tocá **Iniciar Sesión** o apretá **Enter**.
 
-SolutionsCars pide usuario y contraseña al abrir. Hay un rol de administrador y un rol de uso cotidiano. El administrador entra a Configuración; el resto del equipo trabaja en clientes, recepción, vencimientos y reportes. La primera vez que una cuenta debe renovar la clave, SolutionsCars pide una contraseña nueva antes de seguir. Si alguien se equivoca varias veces, el ingreso queda pausado un rato.
+Si el usuario o la contraseña no coinciden, el programa dice "Usuario o contraseña incorrectos". Después de 5 intentos fallidos con el mismo usuario, bloquea ese usuario por 5 minutos y muestra "Demasiados intentos. Espere N segundos.".
 
-Inventario, lista de precios y facturación piden además un código numérico propio de cada usuario. Así no cualquiera que tenga la sesión abierta puede cambiar precios, stock o emitir un comprobante.
+El programa no tiene una pantalla para crear usuarios ni para recuperar una contraseña olvidada. Si no tenés la contraseña, tiene que dártela quien instaló o administra el programa.
 
-### Clientes, vehículos y proveedores
+### Qué pasa la primera vez que entro con la cuenta de administrador
+La cuenta de administrador que trae el programa instalado tiene una contraseña provisoria. Al entrar por primera vez, SolutionsCars muestra "Cambio de contraseña obligatorio" y pide:
+1. **Nueva contraseña** y **Confirmar contraseña** (tienen que ser iguales).
+2. **Nuevo PIN de Facturación** y **Nuevo PIN de Inventario**.
+3. Tocá **Guardar**.
 
-En SolutionsCars el módulo Clientes y Vehículos tiene tres pestañas: clientes, vehículos y proveedores. De cada cliente se guarda nombre, teléfono, correo, dirección, documento y condición frente al IVA. De cada vehículo, la patente (dominio), marca, modelo, año, kilometraje, datos de motor, regulador y chasis, y las fechas de vencimiento de la oblea GNC y de la prueba hidráulica.
+Los PIN no pueden ser los valores que trae el programa por defecto; si lo intentás, avisa "Los PIN no pueden ser los valores por defecto". No se puede seguir sin definir los dos PIN. Elegí valores propios y no los compartas.
 
-Eso resuelve el problema de no saber a quién pertenece un auto ni cuándo vence un trámite. Un cliente no se borra si todavía tiene vehículos o comprobantes asociados. Las bajas son recuperables: el registro queda marcado y se puede restaurar.
+### Qué es el código de acceso de Facturación e Inventario
+Al tocar **Facturación** o **Inventario** en el menú, aparece un cuadro "Acceso a Facturación" o "Acceso a Inventario" que pide "Ingrese su código de acceso". Es el PIN de cada usuario (el que se define en el primer ingreso).
+1. Escribí el código en **Código**.
+2. Tocá **Aceptar** (o Enter).
 
-### Inventario
+Si es incorrecto, dice "Código inválido". Con **Cancelar** volvés al Inicio. Los demás módulos no piden código.
 
-El inventario de SolutionsCars lleva los productos físicos: aceites, filtros, repuestos. Cada ítem tiene un código (SKU, también se puede cargar con lector de barras), descripción, categoría, cantidad, stock mínimo, precio de costo, precio de venta, proveedor y transporte.
+### Qué veo en la pantalla de Inicio
+El Inicio dice "Bienvenido a SolutionsCars" y muestra:
+- Tarjetas de acceso rápido a cada módulo, entre ellas **Planilla Diaria** ("Caja del día"), que lleva directo a la caja de Facturación. La tarjeta de Configuración solo aparece para administradores.
+- Un aviso de vencimientos (por ejemplo "3 vencidos · 2 en los próximos 7 días") con **Ver detalle →**, que abre Vencimientos.
+- Si el certificado de AFIP está vencido o por vencer, una tarjeta "Certificado AFIP vencido" con **Renovar certificado AFIP** y **Configuración →**.
+- Un panel **ACTIVIDAD RECIENTE** con los últimos hechos del sistema (clientes nuevos, recepciones, facturas, remitos y presupuestos, stock actualizado, vencimientos próximos). Si no hay nada, dice "Sin actividad reciente".
 
-El problema que resuelve es quedarse sin repuesto sin enterarse, o no saber a qué precio se compró. La lista marca el stock en verde (normal), naranja (se está acabando) o rojo (hay que reponer). Se pueden ajustar precios de varios productos a la vez por porcentaje. Lo que se elimina va a una papelera y se puede restaurar. El precio de costo queda detrás del código de acceso del módulo.
+### Qué atajos de teclado tiene SolutionsCars
+- **F5**: actualiza la pantalla actual (en el Inicio, vuelve a cargar los datos).
+- **Ctrl + S**: guarda, en las pantallas que lo permiten (por ejemplo, la planilla de un proveedor).
+- **Enter**: en la pantalla de ingreso, equivale a Iniciar Sesión.
+- **Escape**: cierra los paneles de sugerencias de los campos de búsqueda de clientes y vehículos.
 
-### Lista de precios
+### Cómo cierro sesión o salgo del programa
+Tocá **Salir** (arriba en el Inicio, o **Salir del programa**). El programa pregunta si querés **Cerrar sesión** (volver a la pantalla de ingreso), **Cerrar programa** o **Cancelar**.
 
-La lista de precios de SolutionsCars no es el stock: son los trabajos del taller y lo que se cobra según el tipo de cliente. Viene con secciones de mecánica y GNC (frenos, embrague, cilindros, válvulas, electrónica, entre otras). Cada sección tiene columnas de precio distintas, por ejemplo público, servicio público y concesionaria.
+### Dónde guarda SolutionsCars mis datos
+Todo se guarda en la misma computadora, junto a la carpeta del programa:
+- La base de datos está en la carpeta db, en el archivo solutionscars.db.
+- Las copias de seguridad están en la carpeta backups.
+- Los Excel que exportás desde Reportes están en la carpeta data.
 
-Resuelve el problema de cotizar de memoria o con una planilla que no coincide con lo que se factura. Se pueden agregar secciones y columnas, imprimir o guardar un PDF por sección, y recuperar ítems desde una papelera. Borrar productos del inventario no vacía esta lista.
+## Clientes y Vehículos
 
-### Recepción de vehículos
-
-La recepción de SolutionsCars se usa cuando entra un auto. Se elige cliente y vehículo, se anota el kilometraje (no puede ser menor al último registrado) y el trabajo a hacer. Después hay una inspección visual: aceites, líquidos, luces, neumáticos, frenos y otros ítems se marcan como sin revisar, bien o con atención. También se cargan niveles de líquidos.
-
-Al generar el comprobante, SolutionsCars guarda la orden y arma un PDF. En el historial se busca por cliente, vehículo o fecha, se ve el detalle, se regenera el PDF y se cambia el estado: pendiente, en proceso, completado o cancelado. Así el taller no depende de un papel suelto para saber en qué estado quedó cada ingreso.
-
-### Facturación
-
-SolutionsCars emite cuatro tipos de documento: factura A, factura B, remito y presupuesto. Se elige cliente, vehículo si corresponde, condición de IVA, medio de pago (efectivo, transferencia, débito, crédito o QR) y quién atendió. Los ítems salen del inventario o se escriben a mano (descripción y precio); los escritos a mano no descuentan stock.
-
-Guardar una factura A o B descuenta stock y, si la facturación electrónica está activa, pide la autorización fiscal. La factura A discrimina IVA: el precio del ítem es neto y se suma el impuesto. La factura B toma el precio del ítem como precio final, con el IVA ya incluido, para que el total que ve el cliente no crezca de más. Remitos y presupuestos no llevan IVA.
-
-Imprimir arma un PDF para mostrar o probar, sin guardar ni autorizar. Guardar PDF solo deja el archivo en la computadora. El historial filtra por cliente, vehículo, categoría y período. Si se elimina un documento con productos de stock, la mercadería vuelve al inventario. Borrar en SolutionsCars una factura que ya fue autorizada no la anula ante el fisco: hay que hacer el trámite legal correspondiente con un contador.
-
-### Caja y planilla diaria
-
-La caja de SolutionsCars está en Facturación, en la pestaña Caja. Es la planilla del día: ingresos y egresos con entidad, concepto, monto, medio de pago y categoría (cobranza, adelanto, servicios, proveedores, impuestos, varios). Arriba se ve el total de ingresos, egresos y el balance.
-
-Al cerrar la jornada, SolutionsCars muestra un resumen y pasa los movimientos a las transacciones de caja. Se puede reabrir una planilla del mismo día si hay que corregir algo, siempre que no haya otra abierta para esa fecha. Hay historial de planillas cerradas y un listado de movimientos con filtros.
-
-### Vencimientos
-
-SolutionsCars agrupa los vehículos según la oblea GNC y la prueba hidráulica: vencidos, los de esta semana y los de los próximos días. Cada tarjeta muestra dominio, modelo, cliente, teléfono, tipo de vencimiento y cuántos días faltan o pasaron.
-
-El problema es perder clientes que tenían que volver a hacer el trámite. Desde cada tarjeta se abre WhatsApp con un mensaje listo o se previsualiza un correo antes de enviarlo. Cuántos días antes aparece cada alerta se ajusta en Configuración.
-
-### Reportes
-
-Los reportes de SolutionsCars muestran de un vistazo cuántos clientes, vehículos, repuestos, productos con stock bajo y órdenes hay. El balance se calcula por día, mes o año (ingresos, egresos y diferencia). Se exporta a Excel el balance del período, el inventario completo o los clientes con sus vehículos y vencimientos. Los archivos quedan en la carpeta de documentos del programa.
-
-### Configuración del taller
-
-Configuración en SolutionsCars es solo para el administrador. Ahí se cargan nombre del taller, razón social, dirección, teléfono, ingresos brutos, inicio de actividades y un lema que sale en el PDF fiscal. También están los días de alerta de oblea, prueba hidráulica y certificado fiscal; el punto de venta y el modo de facturación electrónica (prueba o producción); las copias de la base; la copia en la nube; y la búsqueda de actualizaciones del programa.
-
-### Copias de seguridad y actualizaciones
-
-SolutionsCars puede hacer una copia de la base en el momento o de forma automática a una hora elegida. Esas copias se listan, se restauran o se borran desde Configuración. Si se conecta una cuenta de Google Drive, cada backup puede subirse a la nube y restaurarse desde ahí.
-
-Desde el mismo lugar se busca si hay una versión nueva. Si el administrador acepta, SolutionsCars descarga el instalador, se cierra, instala y al volver a abrir avisa si la versión quedó aplicada o hay que reintentar.
-
-## Cómo se usa
-
-### Entrar y moverse
-
-1. Abrir SolutionsCars. A la izquierda está el logo; a la derecha, usuario y contraseña.
-2. Iniciar sesión. Si el programa pide cambiar la contraseña, definir una nueva y confirmarla.
-3. En Inicio hay tarjetas a cada módulo y, a un costado, la actividad reciente.
-4. El menú lateral lleva a Inicio, Clientes y Vehículos, Inventario, Lista de Precios, Recepción, Facturación, Vencimientos, Reportes y Configuración.
-5. F5 recarga la pantalla actual. Ctrl+S guarda cuando la pantalla lo permite.
-6. Salir ofrece cerrar la sesión o cerrar el programa.
-
-### Cargar un cliente y su auto
-
-1. En SolutionsCars abrir Clientes y Vehículos.
-2. Completar nombre (obligatorio) y el resto de los datos, incluida la condición frente al IVA, y guardar.
-3. Pasar a Vehículos, elegir ese cliente y cargar dominio, marca, modelo, kilometraje y vencimientos.
-4. Guardar. Desde la ficha del cliente se puede desplegar la lista de sus vehículos.
-5. En Proveedores, el nombre y el alias son obligatorios.
-
-### Dar de alta un repuesto
-
-1. Entrar a Inventario en SolutionsCars e ingresar el código de acceso.
-2. Completar SKU, descripción, categoría, cantidades y precios, y guardar.
-3. Para reponer o corregir, usar el lápiz de la fila. Para sacar un producto del uso diario, el tacho lo manda a la papelera.
-4. Ajustar precios elige categoría o búsqueda, los productos, si sube o baja, y el porcentaje.
-
-### Hacer un presupuesto o una factura
-
-1. Entrar a Facturación en SolutionsCars con el código de acceso.
-2. Elegir tipo: presupuesto para cotizar, remito para entregar sin facturar todavía, factura A para responsable inscripto o factura B para consumidor final.
-3. Elegir cliente, vehículo si hace falta, medio de pago y quien atendió.
-4. Agregar productos del inventario o un ítem escrito a mano, con cantidad y categoría (repuestos, GNC, reparaciones o lubricentro).
-5. Imprimir si solo hay que mostrarlo. Guardar cuando el comprobante tiene que quedar registrado. En factura A o B, Guardar es el paso que descuenta stock y busca la autorización fiscal.
-6. En Historial, filtrar el período para ver totales.
-
-### Sacar un balance
-
-1. En Reportes de SolutionsCars elegir día, mes o año y calcular.
-2. Exportar el balance, el inventario o los clientes a Excel.
-3. El archivo queda en la carpeta de documentos del programa.
-
-## Tareas paso a paso
-
-### Cómo entro a SolutionsCars
-
-1. Abrí SolutionsCars. A un lado está el logo y al otro los campos Usuario y Contraseña. El candado deja ver la clave.
-2. Tocá Iniciar Sesión.
-3. Si la cuenta debe renovar la clave, el cuadro Cambio de contraseña obligatorio pide Nueva contraseña y Confirmar contraseña. Tocá Guardar. Si no coinciden, dice Las contraseñas no coinciden.
-
-Resultado: se abre Inicio, con tarjetas a los módulos. El menú lleva a Inicio, Clientes y Vehículos, Inventario, Lista de Precios, Recepción, Facturación, Vencimientos, Reportes y Configuración.
-
-Nota: si faltan los dos campos, el aviso es Usuario y contraseña son requeridos. Si no coinciden, Usuario o contraseña incorrectos. Si insiste, puede decir Demasiados intentos y cuántos segundos esperar. SolutionsCars no publica usuario ni clave de fábrica.
+El módulo **Clientes y Vehículos** tiene tres pestañas: **Clientes**, **Vehículos** y **Proveedores**. Cada una tiene su formulario para cargar (NUEVO CLIENTE, NUEVO VEHÍCULO, NUEVO PROVEEDOR) y su lista debajo (CLIENTES REGISTRADOS, VEHÍCULOS REGISTRADOS, PROVEEDORES REGISTRADOS). Las listas se recorren con **Página anterior** y **Página siguiente**.
 
 ### Cómo agrego un cliente en SolutionsCars
+1. Entrá a **Clientes y Vehículos** y quedate en la pestaña **Clientes**.
+2. Completá **Nombre** (es lo único obligatorio), **Teléfono**, **Email**, **Dirección** y **DNI / CUIL**.
+3. Elegí la **Condición frente al IVA**: Responsable Inscripto, Consumidor Final, Monotributista, Exento o Sujeto No Alcanzado.
+4. Tocá **Guardar cliente**.
 
-1. Abrí Clientes y Vehículos. La pestaña Clientes está primero.
-2. Completá Nombre. También están Teléfono, Email, Dirección, DNI / CUIL y Condición frente al IVA.
-3. Tocá Guardar cliente.
+El programa muestra "Cliente agregado". Si falta el nombre, dice "El nombre es obligatorio". Con **Limpiar** se vacía el formulario.
 
-Resultado: el cliente queda en la lista de abajo. Si no hay ninguno, dice Sin clientes registrados.
+### Cómo corrijo los datos de un cliente en SolutionsCars
+1. En la lista de clientes, tocá el ícono de editar de la fila. Los datos pasan al formulario.
+2. Cambiá lo que necesites.
+3. Tocá **Guardar cliente**. Dice "Cliente actualizado".
 
-Nota: Limpiar vacía el formulario sin guardar. Para sacarlo de la lista, SolutionsCars pregunta ¿Eliminar a …? y ofrece Cancelar o Eliminar. No se borra si todavía tiene vehículos o comprobantes asociados.
+### Cómo busco un cliente en SolutionsCars
+Escribí en el cuadro **Buscar** (dice "Escriba nombre o DNI"). La lista se filtra con lo que tipeás.
 
-### Cómo cargo un vehículo en SolutionsCars
+### Cómo veo los vehículos de un cliente
+En la fila del cliente aparece la cantidad ("2 vehículo(s)") y el botón **Ver vehículos**. Al abrirlo se despliegan los vehículos asociados con sus datos. Desde ahí podés tocar **+ Agregar vehículo** (te lleva al formulario con ese cliente elegido), el ícono de editar vehículo o el de eliminar vehículo. Si no tiene vehículos, dice "Sin vehículos asociados".
 
-1. En Clientes y Vehículos de SolutionsCars, pasá a la pestaña Vehículos.
-2. En Cliente escribí o elegí una sugerencia. El vehículo pide un cliente.
-3. Completá Dominio, Marca, Modelo, Año y Kilometraje. Si corresponde, N° Cilindros, N° Motor, N° Regulador, N° Chasis, Vto. Oblea y Vto. P.H. Las fechas van dd/mm/aaaa.
-4. Tocá Guardar vehículo.
+### Cómo elimino un cliente en SolutionsCars
+1. En la fila del cliente, tocá el ícono de eliminar.
+2. El programa pregunta "¿Mover «nombre» a la papelera?". Confirmá.
 
-Resultado: la tabla muestra dominio, marca/modelo, cliente y los vencimientos.
+El cliente no se borra: queda en la papelera y se puede restaurar. Si el cliente tiene vehículos o documentos, no se puede eliminar: el programa avisa "No se puede eliminar el cliente: tiene N vehículo(s) y N documento(s) asociados. Elimine o reasigne esos registros primero.".
 
-Nota: el kilometraje tiene que ser un número entero. Si es menor al que ya tenía ese auto, dice El kilometraje no puede ser menor al último registrado. Borrar pregunta ¿Eliminar el vehículo …? y avisa que no se puede deshacer.
+### Cómo agrego un vehículo en SolutionsCars
+1. Pasá a la pestaña **Vehículos** (o tocá **+ Agregar vehículo** en la fila de un cliente).
+2. Elegí el **Cliente** (escribí el nombre o elegí una sugerencia).
+3. Completá **Dominio** (por ejemplo AAA123 o AA123BB), **Marca**, **Modelo**, **Año** y **Kilometraje**.
+4. En DATOS TÉCNICOS cargá **N° Cilindros**, **N° Motor**, **N° Regulador** y **N° Chasis** (sirven para los vehículos con GNC).
+5. En VENCIMIENTOS cargá **Vto. Oblea** y **Vto. P.H.** con el formato dd/mm/aaaa.
+6. Tocá **Guardar vehículo**.
+
+Son obligatorios el dominio, el cliente, la marca y el kilometraje. Dice "Vehículo agregado" al guardar. El dominio no puede tener más de 10 caracteres, y año, kilometraje y cilindros tienen que ser números enteros. El kilometraje va de 0 a 9.999.999 y, al editar un vehículo, no puede ser menor al último registrado.
+
+En la lista, un vehículo con cilindros, motor o regulador sin cargar muestra la leyenda "datos incompletos" debajo del dominio.
+
+### Qué pasa si el dominio no tiene el formato argentino
+Si el dominio no coincide con AAA123 ni con AA123BB, el programa pregunta "El dominio no coincide con el formato argentino (AAA123 o AA123BB). ¿Guardar igual? (motos, importados u otros casos)". Con **Guardar igual** se guarda como lo escribiste.
+
+### Qué pasa si el dominio ya existe
+Si ya hay un vehículo con ese dominio, dice "Ya existe un vehículo con dominio …". Si el vehículo existente está en la papelera, el programa pregunta "El dominio … pertenece a un vehículo eliminado. ¿Restaurarlo?" y ofrece **Restaurar**.
+
+### Cómo corrijo o elimino un vehículo
+- Para corregir, tocá el ícono de editar de la fila, cambiá los datos y tocá **Guardar vehículo** ("Vehículo actualizado").
+- Para eliminar, tocá el ícono de eliminar y confirmá "¿Mover el vehículo … a la papelera?". Queda en la papelera ("Vehículo movido a la papelera").
+
+### Cómo uso la papelera de clientes, vehículos y proveedores
+Cada pestaña tiene un botón **Papelera** con un número que indica cuántos elementos hay. Al abrirla se ve la lista de lo eliminado con su fecha ("Eliminado"). Para recuperar uno, tocá **Restaurar** y confirmá.
+- Un vehículo no se puede restaurar si su cliente está en la papelera: primero restaurá al cliente ("No se puede restaurar el vehículo: el cliente está en la papelera. Restaurá el cliente primero.").
+- Un cliente no se puede restaurar si ya hay un cliente activo con el mismo DNI o CUIT: el programa avisa "Ya hay un cliente activo con el DNI/CUIT …".
+- Un cliente que está en la papelera no se puede duplicar cargando de nuevo el mismo DNI.
+- Si la papelera acumula muchos elementos viejos, el programa sugiere purgar los de más de 1 año para mantener la base liviana.
 
 ### Cómo agrego un proveedor en SolutionsCars
+1. Pasá a la pestaña **Proveedores**.
+2. Completá **Nombre** y **Alias** (los dos son obligatorios), y si querés **Teléfono**, **Email**, **Dirección** y **Horario de atención** (por ejemplo "Lun a Vie 8 a 17, Sáb 8 a 12").
+3. Tocá **Guardar proveedor**.
 
-1. En Clientes y Vehículos, abrí la pestaña Proveedores.
-2. Completá Nombre y Alias. Teléfono, Email y Dirección son el resto del formulario.
-3. Tocá Guardar proveedor.
+Dice "Proveedor agregado". Si falta el nombre, "El nombre es obligatorio"; si falta el alias, "El alias es obligatorio".
 
-Resultado: aparece en Proveedores registrados. Si la lista está vacía, dice Sin proveedores registrados.
+### Cómo veo, edito o elimino un proveedor
+Cada proveedor es una tarjeta con cuatro íconos: **Ver detalles** (muestra dirección, contacto y horario), **Planillas** (abre su planilla tipo Excel), **Editar** y **Eliminar**. Eliminar pregunta "¿Mover «nombre» a la papelera?" y lo manda a la papelera, de donde se restaura. Si el proveedor no tiene datos de contacto, la tarjeta dice "Sin datos de contacto".
 
-Nota: el nombre y el alias son los datos que el formulario marca para el alta. Eliminar pregunta ¿Eliminar a …?.
+## Planilla de un proveedor
 
-### Cómo doy de alta un repuesto en SolutionsCars
+### Cómo abro la planilla de un proveedor
+1. En **Clientes y Vehículos** → **Proveedores**, tocá el ícono **Planillas** de la tarjeta del proveedor.
+2. Se abre la planilla en pantalla completa. Si el proveedor todavía no tiene ninguna, dice "Este proveedor no tiene planillas".
+3. Para salir, tocá **Volver**. Si hay cambios sin guardar, el programa pregunta qué querés hacer ("Cambios sin guardar. ¿Qué deseas hacer?") y podés descartarlos.
 
-1. Entrá a Inventario. El cuadro se llama Acceso a Inventario y dice Ingrese su código de acceso. El campo es Código. Tocá Aceptar.
-2. Completá SKU, Descripción, Categoría, Cantidad, Stock Mín., P. Costo, P. Venta, Proveedor y Transporte.
-3. Tocá Guardar producto.
+La planilla funciona como una hoja de Excel: se guarda dentro del programa, separada por pestañas, una por tema (por ejemplo, la lista de precios de ese proveedor).
 
-Resultado: el producto entra a la lista. El color marca el stock: verde normal, naranja se está acabando, rojo hay que reponer.
+### Cómo cargo datos y fórmulas en la planilla
+1. Tocá una celda y escribí un valor, o una fórmula que empiece con =. Confirmá con **Enter** o con el botón de confirmar; con **Escape** o el botón de cancelar se descarta.
+2. La barra de fórmulas muestra la referencia de la celda (por ejemplo B3) y su contenido ("Escribe un valor o fórmula...").
+3. Tocá **Guardar** (o Ctrl + S). Dice "Planilla guardada".
 
-Nota: si el código está vacío, el campo dice Ingrese su código. Si no sirve, Código inválido. El mismo cuadro de inventario abre también Lista de Precios. El precio de costo queda detrás de ese código.
+Las fórmulas soportan 8 funciones, en español o en inglés: SUMA (SUM), PROMEDIO (AVERAGE), SI (IF), MAX, MIN, CONTAR (COUNT), REDONDEAR (ROUND) y ABS. Si el cálculo es demasiado grande, el programa lo corta y avisa "El cálculo tardó demasiado y se cortó".
 
-### Cómo ajusto precios del inventario en SolutionsCars
+### Cómo doy formato a las celdas de la planilla
+La barra de herramientas tiene: Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Copiar (Ctrl+C), Pegar (Ctrl+V), Insertar fila arriba, Borrar fila(s), Negrita, Cursiva, Color de texto, Color de fondo, Alinear a la izquierda, Centrar, Alinear a la derecha, Bordes, Formato de número y Ancho de columna.
+- El formato de número ofrece General, Entero, Número, Moneda y Porcentaje, con formato argentino.
+- El ancho de columna va de 3 a 40; vacío usa el ancho por defecto.
+- Borrar filas no pide confirmación, pero Ctrl+Z lo deshace.
 
-1. En Inventario, abrí el ajuste de precios.
-2. Elegí Categoría o escribí en Buscar producto.
-3. Marcá los productos, o Seleccionar todos.
-4. Completá Porcentaje (el ejemplo de la pantalla es 15) y Tipo de ajuste.
-5. Tocá Aplicar Ajuste. Cancelar cierra sin cambiar.
+### Cómo manejo las pestañas de una planilla
+- **Nueva pestaña**: escribí el nombre y tocá **Crear**. Hay un máximo de 20 pestañas activas por proveedor y el nombre puede tener hasta 31 caracteres.
+- **Renombrar**: cambia el nombre de la pestaña.
+- **Enviar a la papelera**: pregunta "¿Enviar la pestaña «nombre» a la papelera?". Desde la papelera de pestañas se puede **Restaurar**.
 
-Resultado: esos precios de venta se mueven el porcentaje elegido.
+### Cómo exporto e importo una planilla con Excel
+- **Exportar** guarda todas las pestañas en un archivo .xlsx. **Exportar y abrir** lo guarda y lo abre.
+- **Importar** lee las hojas de un archivo de Excel (.xlsx) como pestañas nuevas. Antes de crear nada, el programa muestra un resumen ("Se van a crear N pestañas") con los avisos y lo que queda afuera: **Aceptar** crea, **Cancelar** no toca nada. Si ya tenés 20 pestañas, no hay lugar para importar.
 
-Nota: sacar un producto del uso diario abre Mover a papelera y pregunta si moverlo. Desde la papelera se puede Restaurar. Vaciar papelera avisa que no se podrán recuperar.
+### Qué pasa si dos personas editan la misma planilla
+Si la planilla se modificó desde otra ventana, al guardar aparece "Conflicto de versión: la planilla fue modificada en otra ventana. Podés recargar (se pierden los cambios locales) o cancelar".
 
-### Cómo armo un precio de trabajo en SolutionsCars
+## Inventario
 
-1. Abrí Lista de Precios. Pide el mismo acceso que Inventario: Acceso a Inventario y el Código.
-2. Elegí la sección en Filtrar por sección, o cargá una nueva: Agregar seccion pide Nombre de la seccion y Columnas separadas por coma. El ejemplo de columnas es PRODUCTO, PUBLICO, CONCESIONARIA.
-3. Guardá la fila del trabajo con su precio.
-4. Para papel, Guardar PDF de esa sección.
+### Cómo entro a Inventario
+Tocá **Inventario** en el menú e ingresá tu código de acceso (PIN de Inventario). Arriba hay tres tarjetas: **Stock OK**, **Stock Medio** y **Stock Bajo**, cada una con la cantidad de productos en ese estado. Al tocar una tarjeta se abre su lista, con un buscador ("Buscar en este nivel (SKU / descripción)") y el botón **Ver en la tabla**.
 
-Resultado: la lista de trabajos queda aparte del stock. Borrar un repuesto del inventario no vacía estas secciones.
+### Cómo agrego un producto al inventario
+1. En el formulario **NUEVO PRODUCTO**, completá **SKU** y **Descripción** (los dos son obligatorios).
+2. Elegí la **Categoría** (Lubricantes, Filtros, Repuestos, Herramientas u Otros).
+3. Completá **Cantidad**, **Stock Mín.** (si lo dejás vacío queda en 5), **P. Costo**, **Proveedor** y **Transporte**.
+4. Tocá **Guardar producto**. Dice "Producto agregado".
 
-Nota: Limpiar lista pregunta ¿Borrar todos los productos de todas las secciones?. La papelera de esta lista también se puede vaciar, y ese vaciado no se recupera.
+**P. Venta** no se escribe acá: es de solo lectura y dice "Se edita en Lista de precios". El precio de venta se cambia en Lista de Precios (ver "Cómo vinculo un producto con Lista de Precios"). Si el SKU ya existe en otro producto, avisa "El SKU ya existe en otro producto". Cantidad, stock mínimo y costo no pueden ser negativos.
 
-### Cómo recibo un auto en SolutionsCars
+### Cómo genero un código interno (SC000001) para un producto sin código
+1. Dejá vacío el campo **SKU**.
+2. Tocá **Generar código**. El programa completa el SKU con el próximo código propio: SC000001, SC000002, etc.
+3. Terminá de cargar el producto y tocá **Guardar producto**.
 
-También se pregunta como: ¿Cómo recibo un auto? En SolutionsCars el auto entra por Recepción, no por un pedido de tienda.
+El código no se guarda hasta que guardás el producto. Si el SKU ya tiene un valor, avisa "El SKU ya tiene un valor. Borrálo si querés generar uno interno.".
 
-1. Abrí Recepción. La pestaña Nuevo Comprobante es la del ingreso.
-2. Elegí Cliente y Vehículo. El vehículo es obligatorio.
-3. Anotá Kilometraje y Descripción del trabajo.
-4. Marcá la inspección. Cada toque pasa el ítem de estado.
-5. Tocá Generar comprobante PDF y en Guardar comprobante como… elegí dónde dejarlo.
+### Cómo imprimo etiquetas con código de barras
+1. En la lista de productos, marcá los productos con la casilla de la izquierda (o la casilla del encabezado para marcar todos).
+2. Tocá **Imprimir seleccionados**, o **Imprimir todos** para todo el inventario.
+3. En "Códigos de barras" elegí **Abrir** o **Imprimir**, y **Cerrar** al terminar.
 
-Resultado: queda la orden y el PDF. En Comprobantes Generados se busca por cliente, vehículo o fecha (DD/MM/YYYY), se ve el detalle y se puede Regenerar PDF.
+Si no marcaste ninguno, dice "Seleccioná al menos un producto". El PDF lleva códigos de barras para leer con el escáner en Inventario.
 
-Nota: si el kilometraje no es un entero, dice El kilometraje debe ser un número entero válido. Si es más bajo que el anterior, no deja guardarlo. El estado de la orden se cambia desde el comprobante: pendiente, en proceso, completado o cancelado. Cancelar pide Confirmar Cancelación.
+### Cómo cargo un producto con escáner de código de barras
+1. Hacé foco en el campo **SKU** y escaneá el código.
+2. Si el SKU ya existe, el programa avisa "SKU existente. Escanear nuevamente para cargar." y, al escanear de nuevo, carga el producto para editarlo.
+3. Si el SKU no existe, dice "SKU '…' no encontrado. Completá los datos para crear nuevo producto.".
+4. Si el producto está en la papelera, avisa que se usa el formulario o se escanea de nuevo para restaurarlo.
 
-### Cómo hago un presupuesto en SolutionsCars
+### Cómo corrijo un producto
+1. Tocá el ícono de editar en la fila. Los datos pasan al formulario y el botón pasa a **Guardar cambios**.
+2. Cambiá lo necesario y guardá. Dice "Producto actualizado".
 
-1. Abrí Facturación. El cuadro Acceso a Facturación pide el código. Aceptar entra; Código inválido no.
-2. En Tipo Documento elegí Presupuesto.
-3. Elegí Cliente. Vehículo es opcional. Completá Método de pago y Atendido por.
-4. En Producto escribí un SKU o una descripción del inventario, o un ítem a mano con Cant. y P. Unit. Categoría puede ser repuestos, GNC, reparaciones o lubricentro.
-5. Imprimir arma el PDF para mostrarlo. Guardar lo deja registrado.
+Si el stock cambió mientras editabas (por ejemplo por una venta), avisa "El stock cambió mientras editabas (ahora hay N). Revisá la cantidad.".
 
-Resultado: el presupuesto no lleva IVA y no pide autorización fiscal. Imprimir no guarda ni autoriza.
+### Cómo elimino y restauro un producto
+- Tocá el ícono de eliminar y confirmá "¿Mover «producto» a la papelera?". No se borra: queda en la papelera ("Producto movido a la papelera").
+- El botón **Papelera** (con un número) abre la lista de eliminados. Con **Restaurar** vuelve al inventario; el programa avisa "Los precios pueden estar desactualizados. Revise y ajuste si es necesario después de restaurar.".
 
-Nota: si el precio del ítem es cero, SolutionsCars avisa Precio en cero y ofrece Cargar precio o Agregar con $0.
+### Qué significan OK, MEDIO y BAJO en el stock
+Cada producto muestra una etiqueta de color según su cantidad y su stock mínimo:
+- **BAJO** (rojo): la cantidad es igual o menor al stock mínimo.
+- **MEDIO** (naranja): la cantidad supera el mínimo pero no llega a una vez y media el mínimo (hasta 1,5 veces).
+- **OK** (verde): la cantidad supera 1,5 veces el stock mínimo.
 
-### Cómo hago una factura B en SolutionsCars
+Por ejemplo, con stock mínimo 10: de 0 a 10 es BAJO, de 11 a 15 es MEDIO y desde 16 es OK.
 
-1. En Facturación de SolutionsCars, con el código aceptado, elegí Factura B en Tipo Documento.
-2. Elegí el cliente. La condición frente al IVA sale de la ficha. DNI / CUIT no es obligatorio en la B.
-3. Cargá los ítems. En la factura B el precio que escribís es el final, con el IVA ya incluido.
-4. Elegí el medio de pago: efectivo, transferencia, débito, crédito o QR.
-5. Imprimir solo muestra el PDF. Guardar es el paso que descuenta el stock de los productos del inventario y, si la facturación electrónica está activa, pide la autorización.
+### Cómo busco, filtro y oculto columnas en Inventario
+- El cuadro **Buscar** filtra por SKU, descripción y otros datos del producto; **Limpiar búsqueda** y **Quitar filtro** vuelven a la lista completa.
+- Los ojos de las columnas **P. Costo** y **P. Venta** muestran u ocultan esos precios.
+- Un ícono de enlace cortado junto al precio de venta dice "Sin vínculo con Lista de precios".
 
-Resultado: si autoriza, el aviso es Factura autorizada y muestra el CAE. El ítem escrito a mano no descuenta stock. Remito y presupuesto no son esta factura.
+## Lista de Precios
 
-Nota: en modo prueba el cuadro dice Modo HOMOLOGACIÓN (prueba) y hay que confirmar Continuar en homologación. En producción pregunta Facturar en AFIP Producción y Confirmar y Emitir.
+La Lista de Precios es la lista de trabajos y servicios del taller con sus precios, organizada en secciones. No es el stock: el stock de repuestos está en Inventario.
 
-### Cómo hago una factura A en SolutionsCars
+### Qué secciones trae la Lista de Precios
+Trae 16 secciones ya creadas: Distribución, Embrague, Tapa de Cilindro, Motor Completo, Tren Delantero, Frenos, Otros, Chequeos Pre y Post Compra, Cilindros, Mezcladores, Electrónica AEB 5ta, Repuestos del AIV48 y del V10, Válvulas, Kit de Diafragmas, Varios y Cuñas Especiales VS Modelos. Casi todas tienen las columnas PRODUCTO, PUBLICO, SERVICIO PUBLICO y CONCESIONARIA; la de Cilindros tiene PRODUCTO, MTR, COMBO DE 3RA, COMBO DE 5TA y COMENTARIO. Se filtran con **Filtrar por sección** ("Todas las secciones") y se busca con **Buscar producto**.
 
-1. En Facturación elegí Factura A.
-2. El cliente tiene que tener CUIT. El campo DNI / CUIT dice Obligatorio solo en Factura A.
-3. Cargá ítems. En la A el precio es neto y SolutionsCars suma el IVA.
-4. Elegí medio de pago y quién atendió.
-5. Guardar descuenta stock y busca la autorización. Imprimir no lo hace.
+### Cómo agrego un producto a una sección
+1. En la sección, tocá **Agregar producto**. Se abre "Nuevo producto" con las columnas de esa sección.
+2. Completá los datos.
+3. Si querés, en "Producto de Inventario (opcional)" elegí el producto de Inventario con el que se vincula.
+4. Tocá **Guardar**.
 
-Resultado: el total discrimina el IVA. Si falta el CUIT, el mensaje es El cliente necesita CUIT para Factura A y no emite.
+### Cómo cambio un producto de la lista
+Tocá la celda de la fila ("Click para editar"). Se abre el formulario de esa fila; cambiá los valores y tocá **Guardar**.
 
-Nota: un ítem que no está en el inventario se puede escribir igual y no mueve el stock. Borrar después una factura ya autorizada no la anula ante el fisco: SolutionsCars lo advierte.
+### Cómo elimino un producto de la lista y lo recupero
+1. Tocá el ícono de eliminar de la fila ("Eliminar producto").
+2. Aparece un aviso con **DESHACER** por unos segundos.
+3. Si lo cerraste, abrí **Papelera**, marcá los productos y tocá **Restaurar seleccionados**. El producto vuelve al final de su sección.
 
-### Cómo registro un cobro en la caja de SolutionsCars
+En la papelera también está **Vaciar papelera**, que pide confirmación ("¿Eliminar permanentemente N producto(s) de la papelera? No se podrán recuperar.") y borra para siempre.
 
-1. En Facturación abrí la pestaña de la caja. Ahí están Planilla y Movimientos.
-2. Si no hay planilla del día, tocá Abrir Planilla del Dia.
-3. Completá Entidad (quien pagó o a quien se pagó), Descripcion, Monto, Metodo de pago y Categoria. La categoría puede ser cobranza, adelanto, servicios, proveedores, impuestos o varios.
-4. Tocá Agregar.
+### Cómo agrego o edito una sección
+- **Agregar Sección**: escribí el **Nombre** (obligatorio) y las **Columnas** separadas por coma (por ejemplo PRODUCTO, PUBLICO, CONCESIONARIA; hace falta al menos una) y tocá guardar.
+- **Editar sección**: cambia el nombre y las columnas.
+- Las secciones no se pueden eliminar: dice "Las secciones no se pueden eliminar. Elimine productos individualmente.".
 
-Resultado: arriba se ven ingresos, egresos y el balance del día. En Movimientos, Aplicar filtra por medio de pago, tipo y fechas.
+### Cómo cambio el orden de los productos
+Tocá **Ordenar**, arrastrá las filas ("Arrastrar para ordenar"), y confirmá con **Aplicar orden** o descartá con **Cancelar orden**.
 
-Nota: la caja no reemplaza a la factura. Guardar una factura A o B es el comprobante; la planilla anota el movimiento de dinero del día.
+### Cómo imprimo o guardo en PDF una sección
+Cada sección tiene **Imprimir** y **PDF**. **PDF** abre una vista previa y permite guardar el archivo; **Imprimir** la envía a la impresora o abre el PDF para imprimirlo con Ctrl+P.
 
-### Cómo cierro la caja del día en SolutionsCars
+### Cómo ajusto los precios de varios productos a la vez
+1. Tocá **Ajustar precios**.
+2. Elegí la **Sección**. Opcionalmente escribí en "Filtrar filas (opcional)" para limitar a ciertos productos (vacío = toda la sección).
+3. Escribí el **Porcentaje**, elegí el **Tipo** (Aumentar o Disminuir) y marcá las **Columnas** de precio a ajustar.
+4. Tocá la vista previa: dice cuántas filas y celdas cambian y cuántas celdas no numéricas se omiten.
+5. Tocá **Aplicar**.
 
-También se pregunta como: ¿Cómo cierro la caja? En SolutionsCars la caja del día es la planilla de Facturación.
+El porcentaje tiene que ser un número positivo, y para Disminuir tiene que ser menor a 100. Si el producto está vinculado a Inventario, su precio de venta se actualiza con la columna PUBLICO.
 
-1. Con la planilla del día abierta en SolutionsCars, tocá Cerrar Planilla.
-2. El cuadro Cerrar Planilla del Dia muestra el resumen. Confirmá.
-3. En el historial, una planilla cerrada se puede VER. REABRIR la vuelve a abrir si no hay otra abierta de esa fecha. ELIMINAR pide una confirmación y después CONFIRMACION FINAL.
+### Cómo vinculo un producto con Lista de Precios
+El precio de venta de un producto de Inventario sale de la columna PUBLICO de la fila de la Lista de Precios con la que está vinculado.
+- Para vincular uno: al agregar o editar una fila, elegí el producto en "Producto de Inventario (opcional)". Con "Sin vínculo (mano de obra / servicio)" se desvincula. Una fila vinculada muestra "Vinculado a Inventario".
+- Para vincular varios: tocá **Vincular con Inventario**. El programa propone coincidencias exactas entre el nombre de la fila y la descripción o el SKU del producto; revisalas y tocá **Confirmar vínculos**.
+- Si los precios de la fila y del producto son distintos, pregunta "¿Cuál queda?" con **Usar Inventario** o **Usar PUBLICO**.
 
-Resultado: los movimientos pasan a las transacciones de caja y la jornada queda cerrada.
+### Cómo vacío toda la Lista de Precios
+**Limpiar** mueve todos los productos de todas las secciones a la papelera, previa confirmación ("¿Mover todos los productos de todas las secciones a la papelera? Después se pueden restaurar."). No borra nada definitivamente.
 
-Nota: no se pueden tener dos planillas abiertas para la misma fecha. Si hay que corregir, reabrí la de ese día.
+## Recepción de vehículos
 
-### Cómo aviso un vencimiento en SolutionsCars
+La Recepción registra el ingreso de un vehículo al taller y genera el comprobante de entrada en PDF. Tiene dos pestañas: **Nuevo Comprobante** y **Comprobantes Generados**.
 
-También se pregunta como: ¿Cómo aviso que vence la oblea? En SolutionsCars el aviso sale de Vencimientos, por WhatsApp o por correo.
+### Cómo registro el ingreso de un vehículo
+También se pregunta como: ¿Cómo recibo un auto? El auto entra por Recepción.
 
-1. Abrí Vencimientos.
-2. Revisá las tarjetas de oblea y de prueba hidráulica: vencidos, esta semana y los próximos días. Actualizar recarga la lista.
-3. En la tarjeta, el botón de WhatsApp abre el mensaje armado (el tooltip dice Enviar WhatsApp). El de correo abre Preview del Email; ahí se puede Cancelar o Enviar Email.
+1. En **Nuevo Comprobante**, elegí el **Cliente** (escribí el nombre o elegí una sugerencia). Si es nuevo, completá su **Teléfono**, **Email** y **Dirección**.
+2. Elegí el **Vehículo** del cliente, o tocá **+ Vehículo nuevo** y completá **Dominio**, **Marca**, **Modelo**, **Año**, **Cilindros**, **Nº motor** y **Nº regulador**.
+3. Cargá el **Kilometraje**.
+4. Revisá **Ingreso** (viene con la fecha y hora actuales, formato DD/MM/AAAA HH:MM). **Egreso** es opcional: se deja vacío mientras el vehículo sigue en el taller.
+5. Indicá si usó **Grúa** (No o Sí) y el **Chasis**.
+6. Escribí la **Descripción del trabajo** y las **Observaciones**.
+7. Hacé la inspección visual y los niveles (ver las preguntas siguientes).
+8. Tocá **Generar comprobante PDF**.
 
-Resultado: el texto ya trae el trámite, el vehículo y los días. Si el mail sale, dice Email enviado a… con la dirección del cliente.
+Muestra la vista previa y permite guardar el PDF (**Descargar**). Si falta el cliente o el vehículo, avisa "Indique cliente y vehículo (existente o nuevo)". Si el egreso es anterior al ingreso, dice "El egreso no puede ser anterior al ingreso".
 
-Nota: sin teléfono no hay WhatsApp útil, y sin correo el mail no tiene destino. Los días de anticipación los cambia el administrador en Configuración, en las alertas de oblea, P.H. y certificado.
+### Qué avisa Recepción si el cliente o el dominio ya existen
+- Si ya hay un cliente con el mismo teléfono, pregunta "Ya existe «nombre» con ese teléfono. ¿Usarlo?" con **Usar existente** o **Crear igual**.
+- Si el dominio ya existe, pregunta "Ya hay un vehículo con dominio …. ¿Usarlo?". Si pertenece a otro cliente, ofrece **Reasignar y usar**. Si está en la papelera, ofrece **Restaurar y usar**.
+- Si el dominio no tiene formato argentino, pregunta "¿Guardar igual? (motos, importados u otros casos)".
+- Si los datos de contacto del cliente cambiaron, pregunta "¿Actualizar la ficha del cliente?" con **Solo esta vez** como alternativa.
 
-### Cómo saco un balance en SolutionsCars
+### Cómo hago la inspección visual del vehículo
+En INSPECCIÓN VISUAL tocá cada ítem para cambiar su estado. Cada toque rota entre tres: gris (sin revisar) → verde (OK) → rojo (requiere atención) → gris. Los ítems son:
+- Aceite: Motor, Caja, Diferencial.
+- Líquidos: Refrigerante, Freno, Hidráulico, Lava Vidrios.
+- Luces: Interior, Intermitentes, Posición, Luz Baja, Luz Alta, Baliza, Stop.
+- Neumáticos: Del. Izq., Del. Der., Tras. Izq., Tras. Der., Repuesto.
+- Frenos: Delantero, Trasero, De Mano.
+- Otros: Limpiavidrios, Bocina, Espejos, Cinturón, Llave, Tuerca Anti-robo.
 
-1. Abrí Reportes.
-2. Elegí Día, Mes o Año y tocá Filtrar.
-3. Exportar baja el balance de ese período. Desde el mismo módulo se puede exportar el inventario o los clientes con sus vehículos y vencimientos.
+En el comprobante, los ítems marcados en rojo aparecen como "REQUIERE ATENCIÓN".
 
-Resultado: el archivo queda en la carpeta de documentos del programa. Arriba se ve el conteo de clientes, vehículos, repuestos, stock bajo y órdenes.
+### Cómo registro los niveles de líquidos y aceite
+En NIVELES DE LÍQUIDOS Y ACEITE elegí **Lleno**, **Medio** o **Bajo** para Aceite Motor, Aceite Caja, Aceite Diferencial, Refrigerante, Líquido Freno, Líquido Hidráulico y Lava Vidrios.
 
-Nota: el balance es ingresos, egresos y diferencia del período, no una factura.
+### Cómo veo, busco y cambio el estado de un comprobante
+1. Entrá a **Comprobantes Generados**. La lista (N° Orden, Cliente, Vehículo, Fecha, Estado, Acciones) se pagina de a poco.
+2. Buscá por cliente, vehículo o fecha (DD/MM/YYYY) en el cuadro de búsqueda; **Actualizar** recarga la lista.
+3. Tocá el estado de la fila ("Clic para cambiar estado") y elegí el nuevo.
 
-### Cómo hago una copia de seguridad en SolutionsCars
+Los estados y sus cambios posibles:
+- **Pendiente** (naranja): puede pasar a En Proceso, Completado o Cancelado.
+- **En Proceso** (azul): puede pasar a Completado o Cancelado.
+- **Completado** (verde): es final, "Estado final - Sin cambios permitidos".
+- **Cancelado** (rojo): solo puede volver a Pendiente.
 
-1. Entrá como administrador y abrí Configuración. El resto del equipo no entra ahí.
-2. En la parte de copias, hacé un backup en el momento o dejá Backup automático con la Hora (HH:MM).
-3. La lista deja Restaurar o eliminar. Eliminar pregunta ¿Eliminar …?.
+Pasar a Cancelado pide confirmar ("Confirmar Cancelación").
 
-Resultado: queda una copia de la base. Restaurar backup pide confirmar porque reemplaza los datos actuales.
+### Cómo veo el detalle, edito, regenero el PDF o elimino un comprobante
+- **Ver detalles** abre "Detalle Orden …" con los datos del cliente, el vehículo, ingreso y egreso, grúa, descripción del trabajo, inspección y observaciones. Desde ahí: **Editar** (carga la orden en el formulario de Nuevo Comprobante), **Regenerar PDF** (si perdiste el archivo) y **Cerrar**.
+- **Eliminar comprobante** pide "Confirmar Eliminación" y avisa que no se puede deshacer.
 
-Nota: antes de actualizar o de una importación grande, conviene una copia nueva. Si conectás la nube, Conectar a la Nube y después se puede Restaurar desde la nube.
+## Facturación
+
+### Cómo entro a Facturación
+Tocá **Facturación** en el menú e ingresá tu PIN de Facturación. La pantalla tiene tres pestañas: **Documentos**, **Historial** y **Caja**. Arriba se ve el modo de AFIP: "PRODUCCIÓN — Emisión con CAE real" o "HOMOLOGACIÓN — Emisión de prueba".
+
+### Qué tipos de documento puedo crear y para qué sirve cada uno
+- **Factura A**: para clientes Responsable Inscripto. Exige DNI / CUIT del cliente; el IVA (21 %) se suma al total. Se emite con CAE de AFIP.
+- **Factura B**: para consumidor final, exento, monotributista o sujeto no alcanzado. Los precios cargados son finales (IVA incluido). Se emite con CAE de AFIP. No se puede hacer una Factura B a un Responsable Inscripto: avisa que corresponde Factura A.
+- **Remito**: documento de entrega. Descuenta stock y entra a Caja, pero no se envía a AFIP.
+- **Presupuesto**: cotización. No descuenta stock ni entra a Caja, ni se envía a AFIP.
+
+SolutionsCars no tiene un tipo de documento Nota de Crédito.
+
+### Cómo creo un documento en SolutionsCars
+1. En **Documentos**, en NUEVO DOCUMENTO → DATOS PRINCIPALES, elegí el **Tipo Documento**.
+2. Elegí el **Cliente** (escribí el nombre o elegí una sugerencia). Se completan solos el **DNI / CUIT** y la **Condición frente al IVA**. Opcionalmente elegí el **Vehículo** del cliente.
+3. Elegí el **Método de pago**: Efectivo, Transferencia, Débito, Crédito o QR.
+4. Escribí **Atendido por** y, si hace falta, **Observaciones**.
+5. En ITEMS DEL DOCUMENTO cargá cada ítem (ver la pregunta siguiente) y tocá **Agregar**.
+6. Revisá el **Total** y tocá **Guardar**.
+
+Si no elegiste el tipo, avisa "Seleccione tipo de documento"; si no agregaste ítems, "Agregue al menos un item". Si dejaste un producto escrito sin agregar, el programa pregunta "Hay un producto en el formulario que aún no se agregó a la lista. ¿Desea agregarlo antes de guardar?".
+
+### Cómo agrego ítems a un documento
+1. En **Producto (escriba SKU o descripción)**, elegí un producto del inventario, o escribí un texto libre para un ítem sin stock.
+2. Elegí la **Categoría**: Repuestos (la que viene por defecto), GNC, Reparaciones, Lubricentro, P.H. u Oblea.
+3. Completá **Cant.** y **P. Unit.**.
+4. Tocá **Agregar**.
+
+La cantidad tiene que ser mayor a 0 y el precio no puede ser negativo. Con precio 0 el programa pregunta "El precio del ítem es 0$" y ofrece **Cargar precio** o **Agregar con $0**. Antes de guardar valida que haya stock de cada producto.
+
+### Qué hacen los botones Guardar, Imprimir y Limpiar
+- **Guardar**: registra el documento. En una Factura A o B pide el CAE a AFIP; en cualquier documento que no sea Presupuesto descuenta el stock y registra la venta en Caja.
+- **Imprimir**: arma el PDF de lo que está en el formulario para ver, guardar o imprimir, sin registrar el documento. Sirve para mostrar un presupuesto o probar.
+- **Limpiar**: vacía el formulario.
+
+### Cómo emito una factura electrónica (Factura A o B)
+También se pregunta como: ¿Cómo hago una factura B? ¿Cómo hago una factura A? ¿Cómo facturo con AFIP en SolutionsCars?
+1. Cargá el documento como se explicó y tocá **Guardar**.
+2. En producción aparece "Facturar en AFIP Producción" con la pregunta "¿Confirma la emisión de …?". Avisa que el comprobante será registrado en AFIP y no podrá eliminarse. Tocá **Confirmar y Emitir** (con **Descargar borrador** podés bajar antes el PDF).
+3. En modo homologación avisa "AFIP está configurado en MODO HOMOLOGACIÓN (pruebas)": el CAE es de prueba y la factura no tiene validez fiscal. Tocá **Continuar en homologación** si es lo que querés.
+4. El programa se conecta con AFIP ("Conectando con AFIP...") y, si la autoriza, guarda el documento con su CAE.
+
+El total tiene que ser mayor a cero. Si AFIP rechaza el comprobante, muestra "Factura rechazada por AFIP" con los errores que devolvió, para corregirlos y reintentar. Si el modo de emisión está desactivado por mantenimiento, dice "Emisión de facturas deshabilitada (modo mantenimiento)": no se emite ninguna factura electrónica, pero remitos y presupuestos se guardan normalmente.
+
+### Qué es "PENDIENTE AFIP" y cómo lo resuelvo
+También se pregunta como: ¿Qué pasa si se corta internet al facturar? ¿Qué pasa si se cae la conexión con AFIP?
+Si no se pudo confirmar la autorización (por ejemplo, se cortó la conexión), el comprobante queda como **PENDIENTE AFIP**: reservado, sin contar como emitido, con el aviso "Use «Verificar en AFIP» en la lista de documentos antes de volver a emitir". Para resolverlo:
+1. Tocá el estado de la fila y elegí **Verificar en AFIP**.
+2. Si AFIP lo autorizó, el documento se completa con su CAE y pasa a Emitido.
+3. Si AFIP no lo tiene autorizado, el programa ofrece **Anular pendiente**, que solo quita la reserva local (no se descontó stock ni caja).
+
+No se puede cambiar a mano un pendiente a Aprobado o Finalizado, ni usar Eliminar para liberar su numeración. Mientras haya un pendiente, no se puede emitir otro igual.
+
+### Qué significan Borrador, Aprobado, Finalizado y Emitido
+En la lista **DOCUMENTOS GENERADOS**, cada documento tiene un estado ("Clic para cambiar estado"):
+- **Borrador**: estado inicial; puede pasar a Aprobado.
+- **Aprobado**: puede volver a Borrador o pasar a Finalizado.
+- **Finalizado**: final; pide confirmación ("Esta acción no se puede deshacer") y ya no admite cambios.
+- **Emitido**: factura autorizada por AFIP; puede pasar a Borrador, Aprobado o Finalizado.
+
+### Cómo edito un presupuesto o un remito
+Solo se pueden editar presupuestos y remitos sin CAE.
+1. En la fila del documento, tocá el ícono **Editar documento**. Se carga en el formulario, con un aviso rojo arriba.
+2. Cambiá lo necesario y tocá **Guardar cambios**.
+
+Las facturas no se editan.
+
+### Cómo genero o imprimo el PDF de un documento ya guardado
+En cada fila hay dos íconos: **Generar PDF** (vista previa para guardar) e **Imprimir**. En una factura con CAE, el PDF incluye el CAE y el código QR.
+
+### Cómo elimino un documento
+1. Tocá el ícono **Eliminar documento** de la fila.
+2. Leé la advertencia y confirmá "Confirmar Eliminación".
+
+Al eliminar un remito o una factura sin CAE, el stock de los productos vuelve al inventario. Un comprobante ya autorizado por AFIP no se puede eliminar: el programa muestra "NO SE PUEDE ELIMINAR" porque, para anularlo legalmente, hay que emitir una Nota de Crédito (consultá con tu contador).
+
+### Cómo uso el Historial de documentos
+En la pestaña **Historial** podés filtrar por Cliente, Vehículo, Categoría (Todas, Repuestos, GNC, Reparaciones, Lubricentro, P.H., Oblea u Otros) y Período (Hoy, Últimos 7 días, Mes en curso o Personalizado, con fecha desde y hasta). Por defecto muestra los últimos 7 días. Abajo se ven RESULTADOS, con el detalle de cada documento y sus importes por categoría, y el **TOTAL GENERAL** del período, que suma solo los comprobantes emitidos.
+
+## Caja diaria
+
+### Cómo abro la planilla del día
+1. Entrá a **Facturación** → pestaña **Caja** → **Planilla**, o tocá la tarjeta **Planilla Diaria** del Inicio.
+2. Tocá **Abrir Planilla del Dia**.
+
+Si ya hay una abierta, dice "Cierre la planilla actual antes de abrir otra"; si hay varias abiertas, se elige en el desplegable "Planillas abiertas". Si no hay ninguna, el programa muestra "Sin planilla abierta".
+
+### Cómo agrego un movimiento a la planilla
+1. En AGREGAR MOVIMIENTO elegí si es **Ingreso** o **Egreso**.
+2. Completá **Entidad** (quién pagó o a quién se pagó), **Descripcion**, **Monto** y **Metodo de pago**.
+3. Elegí la **Categoria**: Cobranza, Adelanto, Servicios, Proveedores, Impuestos o Varios.
+4. Tocá para agregar.
+
+El monto tiene que ser un número mayor a 0. Arriba se ven INGRESOS DEL DIA, EGRESOS DEL DIA y el Balance. Las ventas del día (facturas y remitos) ya registradas en Caja se ven en la planilla, pero no se cargan a mano.
+
+### Cómo cierro la planilla del día
+1. Tocá **Cerrar Planilla**.
+2. Confirmá "¿Confirmar cierre de la planilla?". Se generan las transacciones en Caja, una por cada movimiento.
+3. Dice "Planilla cerrada - Movimientos registrados en Caja".
+
+Si la planilla está vacía, el programa ofrece **Descartar planilla vacía** en lugar de cerrarla. Si reabriste una planilla ya cerrada y la dejaste sin movimientos, pregunta "Cerrar sin movimientos": cerrarla así quita de Caja los movimientos de su cierre anterior.
+
+### Cómo reabro, veo o elimino una planilla cerrada
+En HISTORIAL DE PLANILLAS cada planilla cerrada tiene:
+- **VER**: el detalle de sus movimientos.
+- **REABRIR**: la vuelve a abrir si la cerraste por error; se puede editar y volver a cerrar. Si ya hay otra abierta para el mismo día, hay que cerrarla antes.
+- **ELIMINAR**: borra la planilla y sus movimientos del historial, con doble confirmación. Las transacciones de Caja no se borran solas; si hay transacciones vinculadas, el sistema bloquea el borrado.
+
+### Cómo veo y filtro los movimientos de Caja
+En **Caja** → **Movimientos** (MOVIMIENTOS DE CAJA) se ven todas las transacciones, con la fecha, el tipo, la descripción, el monto, el método y el usuario. En FILTROS CAJA elegí el **Tipo** (Todos, Ingreso o Egreso), el **Método de pago**, las fechas **Desde** y **Hasta** y tocá **Aplicar**. Abajo se ven TOTAL INGRESOS, TOTAL EGRESOS y BALANCE. Se puede imprimir.
+
+Para borrar una transacción, tocá **Eliminar transacción** y confirmá. Las que vienen de un comprobante no se borran a mano: hay que anular el comprobante.
+
+## Vencimientos
+
+### Cómo funciona Vencimientos
+El módulo controla las obleas (anuales) y las pruebas hidráulicas (cada 5 años) de los vehículos, a partir de las fechas **Vto. Oblea** y **Vto. P.H.** cargadas en cada vehículo. Arriba hay cuatro tarjetas, y cada una abre su lista con un buscador ("Buscar (cliente / patente / tipo)"):
+- **Vencidos**: requieren atención inmediata (sin aviso).
+- **Vencidos avisados**: ya se envió o marcó el aviso.
+- **Transcurso del mes**: vencimientos hasta fin de mes.
+- **Próximos**: fuera del mes en curso.
+
+Cada ítem muestra el tipo ("Oblea" o "P.H. (5 años)"), el dominio, el cliente y cuánto falta: "Vence en N días", "Vence HOY" o "Vencido hace N días". **Actualizar** recarga los datos. El Inicio avisa los vencimientos de los próximos 7 días y todo lo que ya venció.
+
+### Cómo aviso a un cliente de un vencimiento
+En cada ítem hay botones:
+- **Enviar WhatsApp (Desktop/Web)**: abre WhatsApp con un mensaje listo para el cliente y pregunta "¿Enviaste el mensaje?"; al confirmar queda marcado como avisado. Si el cliente no tiene teléfono, dice "Cliente sin teléfono registrado".
+- **Enviar Email**: muestra la vista previa del correo ("Preview del Email") y se envía desde ahí. Requiere que el correo esté configurado en esta instalación; si el cliente no tiene email, dice "Cliente sin email registrado".
+- **Marcar avisado**: lo marca como avisado sin reenviar el mensaje.
+- **Desmarcar**: lo quita de "Vencidos avisados".
+
+### Cómo cambio con cuántos días de anticipación se avisa
+Un administrador lo cambia en **Configuración** → **ALERTAS DE VENCIMIENTO**: **Días de alerta oblea** (por defecto 30), **Días de alerta PH** (por defecto 60) y **Días de alerta cert. AFIP** (por defecto 60). Tienen que ser números enteros. Tocá **Guardar alertas**.
+
+### Cómo genero la constancia de vencimientos
+Tocá **Constancia PDF**. El programa arma un PDF con los vencidos, los del mes y los próximos, y lo muestra en una vista previa.
+
+## Reportes
+
+### Cómo calculo el balance de un período
+1. Entrá a **Reportes**.
+2. En BALANCE elegí **Día**, **Mes** o **Año** y la fecha correspondiente.
+3. Tocá **Calcular**. Se ven **Ingresos**, **Egresos** y el balance, el detalle de transacciones del período ("Detalle del período") y los totales por categoría.
+4. **Exportar** genera un Excel del balance; **Imprimir** genera el PDF.
+
+Más abajo, SERVICIOS DEL PERÍODO muestra GNC, Lubricentro y Obleas, y el RESUMEN cuenta Fact. A, Fact. B, Remitos y Presup. del período y en el histórico (las facturas electrónicas son las que tienen CAE).
+
+### Qué estadísticas muestra Reportes
+ESTADÍSTICAS muestra: **Clientes**, **Vehículos**, **Repuestos**, **Bajo Stock** y **Órdenes** (recepciones).
+
+### Cómo exporto Inventario y Clientes a Excel
+En EXPORTACIONES hay dos botones: **Inventario** (stock de repuestos) y **Clientes y Vehículos** (listado de clientes). Cada uno genera un archivo .xlsx en la carpeta data del programa, avisa "Exportado: ruta" y muestra una vista previa.
+
+## Configuración (solo administradores)
+
+### Cómo cargo los datos de la empresa
+En **DATOS DE LA EMPRESA** completá **Nombre del taller**, **Dirección**, **Teléfono** y los datos que salen en los PDF fiscales: **Razón social**, **Ingresos brutos**, **Inicio de actividades** y **Lema pie de factura**. Tocá **Guardar empresa** ("Datos de empresa guardados").
+
+### Cómo configuro AFIP
+También se pregunta como: ¿SolutionsCars anda con AFIP? ¿Funciona con ARCA? ¿El sistema del taller factura electrónicamente?
+En **AFIP — FACTURACIÓN ELECTRÓNICA**:
+1. Escribí el **CUIT** (11 dígitos) y el **Punto de venta**.
+2. Tocá **Importar .crt** e **Importar .key** y elegí los archivos del certificado y la clave privada. Hay que importar los dos para completar el par ("Certificado y clave AFIP importados correctamente").
+3. Tocá **Guardar AFIP**.
+
+El modo viene en **Homologación (prueba)**. Con **Cambiar a Producción** el programa pide confirmar, porque desde ahí las facturas se emiten con CAE real y hay que importar el certificado y la clave de producción antes de emitir. Con **Cambiar a Homologación** se vuelve al modo de prueba. El certificado importado se avisa en el Inicio cuando está por vencer.
+
+### Cómo hago una copia de seguridad
+En **BACKUP DE BASE DE DATOS** tocá **Hacer backup ahora**. Dice "Creando backup..." y después "Backup creado exitosamente". Abajo se ve el "Último backup" y la lista de "Backups guardados" con fecha y tamaño.
+
+El backup automático viene desactivado: se activa con **Backup automático** y se elige la **Hora (HH:MM)** (por defecto 02:00) con **Guardar hora**. El programa conserva los últimos 7 backups automáticos, 10 manuales y 3 de seguridad; los más viejos se borran solos. También hace un backup antes de actualizar y antes de migrar la base.
+
+### Cómo restauro una copia de seguridad
+1. En la lista de backups, tocá **Restaurar este backup**.
+2. Leé el aviso: reemplaza la base de datos actual, antes se guarda un backup de seguridad y al terminar la aplicación se reinicia. Confirmá con **Restaurar**.
+3. Esperá "Restaurando…" y no cierres la aplicación. Dice "Backup restaurado".
+
+Con **Eliminar backup** se borra una copia de la lista.
+
+### Cómo uso la nube para los backups
+En **NUBE**:
+1. Tocá **Conectar a la Nube**. Se abre la autorización con tu cuenta de Google: abrí la URL, autorizá la app, pegá el código en "Código de autorización" y tocá **Conectar**. Dice "Nube conectada".
+2. Para subir cada backup automáticamente, activá **Subir cada backup a la nube**.
+3. Los backups de la nube se ven en "Backups en la nube" y se restauran con **Restaurar desde la nube**.
+4. **Desconectar** quita la cuenta.
+
+Los backups en la nube van cifrados. Si reinstalás Windows, necesitás la clave de recuperación para abrirlos: tocá **Exportar clave de recuperación** y guardala en un lugar seguro fuera de la computadora (pendrive, impresa o gestor de contraseñas). Quien tenga la clave puede descifrar los backups.
 
 ### Cómo actualizo SolutionsCars
-
-1. En Configuración, buscá actualizaciones.
-2. Si hay una, el cuadro Actualización disponible dice la versión y pregunta si continuar. Actualizar sigue; Cancelar no.
-3. Después aparece Instalación en curso. SolutionsCars se cierra, instala y al abrir de nuevo avisa si quedó aplicada.
-4. Si ya estabas al día, el texto es Estás en la última versión.
-
-Resultado: la versión nueva queda instalada y los datos del taller siguen en la misma base.
-
-Nota: hacé un backup antes. Si al reabrir el aviso dice que no quedó aplicada, se puede reintentar desde Configuración. Descartar aviso solo oculta el cartel, no instala.
-
-### Cómo dejo los datos del taller en SolutionsCars
-
-1. Como administrador, abrí Configuración.
-2. Completá Nombre del taller, Dirección, Teléfono, Razón social, Ingresos brutos, Inicio de actividades y el lema del pie de factura. Esos textos salen en el PDF.
-3. Cargá el punto de venta y el modo de facturación: prueba (homologación) o producción. Pasar a producción pide Confirmar.
-4. Guardá.
-
-Resultado: las facturas nuevas usan esos datos. El campo del emisor está en esta pantalla; no hace falta repetirlo en cada comprobante.
-
-Nota: Configuración no la ve quien no es administrador. El certificado y el modo de prueba o producción los define el taller; SolutionsCars no los trae resueltos.
-
-## Problemas comunes y soluciones
-
-### No me deja entrar a SolutionsCars
-
-El texto rojo bajo el formulario dice la causa.
-
-1. Usuario y contraseña son requeridos: falta uno de los dos campos.
-2. Usuario o contraseña incorrectos: revisá mayúsculas y el ojo de la contraseña.
-3. Demasiados intentos. Espere … segundos: esperá ese tiempo y recién ahí volvé a Iniciar Sesión.
-4. Error al iniciar sesión: cerrá SolutionsCars y volvé a abrirlo.
-
-No hay en esa pantalla un botón de olvidé mi clave. La renueva quien administra el taller, o el propio cuadro de cambio si la cuenta está obligada a definir una nueva.
-
-### Me obliga a cambiar la contraseña
-
-SolutionsCars abre Cambio de contraseña obligatorio y no sigue hasta Guardar.
-
-1. Escribí Nueva contraseña y la misma en Confirmar contraseña.
-2. Si dice Las contraseñas no coinciden, repetilas iguales.
-3. Si la nueva es demasiado corta, el aviso pide al menos 4 caracteres.
-
-Esa clave nueva es la que vas a usar la próxima vez. No queda publicada en ningún cartel.
-
-### Me dice código inválido
-
-Inventario y Lista de Precios piden Acceso a Inventario. Facturación pide Acceso a Facturación. El campo se llama Código.
-
-1. Si está vacío: Ingrese su código.
-2. Si no es el de un usuario activo: Código inválido.
-3. Cancelar vuelve a Inicio y no abre el módulo.
-
-Es un código distinto de la contraseña de entrar. Lo tiene cada usuario; no es una clave única publicada del programa. El de facturación y el de inventario pueden no ser el mismo.
-
-### No aparece el cliente
-
-1. En Clientes y Vehículos, pestaña Clientes, borrá el Buscar.
-2. Mirá si el cartel dice Sin clientes registrados: todavía no se guardó con Guardar cliente.
-3. En Facturación el cliente se elige escribiendo y tocando una sugerencia. Si solo quedó texto suelto, no está elegido.
-4. Un cliente con vehículos o comprobantes no se borra: si “desapareció”, puede estar en otra página de la lista.
-
-### No me deja facturar
-
-1. Sin el código de Acceso a Facturación, la pantalla no abre. Código inválido deja el cuadro ahí.
-2. En Factura A, si el cliente no tiene CUIT, dice El cliente necesita CUIT para Factura A. Completalo en la ficha o en el campo DNI / CUIT y volvé a Guardar.
-3. Elegí el cliente de la sugerencia, no solo el texto.
-4. Imprimir no emite. Tiene que ser Guardar en una Factura A o Factura B.
-5. Presupuesto y remito no piden autorización. Si esperabas un CAE, el tipo de documento no era factura.
-
-### La factura salió con error de AFIP
-
-El cuadro Factura rechazada por AFIP dice que AFIP devolvió errores y los muestra en un recuadro. Tocá Entendido.
-
-1. Leé el texto del recuadro: es el motivo que volvió (datos del cliente, importes, punto de venta).
-2. Corregí la ficha del cliente o los ítems y emití de nuevo con Guardar.
-3. Si el taller está en prueba, el cuadro previo dice Modo HOMOLOGACIÓN (prueba). Un comprobante de prueba no es el de producción.
-4. Pasar a producción se confirma en Configuración. No cambia solo.
-
-SolutionsCars no muestra por dentro cómo se pide la autorización. Lo que ves es ese cuadro o el aviso Factura autorizada con el CAE.
-
-### Quedó pendiente de AFIP
-
-El título es Comprobante pendiente de AFIP: No se pudo confirmar la autorización. El comprobante quedó pendiente. Pide usar Verificar en AFIP en la lista antes de volver a emitir.
-
-1. No hagas otra factura igual enseguida.
-2. En el historial, abrí el pendiente y usá Verificar en AFIP.
-3. Si corresponde anularlo, está Anular pendiente AFIP. Borrarlo como un documento común puede decir Pendiente AFIP — no se puede eliminar así o Eliminación no permitida.
-4. Si el aviso es Error al emitir en AFIP y aclara que quedó pendiente, el paso es el mismo: verificar antes de reintentar.
-
-A veces AFIP autorizó y el CAE quedó guardado en el pendiente, pero el registro local no cerró. El mensaje lo dice. Completá ese pendiente; no emitas un duplicado.
-
-### Me aparece precio en cero
-
-Al agregar un ítem sin importe, SolutionsCars abre Precio en cero.
-
-1. Cargar precio vuelve al importe.
-2. Agregar con $0 lo suma igual en cero. En una factura A o B, un total que no supera cero no pide autorización.
-3. Para cotizar en serio, cargá P. Unit. antes de Guardar.
-
-### No se actualiza el programa
-
-1. En Configuración, buscá actualizaciones. Estás en la última versión significa que no hay otra.
-2. Si aparece Actualización disponible, tocá Actualizar, no Cancelar.
-3. Instalación en curso cierra SolutionsCars para instalar. Volvé a abrirlo y leé el aviso.
-4. Si el aviso dice que no quedó instalada, repetí la búsqueda. Descartar aviso no instala.
-5. Hacé un backup antes. Sin conexión, la búsqueda no puede ver si hay versión nueva.
-
-### El kilometraje no me deja
-
-En Recepción o en el vehículo, el número tiene que ser un entero.
-
-1. El kilometraje debe ser un número entero válido: no uses letras ni decimales.
-2. El kilometraje no puede ser negativo, ni pasar de 9.999.999.
-3. El kilometraje no puede ser menor al último registrado, y el mensaje muestra ese último valor. Cargá un número igual o mayor.
-4. Si el auto estaba mal cargado, corregí el kilometraje en la ficha del vehículo y recién ahí recepcioná.
-
-### No puedo borrar la factura
-
-1. Una factura autorizada, al borrarla en SolutionsCars, sale del programa y devuelve el stock, pero no se anula ante el fisco. El programa lo advierte. La anulación fiscal se hace con el comprobante que indique el contador.
-2. Un pendiente de AFIP puede decir Pendiente AFIP — no se puede eliminar así. Usá Verificar en AFIP o Anular pendiente AFIP.
-3. Eliminación no permitida: leé el texto del cuadro y tocá Entendido. No es un fallo de la lista.
-
-### La copia no restaura o la nube no conecta
-
-1. En Configuración, Restaurar backup pide confirmación. Si confirmás, los datos de ahora se reemplazan. Hacé antes una copia del estado actual.
-2. Si la lista está vacía, todavía no hay backup. Creá uno en el momento.
-3. Conectar a la Nube pide un Código de autorización en ese cuadro. Si no conecta, las copias locales siguen en la misma pantalla.
-4. Restaurar desde la nube usa una copia ya subida. Sin haber conectado, ese botón no tiene de dónde traer.
-
-## Tecnologías
-
-SolutionsCars está escrito en Python (3.10 o superior; la integración continua usa 3.12) porque todo el producto, pantalla y reglas de negocio, vive en un solo lenguaje fácil de mantener en un taller chico.
-
-La interfaz usa Flet 0.26, un marco de Python apoyado en Flutter. Se eligió para una aplicación de escritorio con un solo código, sin armar un sitio web aparte. En pantallas angostas el menú lateral muestra solo íconos para dejar más lugar a las listas.
-
-Los datos usan SQLAlchemy 2. En una sola PC, SQLite evita instalar un servidor. Si varias computadoras tienen que compartir la información, se puede usar PostgreSQL. Los cambios de estructura van con migraciones Alembic, así una base vieja se actualiza al abrir el programa.
-
-Los importes de SolutionsCars se calculan con Decimal y redondeo a dos decimales, no con números de punto flotante, para que los totales de IVA no desfasen centavos. El IVA de referencia del taller es el 21 %.
-
-Los PDF (comprobantes de recepción, facturas y listas) se arman con ReportLab. Los Excel de reportes, con Pandas y Openpyxl. El registro de la aplicación usa loguru.
-
-La facturación electrónica de Argentina se integra con la biblioteca pyafipws, en modo de prueba (homologación) o de producción. Los avisos al cliente usan un enlace de WhatsApp y correo por SMTP.
-
-El instalador de Windows se genera con PyInstaller e Inno Setup, para que el taller instale SolutionsCars sin armar un entorno de Python. Los tests corren con pytest.
-
-## Arquitectura
-
-SolutionsCars está organizado en capas que se hablan en un solo proceso de escritorio.
-
-La entrada es el programa principal: arma la ventana, el menú y el inicio, y decide qué pantalla mostrar. Las pantallas (vistas) dibujan formularios y listas y llaman a la lógica; no deberían inventar reglas de dinero ni de stock por su cuenta.
-
-Los servicios concentran esa lógica: sesión de usuario, facturas, armado de PDF y Excel, vencimientos, avisos, caja, auditoría, caché de configuración, copias locales y copia en la nube, y la búsqueda de actualizaciones. Las vistas les piden el trabajo y muestran el resultado.
-
-Los modelos describen las tablas (clientes, vehículos, inventario, órdenes, documentos, ítems, secuencias de numeración, transacciones, planillas, usuarios, configuración, lista de precios, movimientos de stock y registro de auditoría) y abren la sesión contra SQLite o PostgreSQL. Al iniciar, SolutionsCars crea o migra la base.
-
-Hacia afuera, el programa habla con el servicio de facturación electrónica solo cuando se guarda una factura A o B, con WhatsApp y el correo cuando se avisa un vencimiento, con Google Drive si la nube está conectada, y con un manifiesto público de versiones cuando se busca una actualización. Los archivos PDF y Excel se escriben en la carpeta de documentos de la instalación.
-
-## Seguridad y calidad
-
-SolutionsCars no guarda contraseñas ni códigos de acceso en texto plano. El administrador es el único que abre Configuración. Inventario, lista de precios y facturación piden un código aparte. Varios intentos fallidos de ingreso pausan el acceso un tiempo.
-
-Los textos de los formularios se validan antes de guardarse (por ejemplo kilometraje, días de alerta y punto de venta). Stock y caja de un mismo comprobante se confirman juntos: si el guardado falla, no queda a medias. Las bajas de clientes, vehículos y productos son lógicas, para poder revisarlas o restaurarlas. Cada alta, cambio o baja relevante queda en un registro de auditoría con usuario, momento y valores anteriores y nuevos.
-
-Hay copia de la base al trabajar y se puede programar otra copia, además de subirla a la nube. Los secretos de conexión y los certificados fiscales no viajan dentro del código publicado: cada instalación los configura aparte. La facturación electrónica puede dejarse en modo de prueba hasta que el taller pase a producción.
-
-La calidad se sostiene con una suite de tests automáticos de la aplicación, y con un control automático en cada cambio: revisión de código y tests en Linux. Los tests de facturación electrónica usan simulaciones; no emiten comprobantes reales.
-
-## Historial
-
-SolutionsCars llegó a la versión 2.3.16 en octubre de 2026. El núcleo (clientes, recepción con PDF, inventario, lista de precios, facturación interna, caja, vencimientos, reportes, roles y copias) ya estaba armado antes de los hitos de ese año. El manual de uso corresponde a la línea 2.x.
-
-El 26 de septiembre de 2026 los importes pasaron a calcularse con decimales redondeados, se sumó la integración continua y se unificó el esquema de la base con migraciones. También se evitó pedir autorización fiscal si el total de una factura A o B no es mayor que cero.
-
-El 27 de septiembre de 2026 se reforzó el circuito de facturas electrónicas que quedan pendientes de confirmación, para no duplicar un comprobante si la respuesta se corta, y la planilla diaria pasó a permitir una sola caja abierta por fecha. El respaldo de una base PostgreSQL quedó contemplado en las copias.
-
-El 28 de septiembre de 2026 se ajustó el instalador de actualizaciones, el menú en pantallas de alrededor de 1360 píxeles, el diálogo de salir (cerrar sesión o cerrar el programa) y un error que volvía a pedir cambio de contraseña en cada arranque.
-
-Entre el 29 de septiembre y el 2 de octubre de 2026 el PDF de factura A y factura B se alineó al comprobante fiscal (incluido el pie con el código de autorización), se permitieron ítems que no están en el inventario, y la factura B pasó a tratar el precio cargado como precio final con IVA incluido.
-
-El 30 de septiembre de 2026 el administrador empezó a ver un aviso cuando el certificado fiscal está por vencer. El 1 de octubre se corrigió el arranque del instalador descargado. El 5 de octubre se afirmó el redondeo de la factura B y el pie del PDF. El 6 de octubre, en la 2.3.16, actualizar desde el programa cierra SolutionsCars, instala y al reabrir informa si la versión nueva quedó instalada.
-
-En el horizonte siguen una agenda de turnos, el uso remoto por web, varios talleres en la misma instalación, un empaquetado con contenedores y una app móvil. La copia en Google Drive ya está en Configuración.
-
-## Preguntas frecuentes
-
-### ¿Qué es SolutionsCars?
-
-SolutionsCars es un programa de escritorio para talleres mecánicos, GNC y lubricentros. Ordena clientes, vehículos, stock, precios de trabajos, recepción, facturas, caja y vencimientos en un solo lugar.
-
-### ¿Sirve para facturar?
-
-También se pregunta como: ¿sirve para facturar?, ¿factura con AFIP?, ¿hace facturas?. Sí. SolutionsCars hace presupuestos, remitos, factura A y factura B. Las facturas A y B pueden autorizarse de forma electrónica. Presupuesto y remito no son facturas fiscales.
-
-### ¿Cómo hago un pedido?
-
-En SolutionsCars el equivalente a “anotar el trabajo” es la recepción: se elige el cliente y el auto, se describe el trabajo y se genera el comprobante de ingreso. Si lo que se necesita es una cotización, se usa un presupuesto en Facturación. No es una tienda en línea de pedidos.
-
-### ¿Qué onda con la caja?
-
-La caja de SolutionsCars es la planilla diaria, dentro de Facturación. Se abre la del día, se cargan ingresos y egresos, y al cierre queda el balance. Sirve para saber si la jornada cerró a favor o en contra.
-
-### ¿Anda con AFIP?
-
-También se pregunta como: el sistema del taller ¿anda con AFIP? En SolutionsCars la factura electrónica guarda el código de autorización en el comprobante y en el PDF. Hay un modo de prueba y un modo de producción. El administrador elige el modo, el punto de venta y los datos del emisor en Configuración. Los certificados los instala el taller; no vienen resueltos solos con el programa.
-
-### ¿Qué es el CAE?
-
-El CAE es el código con el que el fisco autoriza una factura electrónica. En SolutionsCars aparece al guardar una factura A o B cuando la emisión está activa. Sin ese código, esa factura no queda autorizada.
-
-### ¿Factura A o factura B?
-
-En SolutionsCars la factura A es para un responsable inscripto: el IVA va discriminado y se suma al neto. La factura B es para consumidor final: el precio que se carga es el final, con el IVA ya incluido. La condición del cliente se toma de su ficha.
-
-### ¿Puedo imprimir sin guardar?
-
-Sí. En Facturación de SolutionsCars el botón Imprimir arma un PDF con lo que está en pantalla y no guarda el documento ni pide autorización. Sirve para mostrar un número al cliente antes de emitirlo.
-
-### ¿Cómo entro la primera vez?
-
-Quien instala SolutionsCars recibe un usuario administrador. En el primer ingreso el programa pide definir una contraseña propia. Las claves iniciales no se publican: las entrega quien configura el taller y hay que cambiarlas.
-
-### ¿Qué es el código que me pide?
-
-SolutionsCars pide un código numérico al abrir Inventario, Lista de Precios o Facturación. Es un PIN distinto de la contraseña de ingreso, para que solo personas autorizadas toquen stock, precios o comprobantes. Cada usuario tiene el suyo; lo administra el taller.
-
-### ¿Olvidé la contraseña, qué hago?
-
-En SolutionsCars no hay un botón público de “olvidé mi clave” en la pantalla de ingreso. Hay que pedir al administrador del taller que la restablezca.
-
-### ¿Para qué sirve el inventario si ya tengo lista de precios?
-
-En SolutionsCars el inventario es la mercadería física y el stock. La lista de precios es lo que se cobra por cada trabajo, con columnas según el tipo de cliente. Un aceite va al inventario; “hacer frenos” va a la lista de precios.
-
-### ¿Cómo aviso que vence la oblea?
-
-En Vencimientos, SolutionsCars lista obleas y pruebas hidráulicas por urgencia. En la tarjeta del vehículo se abre WhatsApp con el texto armado o se envía un correo después de ver la vista previa. El cliente necesita teléfono o correo cargado.
-
-### ¿Se puede usar en red o en el celular?
-
-SolutionsCars es de escritorio. En una sola PC usa una base local. Para que varias computadoras trabajen juntas hace falta una base PostgreSQL, configurada por quien administra el sistema. No tiene app móvil; el acceso remoto por web figura como idea a futuro, no como función actual.
-
-### ¿Cómo hago una copia de seguridad?
-
-En Configuración, el administrador de SolutionsCars puede hacer un backup en el momento, programarlo y, si conecta Google Drive, subir esas copias. Conviene una copia antes de actualizar. Restaurar reemplaza los datos actuales: hay que estar seguro antes de confirmar.
-
-### ¿Cómo actualizo el programa?
-
-En Configuración, SolutionsCars ofrece buscar actualizaciones. Si hay una versión nueva y se acepta, se descarga el instalador, el programa se cierra y al abrirlo de nuevo informa si quedó actualizado. Hacer una copia antes.
-
-### ¿Qué pasa si se corta internet al facturar?
-
-Si SolutionsCars no llega a confirmar la factura electrónica, el comprobante puede quedar pendiente en lugar de figurar como emitido. En Facturación se puede verificar ese pendiente o anularlo cuando corresponda, para no dejar la caja y el stock desfasados. Conviene revisar el mensaje en pantalla antes de intentar otra factura del mismo tipo.
-
-### ¿Si borro una factura, se anula en AFIP?
-
-No. Borrar el documento en SolutionsCars saca el registro local y devuelve el stock, pero no cancela una factura ya autorizada. El programa lo advierte. La anulación fiscal se hace con el comprobante que indique el contador.
-
-### ¿Puedo cargar un ítem que no está en el stock?
-
-Sí. En la facturación de SolutionsCars se puede escribir descripción y precio aunque el producto no exista en el inventario. Ese ítem no descuenta stock.
-
-### ¿De qué color es el stock bajo?
-
-En el inventario de SolutionsCars, verde es stock normal, naranja es que se está acabando y rojo es reponer. Arriba hay un resumen de cuántos productos hay en cada estado.
-
-### ¿Quién configura el taller?
-
-Solo el rol administrador abre Configuración en SolutionsCars: datos que salen en las facturas, alertas, facturación electrónica, copias, nube y actualizaciones. El resto del equipo usa los módulos de trabajo.
-
-### ¿Dónde veo lo que me deben en SolutionsCars?
-
-También se pregunta como: ¿Dónde veo lo que me deben? En SolutionsCars no hay una cuenta corriente aparte. Lo que te deben no es una pantalla propia: lo cobrado y lo pagado del día está en Facturación, pestaña de la caja, con ingresos, egresos y balance. Las facturas guardadas se buscan en el historial, con cliente, vehículo y período. Reportes, con Día, Mes o Año y Filtrar, muestra el balance de ese período.
-
-### ¿Se puede deshacer en SolutionsCars?
-
-No hay un botón Deshacer. Un cliente o un vehículo eliminado pregunta antes y, en el vehículo, avisa que no se puede deshacer. Un producto va a la papelera y se puede Restaurar, hasta que se vacíe la papelera. Para volver atrás del todo, en Configuración se restaura un backup, y eso reemplaza los datos de ahora.
-
-### ¿Qué pasa si se corta la luz en SolutionsCars?
-
-También se pregunta como: ¿Qué pasa si se corta la luz? En SolutionsCars queda lo que ya se guardó en la computadora. Un formulario sin Guardar, sin Guardar cliente o sin Generar comprobante PDF no quedó. Al abrir de nuevo, revisá la lista. Si se cortó internet al guardar una factura A o B, puede haber quedado un comprobante pendiente: verificalo antes de emitir otro. La caja del día, si no llegaste a cerrar la planilla, sigue abierta. Si la base no abre, Configuración permite restaurar un backup.
-
-### ¿Qué pasa si se corta internet al guardar la factura?
-
-En SolutionsCars, presupuesto y remito no hablan con el fisco. En factura A o B, si la autorización no se confirma, el cuadro se llama Comprobante pendiente de AFIP y pide Verificar en AFIP antes de emitir otra. No repitas el Guardar hasta revisar ese pendiente.
-
-### ¿Cómo hago una factura B en el taller?
-
-En Facturación de SolutionsCars, código de acceso, Tipo Documento en Factura B, cliente, ítems y Guardar. El precio que cargás es el final, con el IVA incluido. Imprimir solo muestra el papel y no autoriza. Si el modo es prueba, hay que confirmar Continuar en homologación.
-
-### ¿El presupuesto descuenta el stock?
-
-No. En SolutionsCars el presupuesto no lleva IVA ni autorización, y no es una factura. El stock de los productos del inventario baja al Guardar una factura A o B. Un ítem escrito a mano, aunque esté en una factura, no descuenta stock.
+1. En **ACTUALIZACIONES** tocá **Buscar actualizaciones**. Si estás al día, dice "Estás en la última versión (2.4.0)".
+2. Si hay una nueva, dice "Actualización disponible: Se descargará e instalará automáticamente. ¿Continuar?". Tocá **Actualizar**.
+3. El programa hace un backup previo (si falla, pregunta si querés actualizar igual), descarga el instalador y verifica su firma y su integridad (SHA-256). Si algo no se puede verificar, no instala nada.
+4. SolutionsCars se cierra solo para reemplazar los archivos y se vuelve a abrir cuando termina; puede tardar uno o dos minutos. No lo abras vos.
+
+Si el antivirus bloquea la descarga, agregá una excepción para SolutionsCars y probá de nuevo.
+
+## Problemas comunes y preguntas frecuentes
+
+### ¿Olvidé la contraseña o necesito otro usuario?
+El programa no tiene pantalla para recuperar contraseñas ni para crear usuarios. Pedíselo a quien instaló o administra el sistema.
+
+### ¿Cada cuánto conviene hacer una copia de seguridad?
+Lo ideal es activar el backup automático y, además, hacer uno manual siempre antes de actualizar o de una tarea grande. Las copias se guardan en la carpeta backups.
+
+### ¿Se puede usar en red con varias computadoras?
+Por defecto el programa usa una base de datos SQLite local, en una sola computadora. El uso con base PostgreSQL es una configuración técnica que se hace en la instalación.
+
+### ¿Qué hago si AFIP rechaza una factura?
+El programa muestra "Factura rechazada por AFIP" con los errores devueltos. Los más comunes: CUIT del cliente incorrecto (la Factura A pide 11 dígitos), condición frente al IVA que no coincide con el tipo de factura, o problemas de conexión. Corregí el dato y reintentá; si persiste, anotá el mensaje y consultá con tu contador.
+
+### ¿Por qué no me deja facturar en SolutionsCars?
+También se pregunta como: No me deja facturar. No puedo emitir la factura.
+Revisá, en este orden:
+- Que hayas ingresado el PIN de Facturación.
+- Que el total sea mayor a cero.
+- Que no diga "Emisión de facturas deshabilitada (modo mantenimiento)".
+- Que no haya un comprobante igual en **PENDIENTE AFIP**: primero usá **Verificar en AFIP**.
+- Que el tipo corresponda: a un Responsable Inscripto se le hace Factura A, no B, y la Factura A exige el DNI / CUIT del cliente.
+- Que el certificado de AFIP esté importado y vigente (en producción, el de producción).
+Si AFIP rechaza el comprobante, el programa muestra "Factura rechazada por AFIP" con los errores para corregirlos y reintentar.
 
 ### ¿Qué es la homologación en SolutionsCars?
+La homologación es el modo de prueba de la facturación electrónica. En ese modo el programa habla con los servidores de prueba de AFIP, y el CAE que se obtiene es de prueba: la factura no tiene validez fiscal. En producción, en cambio, las facturas se emiten con CAE real.
+- Arriba de la pantalla de Facturación se ve el modo: "HOMOLOGACIÓN — Emisión de prueba" o "PRODUCCIÓN — Emisión con CAE real".
+- Al guardar una Factura A o B en homologación, el programa avisa "AFIP está configurado en MODO HOMOLOGACIÓN (pruebas)" y hay que tocar **Continuar en homologación** para seguir.
+- El programa viene en homologación por defecto.
+- Solo un administrador cambia el modo, en **Configuración** → **AFIP — FACTURACIÓN ELECTRÓNICA**, con el botón **Cambiar a Producción** (o **Cambiar a Homologación** para volver). Pasar a producción pide confirmar y, antes hay que importar el certificado (.crt) y la clave (.key) de producción en esa misma pantalla. El modo no cambia solo.
 
-Es el modo de prueba de la facturación. Antes de emitir, el cuadro dice Modo HOMOLOGACIÓN (prueba). Esos comprobantes no son los de producción. El administrador elige el modo en Configuración. Pasar a producción pide confirmación.
+### ¿Qué es el CAE?
+También se pregunta como: ¿Qué es el CAE en SolutionsCars? ¿Para qué sirve el CAE de la factura?
+Es el Código de Autorización Electrónico que AFIP asigna a cada factura electrónica. El programa lo obtiene al guardar una Factura A o B y lo imprime en el PDF.
 
-### ¿Por qué me pide CUIT si ya puse el nombre?
+### ¿Qué pasa si elimino una factura que ya tiene CAE?
+No se puede: el programa no lo permite. Para anularla hay que emitir una Nota de Crédito; consultá con tu contador.
 
-En la factura A de SolutionsCars el campo DNI / CUIT dice Obligatorio solo en Factura A. Si falta, Guardar responde El cliente necesita CUIT para Factura A. En la factura B ese dato no es obligatorio. Se carga en la ficha del cliente o en ese campo.
+### ¿Puedo mostrar un presupuesto sin guardarlo?
+Sí. Con **Imprimir** se arma el PDF sin registrar el documento. Un Presupuesto guardado tampoco descuenta stock ni entra a Caja.
 
-### ¿Puedo facturar sin patente?
+### ¿Por qué mi factura A pide el CUIT?
+La Factura A es para clientes Responsable Inscripto y AFIP exige el CUIT de 11 dígitos. En los demás documentos el DNI / CUIT no es obligatorio.
 
-Sí. En Facturación de SolutionsCars el vehículo es opcional. En Recepción, en cambio, el vehículo es obligatorio para el ingreso del auto.
+### ¿Qué hago si el programa dice "No se pudo verificar la base de datos" al abrir?
+Revisá la conexión y la configuración de la base y volvé a abrir la aplicación. Si dice "No se actualizó la base de datos" por un backup previo fallido, la base quedó intacta: corregí el problema del backup y reabrí.
 
-### ¿Imprimir ya dejó la factura hecha?
+### ¿Qué pasa si se corta la luz en SolutionsCars?
+Queda lo que ya se guardó en la computadora. Un formulario sin guardar (sin **Guardar cliente**, sin **Guardar** o sin **Generar comprobante PDF**) no quedó: revisá la lista al abrir de nuevo. Si se cortó internet mientras se guardaba una Factura A o B, el comprobante puede haber quedado como PENDIENTE AFIP: verificalo antes de emitir otro. La planilla del día, si no llegaste a cerrarla, sigue abierta. Si la base no abre, un administrador puede restaurar una copia de seguridad desde Configuración.
 
-No. Imprimir en SolutionsCars arma el PDF de lo que está en pantalla y no guarda ni pide autorización. Guardar es el que registra la factura A o B, descuenta stock y busca el CAE si la emisión está activa.
+### ¿Se puede deshacer en SolutionsCars?
+No hay un botón general de Deshacer (la planilla de proveedor sí tiene Deshacer y Rehacer). Los clientes, vehículos, proveedores y productos eliminados van a la papelera y se pueden restaurar. Un producto eliminado de la Lista de Precios muestra **DESHACER** por unos segundos. Para volver atrás del todo, un administrador restaura una copia de seguridad, y eso reemplaza los datos actuales.
 
-### ¿Puedo reabrir la caja de hoy?
+### El kilometraje no me deja
+El kilometraje tiene que ser un número entero, de 0 a 9.999.999.
+- "El kilometraje debe ser un número entero válido": no uses letras ni decimales.
+- "El kilometraje no puede ser negativo" o "El kilometraje debe estar entre 0 y 9.999.999".
+- "El kilometraje no puede ser menor al último registrado (N km)": en Recepción y al editar un vehículo, el valor tiene que ser igual o mayor que el último registrado. Si el dato anterior estaba mal, corregilo en la ficha del vehículo.
 
-Sí, si ya la cerraste. En el historial de planillas de SolutionsCars está REABRIR, siempre que no haya otra abierta para esa fecha. VER mira el resumen. ELIMINAR pide dos confirmaciones.
+### ¿Dónde veo lo que me deben en SolutionsCars?
+SolutionsCars no tiene una pantalla de cuentas corrientes. Lo cobrado y lo pagado del día está en **Facturación** → **Caja**, con ingresos, egresos y balance. Los documentos guardados se buscan en **Historial**, por cliente, vehículo y período, y **Reportes** muestra el balance por día, mes o año.
 
-### ¿Cómo busco una factura vieja?
+### ¿Para qué sirve el inventario si ya tengo lista de precios?
+El Inventario es la mercadería física y su stock (por ejemplo, un aceite). La Lista de Precios es lo que se cobra por cada trabajo o servicio (por ejemplo, "hacer frenos"), con columnas según el tipo de cliente.
 
-En el historial de Facturación de SolutionsCars filtrá por cliente, vehículo, categoría y período, y tocá Aplicar. Limpiar saca los filtros. Ahí también está el pendiente, si la autorización no cerró.
-
-### ¿Quién entra a Configuración?
-
-Solo el administrador de SolutionsCars. Ahí están los datos del taller, las alertas, el punto de venta, el modo de facturación, las copias, la nube y las actualizaciones. El resto usa clientes, recepción, vencimientos y el resto del menú.
-
-### ¿Cómo mando el recordatorio de la oblea?
-
-En Vencimientos de SolutionsCars, en la tarjeta del auto, el botón de WhatsApp abre el mensaje ya escrito. El de correo abre Preview del Email y después Enviar Email. Hace falta teléfono o correo en la ficha. Actualizar refresca la lista.
-
-### ¿Se puede dejar un ítem a cero pesos?
-
-SolutionsCars pregunta Precio en cero. Cargar precio vuelve a poner el importe. Agregar con $0 lo suma igual. Una factura A o B cuyo total no es mayor que cero no pide autorización.
-
-### ¿Borré un repuesto y lo necesito?
-
-En el inventario de SolutionsCars, eliminar manda el producto a la papelera. Ahí está Restaurar. Vaciar papelera pregunta y avisa que no se podrán recuperar. Eso no borra la lista de precios de los trabajos.
-
-### ¿La actualización me borra los autos?
-
-No. Al actualizar, SolutionsCars se cierra, instala y al abrir dice si la versión quedó. Los datos siguen en la misma base. Igual, conviene un backup en Configuración antes de tocar Actualizar.
-
-### ¿Puedo usar SolutionsCars en el celular?
-
-No tiene app de teléfono. Es un programa de escritorio. WhatsApp del vencimiento sí puede abrirse en el teléfono porque es un enlace, no el programa. Varias computadoras juntas necesitan una base compartida, armada por quien administra el sistema.
-
-### ¿Qué miro apenas abro el taller?
-
-En Inicio están las tarjetas de cada módulo. Vencimientos muestra obleas y pruebas que ya vencieron o vencen pronto. Reportes resume clientes, vehículos, stock bajo y órdenes. La caja del día, si sigue abierta, está en Facturación.
-
-### ¿Remito y factura son lo mismo?
-
-No. En SolutionsCars el remito entrega o deja asentado sin factura y sin IVA. La factura A o B es la que, al Guardar, puede autorizarse y descontar stock. El presupuesto es la cotización. El tipo se elige en Tipo Documento.
-
-### ¿Cómo cambio la clave la primera vez?
-
-Si la cuenta debe renovarla, SolutionsCars no entra al taller: abre Cambio de contraseña obligatorio. Nueva contraseña, Confirmar contraseña y Guardar. Si no coinciden, lo dice. Después Iniciar Sesión usa esa clave.
-
-### ¿El código de facturación es la contraseña?
-
-No. La contraseña es la de Iniciar Sesión. El código es el que piden Acceso a Inventario (también para la lista de precios) y Acceso a Facturación. Si está mal, el campo dice Código inválido. Cada usuario tiene el suyo; no hay uno publicado para todos.
-
-### ¿Qué hago si dice que AFIP autorizó pero no cerró el comprobante?
-
-En SolutionsCars ese aviso aclara que la autorización salió y el CAE quedó en el documento pendiente, pero el registro no terminó. No emitas otra factura del mismo trabajo. Entrá al pendiente y usá Verificar en AFIP para completarlo.
+### ¿Puedo abrir dos veces SolutionsCars?
+No. Si ya hay una ventana abierta, el programa avisa "Ya hay una instancia de SolutionsCars abierta".
 
 ## Glosario
 
-### SolutionsCars
-
-Nombre del programa de gestión para taller mecánico, GNC y lubricentro. También se lo nombra SoluCars en materiales viejos de la interfaz. No es una página web ni una app de teléfono.
-
-### GNC
-
-Gas natural comprimido. En SolutionsCars aparece en la recepción, en categorías de facturación y en los vencimientos de oblea y prueba hidráulica de los equipos.
-
-### Oblea
-
-Habilitación periódica del equipo de GNC, en la práctica anual. En SolutionsCars se carga como fecha de vencimiento del vehículo y se alerta en el módulo Vencimientos. Sinónimos que usa la gente: “vto de oblea”, “la oblea del tubo”.
-
-### Prueba hidráulica
-
-Control del cilindro de GNC, en la práctica cada varios años. En SolutionsCars figura como P.H. o PH, junto a la oblea. Sinónimos: “la hidráulica”, “vencimiento del tubo”.
-
-### Dominio
-
-Patente del vehículo en SolutionsCars. Sinónimos: patente, chapa.
-
-### SKU
-
-Código único de un producto del inventario de SolutionsCars. Puede coincidir con un código de barras leído por escáner.
-
-### Factura A
-
-Comprobante de SolutionsCars para responsable inscripto, con IVA discriminado. Abreviatura en el sistema: FA.
-
-### Factura B
-
-Comprobante de SolutionsCars para consumidor final. El importe del ítem es precio final con IVA incluido. Abreviatura: FB.
-
-### Remito
-
-Documento de SolutionsCars para entregar mercadería o dejar asentado un trabajo sin emitir factura en ese momento.
-
-### Presupuesto
-
-Cotización de SolutionsCars. Se puede imprimir para el cliente sin convertirse solo por eso en factura.
-
-### CAE
-
-Código de autorización electrónico de una factura. SolutionsCars lo muestra en el comprobante cuando la factura quedó autorizada. Sinónimo coloquial: “el número de AFIP”.
-
-### ARCA
-
-Organismo que continuó las funciones de facturación que antes se identificaban como AFIP. En SolutionsCars los textos de comprobante y configuración pueden decir AFIP o ARCA; se refieren a la misma facturación electrónica.
-
-### Punto de venta
-
-Número fiscal del emisor con el que SolutionsCars numera las facturas electrónicas. Lo carga el administrador. No es la sucursal física como dirección.
-
-### Planilla
-
-En SolutionsCars, la caja del día: ingresos y egresos hasta el cierre. Sinónimos: planilla diaria, caja.
-
-### PIN
-
-Código numérico que SolutionsCars pide para Inventario, Lista de Precios y Facturación. No es la contraseña de entrar al programa. Sinónimos: código de acceso, clave del módulo.
-
-### Papelera
-
-En inventario y lista de precios de SolutionsCars, los ítems eliminados que todavía se pueden restaurar. Es una baja lógica, no un borrado inmediato del archivo.
-
-### Homologación
-
-Modo de prueba de la facturación electrónica en SolutionsCars. Los comprobantes de ese modo no son los de producción. Sinónimo en pantalla: modo prueba.
-
-### Orden de trabajo
-
-Registro que SolutionsCars crea al recepcionar un vehículo, con la inspección y el estado (pendiente, en proceso, completado o cancelado). Sinónimos: ingreso, comprobante de recepción.
+### Qué significan los términos de SolutionsCars
+- **SKU**: código único de un producto de Inventario. Los códigos propios empiezan con SC (SC000001).
+- **Stock mínimo**: cantidad por debajo de la cual el producto se considera en nivel bajo.
+- **Oblea**: la oblea de habilitación del equipo de GNC, de vencimiento anual.
+- **P.H.**: la prueba hidráulica del cilindro de GNC, cada 5 años.
+- **Remito**: documento de entrega de mercadería; descuenta stock y entra a Caja.
+- **Presupuesto**: cotización que no mueve stock ni Caja.
+- **CAE**: Código de Autorización Electrónico de AFIP.
+- **Homologación**: modo de prueba de AFIP, con CAE sin validez fiscal.
+- **PIN**: código de acceso de cada usuario para entrar a Facturación e Inventario.
+- **Planilla diaria**: registro de ingresos y egresos del día que, al cerrarse, pasa a Caja.
+- **Papelera**: lugar donde quedan los elementos eliminados para poder restaurarlos.

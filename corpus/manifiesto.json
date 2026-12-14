@@ -1,16 +1,21 @@
 {
-  "emails_publicos": ["riodentlab@gmail.com"],
+  "emails_publicos": [
+    "riodentlab@gmail.com"
+  ],
   "proyectos": [
     {
       "id": "stella",
       "nombre": "STELLA",
-      "descripcion": "ERP de gestión para laboratorios odontológicos.",
+      "descripcion": "ERP de gestiÃ³n para laboratorios odontolÃ³gicos.",
       "url": null,
-      "aliases": ["stella", "manual stella"],
+      "aliases": [
+        "stella",
+        "manual stella"
+      ],
       "preguntas": [
-        "¿Cómo agrego un cliente nuevo?",
-        "¿Cómo restauro un backup?",
-        "¿Cuánto es el descuento de clientes?"
+        "Â¿CÃ³mo agrego un cliente nuevo?",
+        "Â¿CÃ³mo restauro un backup?",
+        "Â¿CuÃ¡nto es el descuento de clientes?"
       ],
       "documentos": [
         {
@@ -24,13 +29,18 @@
     {
       "id": "solutionscars",
       "nombre": "SolutionsCars",
-      "descripcion": "Programa de escritorio para el día a día de un taller mecánico, un centro de GNC o un lubricentro.",
+      "descripcion": "Programa de escritorio para el dÃ­a a dÃ­a de un taller mecÃ¡nico, un centro de GNC o un lubricentro.",
       "url": null,
-      "aliases": ["solutionscars", "solucars", "soluciones cars", "sistema del taller"],
+      "aliases": [
+        "solutionscars",
+        "solucars",
+        "soluciones cars",
+        "sistema del taller"
+      ],
       "preguntas": [
-        "¿Sirve para facturar?",
-        "¿Qué onda con la caja?",
-        "¿Cómo hago una copia de seguridad?"
+        "Â¿Sirve para facturar?",
+        "Â¿QuÃ© onda con la caja?",
+        "Â¿CÃ³mo hago una copia de seguridad?"
       ],
       "documentos": [
         {
@@ -44,38 +54,23 @@
     {
       "id": "laboratorio-riodent",
       "nombre": "Laboratorio RioDent",
-      "descripcion": "Sitio web del laboratorio dental RioDent, en Rosario, para encargar prótesis y ver el catálogo.",
+      "descripcion": "Sitio web del laboratorio dental RioDent, en Rosario, para encargar prÃ³tesis y ver el catÃ¡logo.",
       "url": "https://www.riodent.com.ar",
-      "aliases": ["riodent", "rio dent", "laboratorio riodent", "el laboratorio"],
+      "aliases": [
+        "riodent",
+        "rio dent",
+        "laboratorio riodent",
+        "el laboratorio"
+      ],
       "preguntas": [
-        "¿Cómo hago un pedido?",
-        "¿Cómo pido la toma de color?",
-        "¿Dónde queda el laboratorio?"
+        "Â¿CÃ³mo hago un pedido?",
+        "Â¿CÃ³mo pido la toma de color?",
+        "Â¿DÃ³nde queda el laboratorio?"
       ],
       "documentos": [
         {
           "archivo": "laboratorio-riodent.md",
           "titulo": "Laboratorio RioDent",
-          "tipo": "ficha",
-          "publico": true
-        }
-      ]
-    },
-    {
-      "id": "portafolio-web",
-      "nombre": "portafolio-web",
-      "descripcion": "Sitio personal de Lautaro Rodriguez (LAUTARO.DEV) con proyectos, servicios y contacto.",
-      "url": "https://portafolio-web-three-gamma.vercel.app",
-      "aliases": ["portafolio", "portfolio", "lautaro.dev", "la página de lautaro"],
-      "preguntas": [
-        "¿Qué es esta página?",
-        "¿Cómo hago un pedido?",
-        "¿Hay videos?"
-      ],
-      "documentos": [
-        {
-          "archivo": "portafolio-web.md",
-          "titulo": "portafolio-web",
           "tipo": "ficha",
           "publico": true
         }

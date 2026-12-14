@@ -25,7 +25,7 @@ def test_gate_bloquea_ajenas_al_manual(monkeypatch):
         "¿cuál es la capital de Noruega?",
     ):
         assert retriever.search(query, 5) == [], query
-    # «Argentina» y «películas» aparecen en portafolio-web. En STELLA siguen ajenas.
+    # Términos ajenos al corpus de STELLA no pasan el gate.
     for query in ("economía argentina", "películas de terror"):
         assert retriever.search(query, 5, proyecto="stella") == [], query
 
@@ -82,28 +82,28 @@ def test_el_nombre_no_abre_el_gate(monkeypatch):
     """El nombre del proyecto no alcanza: hace falta otro término del documento."""
     monkeypatch.setenv("RAG_DENSE", "0")
     retriever = _retriever()
-    for nombre in ("stella", "solutionscars", "solucars", "riodent", "portafolio"):
+    for nombre in ("stella", "solutionscars", "solucars", "riodent"):
         assert retriever.search(f"{nombre} quién ganó el oscar", 5) == [], nombre
-    pages = [h["page"] for h in retriever.search("¿Qué es STELLA?", 5)]
-    assert 4 in pages[:3]
-    gold = json.loads(
-        (INDEX_PATH.parent / "gold_test.json").read_text(encoding="utf-8")
-    )
+    hits = retriever.search("¿Qué es STELLA?", 5)
+    assert hits
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
+    from tests.test_gold import _acierto, _leer, GOLD_TEST_PATH
+    gold = _leer(GOLD_TEST_PATH)
     for entry in gold:
         if entry.get("proyecto") != "stella" or entry.get("vacio"):
             continue
-        if "page" not in entry and "pages" not in entry:
+        if not entry.get("section") and not entry.get("sections"):
             continue
-        hits = retriever.search(entry["q"], 5, proyecto=entry["proyecto"])
-        esperadas = entry.get("pages") or [entry["page"]]
-        assert any(h["page"] in esperadas for h in hits[:3]), entry["q"]
+        encontrados = retriever.search(entry["q"], 5, proyecto=entry["proyecto"])
+        assert _acierto(encontrados, entry, k=3), entry["q"]
 
 
 def test_que_es_stella_incluye_la_introduccion(monkeypatch):
     """«¿Qué es STELLA?» prioriza la introducción aunque el nombre esté en todo el manual."""
     monkeypatch.setenv("RAG_DENSE", "0")
-    pages = [h["page"] for h in _retriever().search("¿Qué es STELLA?", 5)]
-    assert 4 in pages[:3]
+    hits = _retriever().search("¿Qué es STELLA?", 5)
+    assert hits
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
 
 
 @pytest.mark.parametrize("metodo", ("search", "bm25"))
@@ -113,15 +113,14 @@ def test_que_es_stella_incluye_la_introduccion(monkeypatch):
     "¿Qué es STELLA?",
 ))
 def test_panorama_prioriza_la_introduccion(monkeypatch, metodo, consulta):
-    """Las preguntas de panorama traen «¿Qué es STELLA?» antes que §3.1."""
+    """Las preguntas de panorama traen la intro de STELLA en el primer hit."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = getattr(_retriever(), metodo)(consulta, 5)
     assert hits, consulta
-    assert hits[0]["page"] == 4
-    assert "¿Qué es STELLA?" in (hits[0]["seccion"] or "")
+    assert "¿Qué es STELLA" in (hits[0]["seccion"] or "")
 
 
-def test_que_es_funciona_en_los_cuatro(monkeypatch):
+def test_que_es_funciona_en_los_tres(monkeypatch):
     """«¿Qué es X?» responde en cada proyecto, no solo en STELLA."""
     monkeypatch.setenv("RAG_DENSE", "0")
     retriever = _retriever()
@@ -129,7 +128,6 @@ def test_que_es_funciona_en_los_cuatro(monkeypatch):
         ("¿Qué es STELLA?", "stella"),
         ("¿Qué es SolutionsCars?", "solutionscars"),
         ("¿Qué es Laboratorio RioDent?", "laboratorio-riodent"),
-        ("¿Qué es portafolio-web?", "portafolio-web"),
     )
     for consulta, proyecto in casos:
         hits = retriever.search(consulta, 5)
@@ -151,39 +149,26 @@ def test_riodent_no_aparece_si_el_proyecto_es_stella(monkeypatch):
 def test_gate_no_vacia_por_nombre_de_otro_proyecto(monkeypatch):
     """Nombres de docs fuera del filtro no apagan el umbral BM25.
 
-    Antes, «RioDent» / «sistemas» matcheaban laboratorio o SolutionsCars,
-    se ignoraban en el umbral y `search()` devolvía [] en portafolio-web
-    aunque el RRF tuviera la FAQ correcta primera.
+    «RioDent» matchea laboratorio; con filtro a SolutionsCars el umbral
+    no se vacía y la búsqueda sigue devolviendo hits del proyecto elegido.
     """
     monkeypatch.setenv("RAG_DENSE", "0")
-    from tests.test_gold import _acierto, _leer, GOLD_TEST_PATH
-
     retriever = _retriever()
-    gold = {item["q"]: item for item in _leer(GOLD_TEST_PATH)}
-    for consulta in (
-        "¿qué es RioDent en el portafolio?",
-        "¿qué proyectos de sistemas hay?",
-    ):
-        entry = gold[consulta]
-        hits = retriever.search(consulta, 5, proyecto=entry["proyecto"])
-        assert hits, consulta
-        assert _acierto(hits, entry, k=3), consulta
+    consulta = "¿cómo facturo un remito en SolutionsCars con RioDent?"
+    hits = retriever.search(consulta, 5, proyecto="solutionscars")
+    assert hits
+    assert all(h["proyecto"] == "solutionscars" for h in hits)
 
 
 def test_nombres_en_solo_docs_del_recorte(monkeypatch):
     monkeypatch.setenv("RAG_DENSE", "0")
     retriever = _retriever()
-    allowed = retriever._mascara("portafolio-web")
-    # Sin filtro: gana laboratorio-riodent. Con filtro: portafolio o nada de lab.
-    assert retriever._doc_nombrado("¿qué es RioDent en el portafolio?") == (
-        "laboratorio-riodent"
-    )
-    assert retriever._doc_nombrado(
-        "¿qué es RioDent en el portafolio?", allowed,
-    ) != "laboratorio-riodent"
-    assert "riodent" not in retriever._nombres_en(
-        "¿qué es RioDent en el portafolio?", allowed,
-    )
+    allowed = retriever._mascara("solutionscars")
+    # Sin filtro: gana laboratorio-riodent. Con filtro a SC: no cuenta riodent.
+    consulta = "¿qué es Laboratorio RioDent?"
+    assert retriever._doc_nombrado(consulta) == "laboratorio-riodent"
+    assert retriever._doc_nombrado(consulta, allowed) != "laboratorio-riodent"
+    assert "riodent" not in retriever._nombres_en(consulta, allowed)
 
 
 def test_aceite_en_riodent_no_se_abre_por_un_sinonimo():
@@ -203,32 +188,28 @@ def test_detecta_alias_de_los_proyectos_nuevos():
     assert detectar_proyecto("el sistema del taller y la caja") == "solutionscars"
     assert detectar_proyecto("en rio dent dónde queda") == "laboratorio-riodent"
     assert detectar_proyecto("el laboratorio") == "laboratorio-riodent"
-    assert detectar_proyecto("mirá lautaro.dev") == "portafolio-web"
-    assert detectar_proyecto("la página de lautaro") == "portafolio-web"
-    assert detectar_proyecto("abrí el portafolio") == "portafolio-web"
+    assert detectar_proyecto("manual stella cómo agrego") == "stella"
 
 
 def test_copia_de_seguridad_trae_backup_o_faq(monkeypatch):
-    """La sección en el léxico prioriza la FAQ; el capítulo de backups sigue cerca."""
+    """La sección en el léxico prioriza la tarea o FAQ de copia de seguridad."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = _retriever().search("¿Cómo hago una copia de seguridad?", 5)
     assert hits
-    top3 = hits[:3]
-    pages = [h["page"] for h in top3]
-    secciones = [(h.get("seccion") or "").lower() for h in top3]
-    assert (
-        31 in pages
-        or any("copia de seguridad" in s for s in secciones)
-    )
-    assert 31 in [h["page"] for h in hits[:5]]
+    secciones = [(h.get("seccion") or "").lower() for h in hits[:5]]
+    assert any("copia de seguridad" in s or "backup" in s for s in secciones)
 
 
 def test_cobrarle_a_un_dentista_trae_cuentas_corrientes(monkeypatch):
-    """Pág. 26 abre «9. Cuentas corrientes»: debe, haber, saldo y el cobro."""
+    """El cobro a un dentista cae en cuentas corrientes / registro de cobro."""
     monkeypatch.setenv("RAG_DENSE", "0")
     hits = _retriever().search("quiero cobrarle a un dentista", 5)
     assert hits
-    assert 26 in [h["page"] for h in hits[:5]]
+    secciones = [(h.get("seccion") or "").lower() for h in hits[:5]]
+    assert any(
+        "cobro" in s or "cuenta corriente" in s or "cuentas corrientes" in s
+        for s in secciones
+    )
 
 
 def test_expandir_sinonimo_pesa_menos_que_el_original():
@@ -342,7 +323,9 @@ def test_search_real_agrega_snippet(monkeypatch):
         pytest.skip("índice no generado")
     rag_service.set_retriever(HybridRetriever())
     try:
-        hits = rag_service.search("¿cómo cargo un cliente nuevo?", 3)
+        hits = rag_service.search(
+            "¿cómo cargo un cliente nuevo?", 3, proyecto="stella",
+        )
     finally:
         rag_service.set_retriever(None)
     assert hits
@@ -463,7 +446,6 @@ def test_proyecto_elegido_nunca_devuelve_otro(monkeypatch):
         ("stella", "¿cómo agrego un cliente nuevo?"),
         ("solutionscars", "¿cómo agrego un cliente nuevo?"),
         ("laboratorio-riodent", "¿cómo pido la toma de color?"),
-        ("portafolio-web", "¿qué proyectos hiciste?"),
     ):
         hits = retriever.search(consulta, 5, proyecto=proyecto)
         assert all(h["proyecto"] == proyecto for h in hits), proyecto

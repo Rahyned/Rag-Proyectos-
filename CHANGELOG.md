@@ -1,5 +1,125 @@
 # CHANGELOG — Rag-Proyectos
 
+## 2026-12-14 — feat/guias-2026-12 (B3)
+
+### Changed
+
+- Guía de SolutionsCars: sinónimos de facturación/AFIP/CAE («También se
+  pregunta como:…»), FAQ «¿Por qué no me deja facturar…?» y retoque DNI/CUIT.
+- Gold: el caso «No me deja facturar» acepta esa FAQ nueva.
+- Reindex Cloudflare: 249 → 251 chunks. Preguntas viejas SC hit@1 26→31/31;
+  STELLA 31/34; sin bajar tablas completas vs B2.
+
+### Files
+
+- `corpus/solutionscars/solutionscars.md`
+- `data/gold_tuning.json`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped`. Cliente lint/test/build ok. Los 5 casos de
+facturación en pos=1 (BM25 e híbrida).
+
+## 2026-12-14 — feat/guias-2026-12 (B2)
+
+### Added
+
+- Secciones nuevas en las guías para recuperar temas que el gold pedía y
+  habían quedado sin encabezado (errores, precio con coma, otra PC,
+  homologación, recepción de vehículo, luz, kilometraje, etc.).
+- Restauración en `gold_test` de los 5 casos que se habían sacado, más el
+  caso original `¿Cómo recibo un auto?` junto al reescrito de ingreso.
+
+### Changed
+
+- PDF de STELLA regenerado (~392 KB, 18 páginas).
+- Índice reindexado otra vez con Cloudflare: 237 → 249 chunks.
+- Specs del gold alineadas a los encabezados recuperados.
+
+### Files
+
+- `corpus/stella/manual-stella.md`
+- `corpus/stella/manual-stella.pdf`
+- `corpus/solutionscars/solutionscars.md`
+- `data/gold_test.json`
+- `data/gold_tuning.json`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `tests/test_gold.py`
+- `README.md`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped` (`uv run pytest`). Cliente: lint/test/build ok;
+PDF en `client/dist`. Eval test BM25 hit@3 94/95; híbrida hit@3 94/95.
+Preguntas viejas: STELLA hit@1 sube; SolutionsCars hit@1 baja 28→26/31
+(hit@3 31/31). Sin push.
+
+## 2026-12-14 — feat/guias-2026-12
+
+### Added
+
+- Casos nuevos de gold (test + tuning) alineados a las guías reescritas por
+  tarea, con regresiones de hechos que el código desmentía en las versiones
+  anteriores.
+- Test de API: `POST /api/search` con `proyecto: "portafolio-web"` responde
+  400 «Proyecto desconocido» y el selector no lo lista.
+
+### Changed
+
+- Guías de uso de STELLA (1.6.6) y SolutionsCars (2.4.0) reemplazadas por
+  versiones organizadas por tarea; PDF de STELLA regenerado (portada
+  «Versión 1.6.6 · Edición de diciembre de 2026»).
+- Gold de STELLA y SolutionsCars pasa de páginas/secciones viejas a
+  encabezados exactos de las guías nuevas.
+- Índice reindexado una sola vez con Cloudflare (`@cf/baai/bge-m3`, 1024d):
+  455 → 237 chunks.
+- Pisos de calidad del gold escalados a la misma proporción sobre el set
+  nuevo (95 casos de test tras B2; 39 `v1`).
+
+### Removed
+
+- Proyecto `portafolio-web` del manifiesto, corpus, gold y tests asociados.
+
+### Files
+
+- `corpus/manifiesto.json`
+- `corpus/stella/manual-stella.md`
+- `corpus/stella/manual-stella.pdf`
+- `corpus/solutionscars/solutionscars.md`
+- `corpus/portafolio-web/` (eliminado)
+- `scripts/md2pdf.py`
+- `data/chunks.jsonl`
+- `data/index.faiss`
+- `data/corpus.sha256`
+- `data/ingest_meta.json`
+- `data/gold_test.json`
+- `data/gold_tuning.json`
+- `tests/test_gold.py`
+- `tests/test_ingest.py`
+- `tests/test_api_rag.py`
+- `tests/test_retriever.py`
+- `tests/test_eval_gold.py`
+- `scripts/eval_gold.py`
+- `README.md`
+- `CHANGELOG.md`
+
+### Tests
+
+`257 passed, 1 skipped` (`uv run pytest`). Cliente: `npm test` 22 pass;
+`npm run lint` ok; `npm run build` ok (`client/dist` incluye
+`corpus/stella/manual-stella.pdf`). Eval BM25 test hit@3: 90/90. Híbrida
+test hit@3: 89/90. `laboratorio-riodent` sin cambio de chunks (65) ni de
+hits. Selector: tres proyectos.
+
 ## 2026-12-14 — feat/chat-ux-fragmentos
 
 ### Added
