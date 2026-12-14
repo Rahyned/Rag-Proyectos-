@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import FaunaBackground from './FaunaBackground'
+import Fragmentos from './components/Fragmentos'
 import { fetchProyectos, streamChat } from './lib/api'
 import { elegirProyecto, puedeConsultar } from './lib/consulta'
 import { renderMarkdown } from './lib/markdown'
@@ -246,27 +247,7 @@ export default function App() {
                     </p>
                   )}
                   {m.hits.length > 0 && (
-                    <ul className="sources">
-                      {m.hits.map((h) => (
-                        <li key={h.chunk_id}>
-                          {h.url ? (
-                            <a
-                              className="cite"
-                              href={h.url.startsWith('http') ? h.url : `${import.meta.env.BASE_URL}${h.url}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {h.citation}
-                            </a>
-                          ) : (
-                            <span className="cite estatica">{h.citation}</span>
-                          )}
-                          <span className="snippet">
-                            {h.snippet ?? h.text.slice(0, 220)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <Fragmentos hits={m.hits} respuestaSintetica={m.text} />
                   )}
                 </div>
               ),
