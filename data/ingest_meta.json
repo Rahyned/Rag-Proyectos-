@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "993745f1b80280abae14e7ccb4bf0c79d0b13c22d6101e2459db76d17676f21d",
-  "n_chunks": 237,
+  "corpus_sha256": "1d9acf50649dfdf70446341b5a0d07516a3ac8bc50d304c8bec6e7b1420e81e9",
+  "n_chunks": 249,
   "embed_model": "@cf/baai/bge-m3",
   "dims": 1024,
   "origen": "cloudflare"
