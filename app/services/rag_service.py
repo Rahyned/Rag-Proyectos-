@@ -5,7 +5,10 @@ import unicodedata
 
 from rag import hybrid as _hybrid
 from rag.citas import formatear_cita, url_cita
+from rag.chunking import _prefijo, segmentos_sin_repetir
 from rag.hybrid import HybridRetriever
+
+from app.services.extracto import extracto as elegir_extracto
 
 _retriever: HybridRetriever | None = None
 
@@ -28,6 +31,45 @@ def set_retriever(retriever) -> None:
     _retriever = retriever
 
 
+def _eq_seg(a: str, b: str) -> bool:
+    return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
+
+
+def _ruta_hit(hit: dict) -> list[str]:
+    """Segmentos de sección sin repetir proyecto ni documento."""
+    proyecto = (hit.get("proyecto_nombre") or "").strip()
+    documento = (hit.get("title") or "").strip()
+    seccion = (hit.get("seccion") or "").strip()
+    planos = segmentos_sin_repetir(
+        [p for p in (proyecto, documento, seccion) if p]
+    )
+    ruta = list(planos)
+    if ruta and proyecto and _eq_seg(ruta[0], proyecto):
+        ruta = ruta[1:]
+    if ruta and documento and _eq_seg(ruta[0], documento):
+        ruta = ruta[1:]
+    return ruta
+
+
+def _ruta_corta(ruta: list[str]) -> str:
+    if not ruta:
+        return ""
+    return " › ".join(ruta[-2:])
+
+
+def _cuerpo(hit: dict) -> str:
+    """Texto del chunk sin el prefijo indexado Proyecto › Documento › Sección."""
+    text = hit.get("text") or ""
+    pref = _prefijo(
+        hit.get("proyecto_nombre") or "",
+        hit.get("title") or "",
+        hit.get("seccion") or "",
+    )
+    if pref and text.startswith(pref):
+        return text[len(pref):].lstrip("\n")
+    return text
+
+
 def enrich(hits: list[dict], query: str = "") -> list[dict]:
     """Agrega cita legible, URL pública si existe, y snippet de lectura."""
     out = []
@@ -36,6 +78,16 @@ def enrich(hits: list[dict], query: str = "") -> list[dict]:
         item["citation"] = formatear_cita(h)
         item["url"] = url_cita(h)
         item["snippet"] = _snippet(h["text"], query)
+        ruta = _ruta_hit(h)
+        item["ruta"] = ruta
+        item["ruta_corta"] = _ruta_corta(ruta)
+        page = h.get("page")
+        item["pagina"] = page if isinstance(page, int) else None
+        cuerpo = _cuerpo(h)
+        item["cuerpo"] = cuerpo
+        ext, completo = elegir_extracto(cuerpo, query)
+        item["extracto"] = ext
+        item["extracto_completo"] = completo
         out.append(item)
     return out
 
@@ -80,3 +132,60 @@ def last_dense_error() -> str | None:
 
 def search(query: str, top_k: int = 5, proyecto: str | None = None) -> list[dict]:
     return enrich(get_retriever().search(query, top_k, proyecto=proyecto), query)
+
+
+class GuiaNoEncontrada(LookupError):
+    """chunk_id desconocido o documento no público."""
+
+
+def _vecino_seccion(doc_chunks: list[dict], seccion: str, delta: int) -> dict | None:
+    """Sección anterior/siguiente del mismo documento (orden de aparición)."""
+    vistas: list[str] = []
+    for c in doc_chunks:
+        sec = c.get("seccion") or ""
+        if sec not in vistas:
+            vistas.append(sec)
+    try:
+        idx = vistas.index(seccion or "")
+    except ValueError:
+        return None
+    dest = idx + delta
+    if dest < 0 or dest >= len(vistas):
+        return None
+    destino = vistas[dest]
+    primero = next(c for c in doc_chunks if (c.get("seccion") or "") == destino)
+    ruta = _ruta_hit(primero)
+    return {
+        "chunk_id": primero["chunk_id"],
+        "ruta_corta": _ruta_corta(ruta),
+    }
+
+
+def guia_seccion(chunk_id: str) -> dict:
+    """Arma la sección completa solo desde chunks cargados (sin leer disco)."""
+    chunks = getattr(get_retriever(), "chunks", None)
+    if not chunks:
+        raise GuiaNoEncontrada(chunk_id)
+    hit = next((c for c in chunks if c.get("chunk_id") == chunk_id), None)
+    if hit is None or not hit.get("publico"):
+        raise GuiaNoEncontrada(chunk_id)
+
+    doc_id = hit.get("doc_id")
+    seccion = hit.get("seccion") or ""
+    del_doc = [c for c in chunks if c.get("doc_id") == doc_id]
+    mismos = [c for c in del_doc if (c.get("seccion") or "") == seccion]
+    partes = [_cuerpo(c).strip() for c in mismos]
+    texto = "\n\n".join(p for p in partes if p)
+    ruta = _ruta_hit(hit)
+    page = hit.get("page")
+    return {
+        "chunk_id": chunk_id,
+        "doc_titulo": hit.get("title") or "",
+        "ruta": ruta,
+        "ruta_corta": _ruta_corta(ruta),
+        "pagina": page if isinstance(page, int) else None,
+        "url": url_cita(hit),
+        "texto": texto,
+        "anterior": _vecino_seccion(del_doc, seccion, -1),
+        "siguiente": _vecino_seccion(del_doc, seccion, 1),
+    }
