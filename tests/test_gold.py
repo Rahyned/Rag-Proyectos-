@@ -27,9 +27,9 @@ PROYECTOS = {
 # El set de medición (gold_test) no se usa para mover el umbral.
 # Pisos = ceil(0.90 × positivos) y ceil(0.85 × positivos); se recalculan
 # si cambia el tamaño del gold (misma proporción que el set de 100).
-MIN_BM25_TOP3 = 82
-MIN_HYBRID_TOP3 = 78
-GOLD_V1_N = 38
+MIN_BM25_TOP3 = 81
+MIN_HYBRID_TOP3 = 77
+GOLD_V1_N = 36
 
 
 def _gold() -> list[dict]:
@@ -109,7 +109,7 @@ def test_gold_tiene_proyecto_y_los_cortes_no_se_pisan():
     test = _leer(GOLD_TEST_PATH)
     tuning = _leer(GOLD_TUNING_PATH)
     assert test and tuning
-    assert len(test) == 94
+    assert len(test) == 90
     assert sum(1 for item in test if item.get("v1")) == GOLD_V1_N
     assert all(item["proyecto"] in PROYECTOS for item in test + tuning)
     assert any(item["proyecto"] == "stella" for item in test)

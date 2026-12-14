@@ -131,8 +131,8 @@ CASOS = (
     "toma de color",
     "cómo hago un pedido al laboratorio",
     "¿cómo hago una copia de seguridad?",
-    "¿cómo agrego un cliente nuevo?",
-    "¿sirve para facturar?",
+    "¿Cuáles son los estados por los que pasa un trabajo?",
+    "¿Cuándo un producto está en nivel BAJO, MEDIO u OK?",
 )
 
 _PESOS_FUSE = (0.3, 0.5, 0.7)

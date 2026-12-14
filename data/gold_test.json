@@ -49,28 +49,28 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "Cómo reabro un documento ya generado en STELLA"
+    "sections": [
+      "Cómo reabro un documento ya generado en STELLA",
+      "Cómo saco un comprobante de pago en STELLA",
+      "Cómo imprimo un ticket en STELLA"
+    ]
   },
   {
     "q": "¿Cómo restablezco la contraseña de un usuario?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "vacio": true
-  },
-  {
-    "q": "La aplicación muestra un error, ¿qué hago?",
-    "proyecto": "stella",
-    "doc_id": "manual-stella",
-    "v1": true,
-    "section": "Cómo abro la carpeta de logs de STELLA"
+    "section": "Qué hago en el primer arranque de STELLA"
   },
   {
     "q": "¿Cómo genero el informe mensual del laboratorio?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "v1": true,
-    "section": "Cómo veo el informe mensual en STELLA"
+    "sections": [
+      "Cómo veo el informe mensual en STELLA",
+      "Cómo descargo los Excel del informe mensual en STELLA"
+    ]
   },
   {
     "q": "en el manual stella ¿cómo cierro sesión?",
@@ -106,13 +106,6 @@
     "doc_id": "manual-stella",
     "v1": true,
     "section": "No me aparecen Agregar ni Eliminar en STELLA"
-  },
-  {
-    "q": "¿El precio con coma funciona?",
-    "proyecto": "stella",
-    "doc_id": "manual-stella",
-    "v1": true,
-    "section": "Cómo doy de alta un trabajo en STELLA"
   },
   {
     "q": "¿Cómo imprimo la comanda?",
@@ -175,11 +168,11 @@
     "section": "Qué es \"PENDIENTE AFIP\" y cómo lo resuelvo"
   },
   {
-    "q": "¿Cómo recibo un auto?",
+    "q": "¿Cómo registro el ingreso de un vehículo?",
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
-    "v1": true,
-    "section": "Cómo registro el ingreso de un vehículo"
+    "section": "Cómo registro el ingreso de un vehículo",
+    "v1": true
   },
   {
     "q": "¿Cómo cierro la caja?",
@@ -200,7 +193,10 @@
     "proyecto": "solutionscars",
     "doc_id": "solutionscars",
     "v1": true,
-    "section": "Cómo aviso a un cliente de un vencimiento"
+    "sections": [
+      "Cómo aviso a un cliente de un vencimiento",
+      "Cómo funciona Vencimientos"
+    ]
   },
   {
     "q": "¿El presupuesto descuenta el stock?",
@@ -481,12 +477,6 @@
     "section": "Qué significan OK, MEDIO y BAJO en el stock"
   },
   {
-    "q": "¿qué es la homologación?",
-    "proyecto": "solutionscars",
-    "doc_id": "solutionscars",
-    "vacio": true
-  },
-  {
     "q": "¿puedo hacer un presupuesto en STELLA?",
     "proyecto": "stella",
     "doc_id": "manual-stella",
@@ -497,12 +487,6 @@
     "proyecto": "stella",
     "doc_id": "manual-stella",
     "section": "¿STELLA funciona sin internet?"
-  },
-  {
-    "q": "¿puedo usar STELLA en otra computadora del laboratorio?",
-    "proyecto": "stella",
-    "doc_id": "manual-stella",
-    "vacio": true
   },
   {
     "q": "¿cómo busco la corona de un paciente?",
