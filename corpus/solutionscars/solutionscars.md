@@ -369,6 +369,7 @@ La cantidad tiene que ser mayor a 0 y el precio no puede ser negativo. Con preci
 - **Limpiar**: vacía el formulario.
 
 ### Cómo emito una factura electrónica (Factura A o B)
+También se pregunta como: ¿Cómo hago una factura B? ¿Cómo hago una factura A? ¿Cómo facturo con AFIP en SolutionsCars?
 1. Cargá el documento como se explicó y tocá **Guardar**.
 2. En producción aparece "Facturar en AFIP Producción" con la pregunta "¿Confirma la emisión de …?". Avisa que el comprobante será registrado en AFIP y no podrá eliminarse. Tocá **Confirmar y Emitir** (con **Descargar borrador** podés bajar antes el PDF).
 3. En modo homologación avisa "AFIP está configurado en MODO HOMOLOGACIÓN (pruebas)": el CAE es de prueba y la factura no tiene validez fiscal. Tocá **Continuar en homologación** si es lo que querés.
@@ -377,6 +378,7 @@ La cantidad tiene que ser mayor a 0 y el precio no puede ser negativo. Con preci
 El total tiene que ser mayor a cero. Si AFIP rechaza el comprobante, muestra "Factura rechazada por AFIP" con los errores que devolvió, para corregirlos y reintentar. Si el modo de emisión está desactivado por mantenimiento, dice "Emisión de facturas deshabilitada (modo mantenimiento)": no se emite ninguna factura electrónica, pero remitos y presupuestos se guardan normalmente.
 
 ### Qué es "PENDIENTE AFIP" y cómo lo resuelvo
+También se pregunta como: ¿Qué pasa si se corta internet al facturar? ¿Qué pasa si se cae la conexión con AFIP?
 Si no se pudo confirmar la autorización (por ejemplo, se cortó la conexión), el comprobante queda como **PENDIENTE AFIP**: reservado, sin contar como emitido, con el aviso "Use «Verificar en AFIP» en la lista de documentos antes de volver a emitir". Para resolverlo:
 1. Tocá el estado de la fila y elegí **Verificar en AFIP**.
 2. Si AFIP lo autorizó, el documento se completa con su CAE y pasa a Emitido.
@@ -490,6 +492,7 @@ En EXPORTACIONES hay dos botones: **Inventario** (stock de repuestos) y **Client
 En **DATOS DE LA EMPRESA** completá **Nombre del taller**, **Dirección**, **Teléfono** y los datos que salen en los PDF fiscales: **Razón social**, **Ingresos brutos**, **Inicio de actividades** y **Lema pie de factura**. Tocá **Guardar empresa** ("Datos de empresa guardados").
 
 ### Cómo configuro AFIP
+También se pregunta como: ¿SolutionsCars anda con AFIP? ¿Funciona con ARCA? ¿El sistema del taller factura electrónicamente?
 En **AFIP — FACTURACIÓN ELECTRÓNICA**:
 1. Escribí el **CUIT** (11 dígitos) y el **Punto de venta**.
 2. Tocá **Importar .crt** e **Importar .key** y elegí los archivos del certificado y la clave privada. Hay que importar los dos para completar el par ("Certificado y clave AFIP importados correctamente").
@@ -540,6 +543,17 @@ Por defecto el programa usa una base de datos SQLite local, en una sola computad
 ### ¿Qué hago si AFIP rechaza una factura?
 El programa muestra "Factura rechazada por AFIP" con los errores devueltos. Los más comunes: CUIT del cliente incorrecto (la Factura A pide 11 dígitos), condición frente al IVA que no coincide con el tipo de factura, o problemas de conexión. Corregí el dato y reintentá; si persiste, anotá el mensaje y consultá con tu contador.
 
+### ¿Por qué no me deja facturar en SolutionsCars?
+También se pregunta como: No me deja facturar. No puedo emitir la factura.
+Revisá, en este orden:
+- Que hayas ingresado el PIN de Facturación.
+- Que el total sea mayor a cero.
+- Que no diga "Emisión de facturas deshabilitada (modo mantenimiento)".
+- Que no haya un comprobante igual en **PENDIENTE AFIP**: primero usá **Verificar en AFIP**.
+- Que el tipo corresponda: a un Responsable Inscripto se le hace Factura A, no B, y la Factura A exige el DNI / CUIT del cliente.
+- Que el certificado de AFIP esté importado y vigente (en producción, el de producción).
+Si AFIP rechaza el comprobante, el programa muestra "Factura rechazada por AFIP" con los errores para corregirlos y reintentar.
+
 ### ¿Qué es la homologación en SolutionsCars?
 La homologación es el modo de prueba de la facturación electrónica. En ese modo el programa habla con los servidores de prueba de AFIP, y el CAE que se obtiene es de prueba: la factura no tiene validez fiscal. En producción, en cambio, las facturas se emiten con CAE real.
 - Arriba de la pantalla de Facturación se ve el modo: "HOMOLOGACIÓN — Emisión de prueba" o "PRODUCCIÓN — Emisión con CAE real".
@@ -548,6 +562,7 @@ La homologación es el modo de prueba de la facturación electrónica. En ese mo
 - Solo un administrador cambia el modo, en **Configuración** → **AFIP — FACTURACIÓN ELECTRÓNICA**, con el botón **Cambiar a Producción** (o **Cambiar a Homologación** para volver). Pasar a producción pide confirmar y, antes hay que importar el certificado (.crt) y la clave (.key) de producción en esa misma pantalla. El modo no cambia solo.
 
 ### ¿Qué es el CAE?
+También se pregunta como: ¿Qué es el CAE en SolutionsCars? ¿Para qué sirve el CAE de la factura?
 Es el Código de Autorización Electrónico que AFIP asigna a cada factura electrónica. El programa lo obtiene al guardar una Factura A o B y lo imprime en el PDF.
 
 ### ¿Qué pasa si elimino una factura que ya tiene CAE?
